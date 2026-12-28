@@ -222,7 +222,7 @@ def test_packaged_recovery_dispatches_before_key_bootstrap(tmp_path, monkeypatch
 
     monkeypatch.setattr(config, "bootstrap_desktop", forbidden)
     monkeypatch.setattr(desktop, "run_desktop", forbidden)
-    monkeypatch.setattr(sys, "argv", ["Camoufox Profile Manager", "update-recovery", "status"])
+    monkeypatch.setattr(sys, "argv", ["NEXORA", "update-recovery", "status"])
     monkeypatch.setattr(sys, "frozen", True, raising=False)
 
     def recovery_command():

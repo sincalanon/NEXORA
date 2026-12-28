@@ -13,7 +13,7 @@ from unittest.mock import patch
 import pytest
 from camoucore import fpgen_model as model
 
-SPEC = Path(__file__).resolve().parents[2] / "packaging" / "camoufox-pm.spec"
+SPEC = Path(__file__).resolve().parents[2] / "packaging" / "nexora.spec"
 
 
 @pytest.fixture

@@ -1,9 +1,9 @@
-# PyInstaller spec for the Camoufox Profile Manager desktop app.
+# PyInstaller spec for the NEXORA desktop app.
 #
 # Build (after `python scripts/build_webui.py`):
-#   pyinstaller packaging/camoufox-pm.spec --noconfirm --clean
+#   pyinstaller packaging/nexora.spec --noconfirm --clean
 #
-# Produces dist/camoufox-pm/ (a standalone bundle) and, on macOS, a .app.
+# Produces dist/nexora/ (a standalone bundle) and, on macOS, a .app.
 # The Camoufox browser binary is NOT bundled — it is fetched at first run.
 import os
 import sys
@@ -46,13 +46,13 @@ from build_version import write_runtime_version_hook
 # In-place upgrades can retain older versioned dist-info directories. Embed the
 # selected build version in the executable so metadata discovery cannot pick one.
 version_hook = Path(ROOT) / "build" / "camoufox_pm_version_hook.py"
-write_runtime_version_hook(version_hook, version("camoufox-profile-manager"))
+write_runtime_version_hook(version_hook, version("nexora"))
 
 datas = [(os.path.join(ROOT, "src", "camoufox_pm", "webui"), "camoufox_pm/webui")]
 datas += [(os.path.join(ROOT, "src", "camoufox_pm", "core", "action_capture_extension"),
            "camoufox_pm/core/action_capture_extension")]
-datas += [(os.path.join(SPECPATH, "camoufox-pm.svg"), ".")]
-datas += copy_metadata("camoufox-profile-manager")
+datas += [(os.path.join(SPECPATH, "nexora.svg"), ".")]
+datas += copy_metadata("nexora")
 datas += copy_metadata("playwright")
 datas += copy_metadata("camoucore")
 # The wrapper redirects imports to the shared launcher. Its version, defaults,
@@ -106,8 +106,8 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="camoufox-pm",
-    icon=os.path.join(SPECPATH, "camoufox-pm.ico") if sys.platform == "win32" else None,
+    name="nexora",
+    icon=os.path.join(SPECPATH, "nexora.ico") if sys.platform == "win32" else None,
     # Desktop entry point redirects absent streams to the writable data folder.
     console=False,
 )
@@ -138,16 +138,16 @@ coll = COLLECT(
     exe,
     capture_exe,
     *collect_tocs,
-    name="camoufox-pm",
+    name="nexora",
 )
 app = BUNDLE(
     coll,
-    name="Camoufox Profile Manager.app",
-    icon=os.path.join(SPECPATH, "camoufox-pm.icns"),
+    name="NEXORA.app",
+    icon=os.path.join(SPECPATH, "nexora.icns"),
     bundle_identifier="com.github.sincalanon.nexora",
     info_plist={
         "NSHighResolutionCapable": True,
-        "CFBundleShortVersionString": version("camoufox-profile-manager"),
+        "CFBundleShortVersionString": version("nexora"),
     },
 )
 

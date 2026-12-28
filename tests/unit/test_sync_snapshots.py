@@ -482,16 +482,16 @@ def test_reopened_descriptor_still_rejects_post_capture_change(area, compat, mon
 
 def test_local_sync_marker_excluded_but_nested_names_preserved(area, compat):
     root, data = area
-    (data / ".camoufox-pm-sync.json").write_text("local authority")
+    (data / ".nexora-sync.json").write_text("local authority")
     (data / "nested").mkdir()
-    (data / "nested" / ".camoufox-pm-sync.json").write_text("ordinary nested file")
+    (data / "nested" / ".nexora-sync.json").write_text("ordinary nested file")
     archive, stage = sample(area, compat)
     with zipfile.ZipFile(archive) as source:
-        assert "data/.camoufox-pm-sync.json" not in source.namelist()
-        assert "data/nested/.camoufox-pm-sync.json" in source.namelist()
+        assert "data/.nexora-sync.json" not in source.namelist()
+        assert "data/nested/.nexora-sync.json" in source.namelist()
 
 
-@pytest.mark.parametrize("name", [".camoufox-pm-sync.json", "data/.camoufox-pm-sync.json"])
+@pytest.mark.parametrize("name", [".nexora-sync.json", "data/.nexora-sync.json"])
 def test_archive_cannot_supply_local_sync_marker(area, compat, name):
     archive, stage = sample(area, compat)
     rewrite(archive, lambda entries: entries + [(zipfile.ZipInfo(name), b"copied authority")])

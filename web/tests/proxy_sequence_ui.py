@@ -137,7 +137,7 @@ class ProxySequenceUI(StageTwoUI):
         self.assertEqual(self.previews, [])
 
     def test_chinese_mapping_in_compact_window_with_keyboard_controls(self):
-        self.page.add_init_script("localStorage.setItem('camoufox-pm.ui-language', 'zh-CN')")
+        self.page.add_init_script("localStorage.setItem('nexora.ui-language', 'zh-CN')")
         self.page.set_viewport_size({'width': 375, 'height': 812})
         self.page.goto(self.origin + '/proxies/')
         self.page.get_by_role('button', name='按列表分配代理', exact=True).click()

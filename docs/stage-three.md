@@ -7,7 +7,7 @@ separate design.
 
 ## Getting started
 
-Create the first administrator with `camoufox-pm user add <username>` and log in.
+Create the first administrator with `nexora user add <username>` and log in.
 Open **Access** in the sidebar to add a user with an explicit role, select their
 profiles, and grant export separately where needed. The Activity tab filters by
 actor, action and result, pages through events and exports JSON. Password reset

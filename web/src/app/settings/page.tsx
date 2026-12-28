@@ -91,8 +91,8 @@ export default function SettingsPage() {
             <Toggle
               on={config.user_auth_enabled}
               label={t('User accounts')}
-              onText={t('Login is required. Manage accounts with: camoufox-pm user')}
-              offText={t('No user accounts. Create one with: camoufox-pm user add <name>')}
+              onText={t('Login is required. Manage accounts with: nexora user')}
+              offText={t('No user accounts. Create one with: nexora user add <name>')}
               warnWhenOff={config.host !== '127.0.0.1' && !config.api_key_set}
             />
             <Toggle

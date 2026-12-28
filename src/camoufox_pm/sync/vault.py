@@ -124,7 +124,7 @@ class OSVault:
 
     def __init__(self, namespace: str):
         try:
-            self.service = "camoufox-pm.sync." + _identifier(namespace)
+            self.service = "nexora.sync." + _identifier(namespace)
             module, name = {
                 "darwin": ("keyring.backends.macOS", "Keyring"),
                 "win32": ("keyring.backends.Windows", "WinVaultKeyring"),

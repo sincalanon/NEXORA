@@ -49,7 +49,7 @@ class DesktopUI(unittest.TestCase):
     def setUp(self):
         self.context = self.browser.new_context(viewport={"width": 1280, "height": 900})
         # NEXORA defaults to Chinese; these English-language tests pick English first.
-        self.context.add_init_script("try { if (!localStorage.getItem('camoufox-pm.ui-language')) localStorage.setItem('camoufox-pm.ui-language', 'en') } catch (e) {}")
+        self.context.add_init_script("try { if (!localStorage.getItem('nexora.ui-language')) localStorage.setItem('nexora.ui-language', 'en') } catch (e) {}")
         self.page = self.context.new_page()
         self.page.set_default_timeout(8000)
         self.calls = []

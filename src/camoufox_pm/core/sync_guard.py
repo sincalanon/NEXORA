@@ -23,7 +23,7 @@ from .update_permissions import (
     verify_private_path,
 )
 
-SYNC_MARKER = ".camoufox-pm-sync.json"
+SYNC_MARKER = ".nexora-sync.json"
 _MESSAGE = "Synchronized profile is blocked; reconcile checkout and recovery before continuing"
 _held: ContextVar[frozenset[tuple[object, str]]] = ContextVar(
     "sync_mutation_held", default=frozenset()

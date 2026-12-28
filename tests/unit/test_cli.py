@@ -37,7 +37,7 @@ def run(monkeypatch):
     monkeypatch.setenv("CPM_PORT", "8000")
 
     def invoke(*args: str):
-        monkeypatch.setattr(sys, "argv", ["camoufox-pm", *args])
+        monkeypatch.setattr(sys, "argv", ["nexora", *args])
         get_settings.cache_clear()
         cli.main()
         return started
@@ -96,7 +96,7 @@ def test_desktop_mode_hands_over_instead_of_serving_here(run, monkeypatch):
     assert started["timers"] == []
 
 
-# --- `camoufox-pm user ...` ---------------------------------------------------
+# --- `nexora user ...` ---------------------------------------------------
 
 
 @pytest.fixture
@@ -110,7 +110,7 @@ def run_user(monkeypatch, tmp_path):
     def invoke(*args: str, prompts: list[str] | None = None):
         answers = list(prompts or [])
         monkeypatch.setattr(cli.getpass, "getpass", lambda prompt="": answers.pop(0))
-        monkeypatch.setattr(sys, "argv", ["camoufox-pm", "user", *args])
+        monkeypatch.setattr(sys, "argv", ["nexora", "user", *args])
         get_settings.cache_clear()
         try:
             cli.main()

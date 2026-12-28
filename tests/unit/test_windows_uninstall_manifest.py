@@ -16,7 +16,7 @@ def test_manifest_removes_only_compiled_files_and_empty_directories(tmp_path):
     bundle = tmp_path / "bundle"
     nested = bundle / "_internal" / "nested"
     nested.mkdir(parents=True)
-    (bundle / "camoufox-pm.exe").touch()
+    (bundle / "nexora.exe").touch()
     (nested / "owned.txt").touch()
     output = tmp_path / "manifest.nsh"
     write_uninstall_manifest(bundle, output)
@@ -33,14 +33,14 @@ def test_manifest_removes_only_compiled_files_and_empty_directories(tmp_path):
 def test_rejects_linked_bundle_paths(tmp_path):
     bundle = tmp_path / "bundle"
     bundle.mkdir()
-    (bundle / "camoufox-pm.exe").touch()
+    (bundle / "nexora.exe").touch()
     (bundle / "redirected").symlink_to(tmp_path, target_is_directory=True)
     with pytest.raises(ValueError, match="reparse"):
         write_uninstall_manifest(bundle, tmp_path / "manifest.nsh")
 
 
 def test_rejects_reserved_uninstaller_payload(tmp_path):
-    (tmp_path / "camoufox-pm.exe").touch()
+    (tmp_path / "nexora.exe").touch()
     (tmp_path / "Uninstall.exe").touch()
     with pytest.raises(ValueError, match="reserved"):
         write_uninstall_manifest(tmp_path, tmp_path / "manifest.nsh")

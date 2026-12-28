@@ -229,7 +229,7 @@ def capture_probe(origin: str, *, frozen_host: Path | None = None):
         create_private_directory(root)
         profile = root / "leader"
         host = "cpm.capture." + secrets.token_hex(8)
-        addon_id = "capture-" + secrets.token_hex(8) + "@camoufox-pm.local"
+        addon_id = "capture-" + secrets.token_hex(8) + "@nexora.local"
         executable = frozen_host or source_host(root)
         broker = ProbeBroker(root, profile, Path(launch_path(active)), origin)
         try:

@@ -5,7 +5,7 @@ SetDateSave on
 !include "${UNINSTALL_MANIFEST}"
 Name "NEXORA 格界"
 OutFile "${OUTPUT}"
-InstallDir "$LOCALAPPDATA\Programs\Camoufox Profile Manager"
+InstallDir "$LOCALAPPDATA\Programs\NEXORA"
 RequestExecutionLevel user
 !define MUI_ABORTWARNING
 !define MUI_ICON "${ICON}"
@@ -13,7 +13,7 @@ RequestExecutionLevel user
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_RUN "$INSTDIR\camoufox-pm.exe"
+!define MUI_FINISHPAGE_RUN "$INSTDIR\nexora.exe"
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
@@ -73,15 +73,15 @@ Section "Install"
     SetOutPath "$INSTDIR"
     File /r "${BUNDLE}\*"
     WriteUninstaller "$INSTDIR\Uninstall.exe"
-    CreateDirectory "$SMPROGRAMS\Camoufox Profile Manager"
-    CreateShortcut "$SMPROGRAMS\Camoufox Profile Manager\NEXORA.lnk" "$INSTDIR\camoufox-pm.exe"
-    CreateShortcut "$SMPROGRAMS\Camoufox Profile Manager\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
-    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CamoufoxPM" "DisplayName" "NEXORA 格界"
-    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CamoufoxPM" "UninstallString" '"$INSTDIR\Uninstall.exe"'
-    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CamoufoxPM" "InstallLocation" "$INSTDIR"
-    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CamoufoxPM" "DisplayIcon" "$INSTDIR\camoufox-pm.exe,0"
-    WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CamoufoxPM" "NoModify" 1
-    WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CamoufoxPM" "NoRepair" 1
+    CreateDirectory "$SMPROGRAMS\NEXORA"
+    CreateShortcut "$SMPROGRAMS\NEXORA\NEXORA.lnk" "$INSTDIR\nexora.exe"
+    CreateShortcut "$SMPROGRAMS\NEXORA\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NEXORA" "DisplayName" "NEXORA 格界"
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NEXORA" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NEXORA" "InstallLocation" "$INSTDIR"
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NEXORA" "DisplayIcon" "$INSTDIR\nexora.exe,0"
+    WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NEXORA" "NoModify" 1
+    WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NEXORA" "NoRepair" 1
 SectionEnd
 !macro RemoveOwnedFile PATH
     ClearErrors
@@ -94,11 +94,11 @@ SectionEnd
 Section "Uninstall"
     !insertmacro ValidateBundlePaths "un."
     !insertmacro RemoveBundleFiles
-    Delete "$SMPROGRAMS\Camoufox Profile Manager\NEXORA.lnk"
-    Delete "$SMPROGRAMS\Camoufox Profile Manager\Uninstall.lnk"
-    RMDir "$SMPROGRAMS\Camoufox Profile Manager"
+    Delete "$SMPROGRAMS\NEXORA\NEXORA.lnk"
+    Delete "$SMPROGRAMS\NEXORA\Uninstall.lnk"
+    RMDir "$SMPROGRAMS\NEXORA"
     Delete "$INSTDIR\Uninstall.exe"
     RMDir "$INSTDIR"
-    DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\CamoufoxPM"
+    DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NEXORA"
     ; Keep profiles, encryption key and backups in the separate user data directory.
 SectionEnd

@@ -30,7 +30,7 @@ class WorkflowsUI(StageThreeUI):
             locale=self.ui_locale, viewport={"width": 1280, "height": 900}
         )
         if self.ui_locale == "en":
-            self.context.add_init_script("try { if (!localStorage.getItem('camoufox-pm.ui-language')) localStorage.setItem('camoufox-pm.ui-language', 'en') } catch (e) {}")
+            self.context.add_init_script("try { if (!localStorage.getItem('nexora.ui-language')) localStorage.setItem('nexora.ui-language', 'en') } catch (e) {}")
         self.page = self.context.new_page()
         self.page.set_default_timeout(8000)
         self.page.route("**/api/v1/**", self.route)

@@ -6,7 +6,7 @@
 #
 # The port is published to loopback (127.0.0.1) only, because the app is open by
 # default. Before exposing it beyond this host, create a user account
-# (`docker compose exec app uv run camoufox-pm user add <name>`) or set
+# (`docker compose exec app uv run nexora user add <name>`) or set
 # CPM_API_KEY, and set CPM_SECRET_KEY to encrypt proxy passwords at rest.
 services:
   app:

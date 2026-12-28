@@ -62,11 +62,11 @@ switch, so the configuration cannot contradict the database:
    compared in constant time. This is the machine-to-machine path: one shared
    secret with administrator authority, not a per-user or per-profile scoped
    token. Do not give this key to restricted operators/viewers.
-3. **User accounts exist** (`camoufox-pm user add <name>`) — humans log in with
+3. **User accounts exist** (`nexora user add <name>`) — humans log in with
    a username and password; a valid session **or** the API key passes. Accounts
    are managed through the administrator **Access** screen/API or the CLI.
    In open mode the first account can be created through Access or
-   `camoufox-pm user add <name>` and must be an administrator. Once accounts
+   `nexora user add <name>` and must be an administrator. Once accounts
    exist, user/grant administration requires administrator authority. The last
    administrator cannot be deleted or demoted, including through the CLI.
 
@@ -103,7 +103,7 @@ What protects a session:
 ## Deployment notes
 
 - The API binds to `127.0.0.1` by default. To expose it beyond localhost:
-  create a user account (`camoufox-pm user add <name>`) for humans and/or set
+  create a user account (`nexora user add <name>`) for humans and/or set
   `CPM_API_KEY` for machine clients, terminate TLS in a reverse proxy, and set
   `CPM_SECURE_COOKIES=1` so the session cookie is never sent over plain HTTP
   (the app itself does not serve TLS, so it cannot infer this behind a proxy).

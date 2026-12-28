@@ -39,7 +39,7 @@ EXPOSE 8000
 
 # The console script, so the container runs the same entry point as a local
 # install rather than a second, drifting invocation of uvicorn.
-CMD ["uv", "run", "camoufox-pm", "--host", "0.0.0.0", "--port", "8000", "--no-browser"]
+CMD ["uv", "run", "nexora", "--host", "0.0.0.0", "--port", "8000", "--no-browser"]
 
 FROM manager AS browser
 
@@ -56,6 +56,6 @@ RUN /app/.venv/bin/python -c 'from camoucore.fpgen_model import fpgen_data_dir; 
 
 COPY --chmod=755 scripts/docker-browser-entrypoint.sh /usr/local/bin/
 ENTRYPOINT ["tini", "--", "/usr/local/bin/docker-browser-entrypoint.sh"]
-CMD ["/app/.venv/bin/camoufox-pm", "--no-browser"]
+CMD ["/app/.venv/bin/nexora", "--no-browser"]
 
 FROM manager AS app

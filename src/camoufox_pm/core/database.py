@@ -1219,7 +1219,7 @@ class DatabaseManager:
         Deliberately absent from the HTTP API. A force-unlock button is the
         quickest route back to two machines on one identity, so it lives only
         behind the CLI, where reaching for it means deliberate shell access to
-        the host (``camoufox-pm unlock``).
+        the host (``nexora unlock``).
         """
         row = self._connection.execute(
             "SELECT locked_by FROM profiles WHERE id = ? AND locked_by IS NOT NULL",

@@ -1,6 +1,6 @@
 """Command-line launcher: run the API + bundled web UI as one process.
 
-Installed as the ``camoufox-pm`` console script. Starts the server and opens the
+Installed as the ``nexora`` console script. Starts the server and opens the
 web UI in the default browser. The ``user`` subcommands manage login accounts —
 they exist on the CLI, not the API, so the first user can be created without a
 chicken-and-egg lockout and creating accounts requires shell access to the host.
@@ -45,7 +45,7 @@ def main() -> None:
         validate_installed_process(sys.argv[2])
         return
     if len(sys.argv) >= 2 and sys.argv[1] == "--update-helper":
-        helper = argparse.ArgumentParser(prog="camoufox-pm --update-helper")
+        helper = argparse.ArgumentParser(prog="nexora --update-helper")
         helper.add_argument("action", choices=("apply", "resume", "rollback"))
         helper.add_argument("--confirm-timestamp")
         helper.add_argument("--wait-pid", type=int)
@@ -99,7 +99,7 @@ def main() -> None:
             bootstrap_desktop()
     settings = get_settings()
     parser = argparse.ArgumentParser(
-        prog="camoufox-pm",
+        prog="nexora",
         description="Run NEXORA (API + web UI) on one port.",
     )
     parser.add_argument("--host", default=settings.host, help="Bind address")
@@ -347,7 +347,7 @@ async def _run_leases_command() -> None:
 
 @_admitted_command
 async def _run_user_command(args: argparse.Namespace) -> None:
-    # Imported here so plain `camoufox-pm` startup does not pay for them.
+    # Imported here so plain `nexora` startup does not pay for them.
     from camoufox_pm.api.principal import Principal
     from camoufox_pm.core import auth
     from camoufox_pm.core.database import StorageManager
@@ -392,7 +392,7 @@ async def _run_user_command(args: argparse.Namespace) -> None:
         elif args.user_command == "list":
             users = await storage.list_users()
             if not users:
-                print("No users. Create one with: camoufox-pm user add <name>")
+                print("No users. Create one with: nexora user add <name>")
             for user in users:
                 print(f"{user['username']}\t(created {user['created_at']})")
     finally:

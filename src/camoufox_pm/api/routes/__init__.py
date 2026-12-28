@@ -1,4 +1,4 @@
-"""API routes for Camoufox Profile Manager."""
+"""API routes for NEXORA."""
 
 from . import groups, profiles, schedules, system
 

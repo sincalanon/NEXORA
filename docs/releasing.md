@@ -20,10 +20,10 @@ for package labels, integrity checks and normal OS approval prompts.
 
 | Platform | Release asset | Builder |
 | --- | --- | --- |
-| macOS Apple Silicon | `camoufox-pm-macos-arm64.dmg` | `macos-15` ARM runner |
-| macOS Intel | `camoufox-pm-macos-x86_64.dmg` | `macos-15-intel` runner |
-| Windows x64 | `camoufox-pm-windows-x86_64-setup.exe` | Windows 2022 + NSIS |
-| Linux x64 | `camoufox-pm-linux-x86_64.deb` and `.tar.gz` | Ubuntu 22.04 + bundled Qt webview |
+| macOS Apple Silicon | `nexora-macos-arm64.dmg` | `macos-15` ARM runner |
+| macOS Intel | `nexora-macos-x86_64.dmg` | `macos-15-intel` runner |
+| Windows x64 | `nexora-windows-x86_64-setup.exe` | Windows 2022 + NSIS |
+| Linux x64 | `nexora-linux-x86_64.deb` and `.tar.gz` | Ubuntu 22.04 + bundled Qt webview |
 
 Each desktop asset has a same-name `.sha256` sidecar, computed after final
 packaging. Checksums detect file corruption; checksums downloaded from the
@@ -37,7 +37,7 @@ internet). See [Microsoft’s deployment documentation](https://learn.microsoft.
 keeps the separate user data folder and unknown files inside the installation
 folder. The Windows packaging job tests exact-file removal, reinstall and
 redirected-path refusal before uploading installers. Linux `.deb` installs the bundle in
-`/opt/camoufox-pm`, a launcher in `/usr/bin`, and an Applications entry; the
+`/opt/nexora`, a launcher in `/usr/bin`, and an Applications entry; the
 tarball keeps the complete runnable bundle for other layouts. Its runtime still
 needs compatible system graphics libraries. AppImage, Linux ARM, Windows ARM,
 and full automatic app replacement are not shipped.
@@ -65,7 +65,7 @@ test checks the installed library for the required sequencer API as well.
    Build on each target platform; PyInstaller is not a cross compiler. Linux also
    needs `PyQt6`, `PyQt6-WebEngine`, `qtpy`, `dpkg-deb` and the shared libraries
    declared in the generated Debian control file. Windows needs NSIS (`makensis`).
-3. Install the wheel in a clean environment, run `camoufox-pm --no-browser`,
+3. Install the wheel in a clean environment, run `nexora --no-browser`,
    and confirm `/health` reports the release version. The frozen build also copies
    package metadata so its version is available to update checks.
 4. Download workflow artifacts and install them on real target systems. Verify
@@ -144,7 +144,7 @@ not bypass OS security prompts. See [the current recovery implementation](update
 
 PyPI publishing is off by default. Set repository variable `PUBLISH_TO_PYPI=true`
 and configure a PyPI Trusted Publisher for owner `polyackiy`, repository
-`camoufox-profile-manager`, workflow `release.yml`, environment `pypi`. Create
+`nexora`, workflow `release.yml`, environment `pypi`. Create
 that GitHub environment before enabling publishing. The release workflow uses
 OIDC rather than a PyPI API token. Desktop installation does not require PyPI.
 

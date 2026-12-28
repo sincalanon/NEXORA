@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 // Next's installed sharp dependency provides the SVG renderer on all build hosts.
 const require = createRequire(new URL("../web/package.json", import.meta.url));
 const sharp = require("sharp");
-const asset = (name) => new URL(`../packaging/camoufox-pm.${name}`, import.meta.url);
+const asset = (name) => new URL(`../packaging/nexora.${name}`, import.meta.url);
 const svg = await readFile(asset("svg"));
 const sizes = [16, 24, 32, 48, 64, 128, 256, 512, 1024];
 const images = new Map(await Promise.all(sizes.map(async (size) => [
@@ -48,4 +48,4 @@ windowsSizes.forEach((size, index) => {
   offset += image.length;
 });
 await writeFile(asset("ico"), Buffer.concat([directory, ...windowsSizes.map((size) => images.get(size))]));
-console.log("Generated PNG, ICNS and ICO from packaging/camoufox-pm.svg");
+console.log("Generated PNG, ICNS and ICO from packaging/nexora.svg");

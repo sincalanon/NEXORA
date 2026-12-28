@@ -54,7 +54,7 @@ with Client(config["address"], config["family"]) as peer:
         raise SystemExit(0)
 raise SystemExit(1)
 """
-ADDON = "synthetic@camoufox-pm.local"
+ADDON = "synthetic@nexora.local"
 ORIGIN = "https://example.invalid"
 # Pin the image reported by the OS, just as the manager does for Camoufox.
 # The venv's executable can be a redirector or a framework launcher, with

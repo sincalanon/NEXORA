@@ -112,7 +112,7 @@ async def test_export_and_offline_restore_fresh_identity_without_namespace(
     persisted = await manager.storage.get_profile(recovered.id)
     assert persisted.proxy.password == "synthetic-proxy-secret"
     assert not (manager.data_dir / "sync-control").exists()
-    assert not (Path(recovered.storage_path) / ".camoufox-pm-sync.json").exists()
+    assert not (Path(recovered.storage_path) / ".nexora-sync.json").exists()
     assert await manager.storage.list_schedules(recovered.id) == []
     assert await manager.storage.list_users() == []
     assert runtime[0].service.control.get("profile/" + area.profile.id) == control_before

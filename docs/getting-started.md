@@ -11,10 +11,10 @@ the release workflow; older releases may only contain Python packages.
 
 | Computer | File | Installation |
 | --- | --- | --- |
-| Mac with Apple Silicon (M1 or newer) | `camoufox-pm-macos-arm64.dmg` | Open the disk image, drag the app into Applications, then open it there. |
-| Mac with Intel processor | `camoufox-pm-macos-x86_64.dmg` | Open the disk image, drag the app into Applications, then open it there. |
-| Windows 10/11, 64-bit Intel/AMD | `camoufox-pm-windows-x86_64-setup.exe` | Run the installer, then open the app from the Start menu. Installs for your account. |
-| Ubuntu 22.04+ or compatible Debian, 64-bit Intel/AMD | `camoufox-pm-linux-x86_64.deb` | Open with the system software installer, then launch from Applications. |
+| Mac with Apple Silicon (M1 or newer) | `nexora-macos-arm64.dmg` | Open the disk image, drag the app into Applications, then open it there. |
+| Mac with Intel processor | `nexora-macos-x86_64.dmg` | Open the disk image, drag the app into Applications, then open it there. |
+| Windows 10/11, 64-bit Intel/AMD | `nexora-windows-x86_64-setup.exe` | Run the installer, then open the app from the Start menu. Installs for your account. |
+| Ubuntu 22.04+ or compatible Debian, 64-bit Intel/AMD | `nexora-linux-x86_64.deb` | Open with the system software installer, then launch from Applications. |
 
 If Microsoft WebView2 is missing on Windows, the installer downloads it through
 Microsoft’s official runtime bootstrapper; this needs internet access. If WebView2
@@ -22,7 +22,7 @@ is still unavailable, fix the connection or ask your administrator, then choose
 **Retry**. **Cancel** stops before replacing the manager’s existing files.
 
 Linux also has a portable `.tar.gz`: extract the complete folder and open its
-`camoufox-pm` executable. Keep the `_internal` directory beside it. The desktop
+`nexora` executable. Keep the `_internal` directory beside it. The desktop
 webview needs system graphics libraries; use the `.deb` where possible because
 it declares those dependencies. Other Linux distributions have not been validated.
 
@@ -40,7 +40,7 @@ The manager is available in English, Russian and Simplified Chinese. Choose
 manager remembers your choice when local storage is available. Interface language
 never changes a profile's fingerprint languages, timezone, cookies or settings.
 
-1. Open **Camoufox Profile Manager**. It keeps your data separately from the installed app.
+1. Open **NEXORA**. It keeps your data separately from the installed app.
 2. Choose **Choose browser** in the setup banner or Settings and select the
    Camoufox executable (on macOS, select **Camoufox.app**). In the web UI,
    enter its absolute path on the manager host and click **Use this path**.
@@ -129,9 +129,9 @@ The desktop app uses the same folder regardless of where you launch it:
 
 | System | Default data folder |
 | --- | --- |
-| macOS | `~/Library/Application Support/Camoufox Profile Manager/` |
-| Windows | `%LOCALAPPDATA%\Camoufox Profile Manager\` |
-| Linux | `$XDG_DATA_HOME/camoufox-profile-manager/` or `~/.local/share/camoufox-profile-manager/` |
+| macOS | `~/Library/Application Support/NEXORA/` |
+| Windows | `%LOCALAPPDATA%\NEXORA\` |
+| Linux | `$XDG_DATA_HOME/nexora/` or `~/.local/share/nexora/` |
 
 Keep the whole folder, including `profiles.db`, browser data, backups and
 `secret.key`. A fresh desktop install generates this encryption key; losing it
@@ -160,5 +160,5 @@ uv run python -m camoufox_pm.desktop
 
 On Linux, source desktop mode also needs a supported pywebview GUI backend and
 its system libraries. The packaged `.deb` bundles the Qt backend. For a web tab
-instead, use `uv sync`, build the UI, and run `uv run camoufox-pm`.
+instead, use `uv sync`, build the UI, and run `uv run nexora`.
 [CLI options](cli.md) and [profile settings](profile-settings.md) cover advanced use.

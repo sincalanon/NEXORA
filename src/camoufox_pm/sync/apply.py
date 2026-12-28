@@ -144,7 +144,7 @@ def _verify_tree(data: Path, metadata: SnapshotMetadata) -> None:
     actual = set()
     for path in data.rglob("*"):
         relative = path.relative_to(data).as_posix()
-        if relative in _LOCKS or relative == ".camoufox-pm-sync.json":
+        if relative in _LOCKS or relative == ".nexora-sync.json":
             # Do not stat/reopen a native lock held exclusively on Windows.
             # browser_profile_lock validated these entries before acquisition.
             continue

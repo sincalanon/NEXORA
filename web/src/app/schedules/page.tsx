@@ -360,7 +360,7 @@ export default function SchedulesPage() {
       <Modal
         open={formOpen}
         title={editing ? t('Edit schedule') : t('New schedule')}
-        subtitle={t("Times are read on the server's clock — the machine running camoufox-pm.")}
+        subtitle={t("Times are read on the server's clock — the machine running nexora.")}
         onClose={() => setFormOpen(false)}
         width={480}
         footer={

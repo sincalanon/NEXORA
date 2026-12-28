@@ -158,7 +158,7 @@ def _legacy_processes_stopped() -> bool:
             command = " ".join(process.cmdline()).lower()
             if any(
                 marker in command
-                for marker in ("camoufox_pm", "camoufox-pm", "camoufox profile manager")
+                for marker in ("camoufox_pm", "nexora", "camoufox profile manager")
             ) or name in (
                 "camoufox",
                 "camoufox.exe",

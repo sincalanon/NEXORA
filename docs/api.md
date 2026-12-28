@@ -31,7 +31,7 @@ is no separate auth switch:
 
    The key is compared in constant time. The web UI can send it too — paste it
    into the Settings screen, which stores it in that browser only.
-3. **Any user account exists** (`camoufox-pm user add <name>`): the API requires
+3. **Any user account exists** (`nexora user add <name>`): the API requires
    a login session — or the API key, so machine clients keep working the day a
    human account is created. The web UI shows a login screen; other clients call
    `POST /api/v1/auth/login` and carry the `cpm_session` cookie it sets. There
@@ -444,7 +444,7 @@ launch takes a lease on the profile, and `/api/v1/browsers/active` only sees
 this instance's browsers — the lease is what one instance knows about another's.
 Retry once the holder closes the browser, or wait out `CPM_LEASE_TTL` if that
 instance is gone. There is no force-unlock endpoint: releasing another
-instance's lease needs `camoufox-pm unlock` on the host.
+instance's lease needs `nexora unlock` on the host.
 
 ## Moving a profile
 

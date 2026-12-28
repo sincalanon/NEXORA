@@ -20,7 +20,7 @@ def run(installer: Path) -> None:
         raise RuntimeError("Windows only")
     import winreg
 
-    key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\CamoufoxPM"
+    key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\NEXORA"
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key):
             raise RuntimeError("Use a disposable account without an existing manager installation")
@@ -73,7 +73,7 @@ def run(installer: Path) -> None:
 
         try:
             install()
-            assert (target / "camoufox-pm.exe").is_file()
+            assert (target / "nexora.exe").is_file()
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key) as registration:
                 command, kind = winreg.QueryValueEx(registration, "UninstallString")
                 assert kind == winreg.REG_SZ
@@ -97,9 +97,7 @@ def run(installer: Path) -> None:
             ]
             kernel.CreateFileW.restype = ctypes.c_void_p
             kernel.CloseHandle.argtypes = [ctypes.c_void_p]
-            locked = kernel.CreateFileW(
-                str(target / "camoufox-pm.exe"), 0x80000000, 0, None, 3, 0, None
-            )
+            locked = kernel.CreateFileW(str(target / "nexora.exe"), 0x80000000, 0, None, 3, 0, None)
             assert locked != ctypes.c_void_p(-1).value, "Could not lock fixture executable"
             try:
                 uninstall(3)
@@ -123,14 +121,14 @@ def run(installer: Path) -> None:
                 uninstall(2)
                 assert sentinel.read_bytes() == expected[sentinel]
                 assert redirected_owned.read_bytes() == expected[redirected_owned]
-                assert (target / "camoufox-pm.exe").is_file()
+                assert (target / "nexora.exe").is_file()
                 assert (target / "Uninstall.exe").is_file()
             finally:
                 payload.rmdir()  # Remove the junction itself, never its target.
                 saved.rename(payload)
             uninstall()
             preserved()
-            assert not (target / "camoufox-pm.exe").exists()
+            assert not (target / "nexora.exe").exists()
             assert not (target / "Uninstall.exe").exists()
             assert list(payload.iterdir()) == [nested]
             try:

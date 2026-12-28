@@ -17,7 +17,7 @@ def main():
         )
         browser = pw.chromium.launch()
         page = browser.new_page(locale="en", offline=True)
-        page.add_init_script("try { localStorage.setItem('camoufox-pm.ui-language', 'en') } catch (e) {}")
+        page.add_init_script("try { localStorage.setItem('nexora.ui-language', 'en') } catch (e) {}")
         page.set_default_timeout(3000)
         page.goto(path.as_uri())
         panel = page.get_by_role("region")

@@ -22,10 +22,10 @@ class FrozenVersionTests(unittest.TestCase):
 
     def resolve_version(self, frozen, stamped):
         with tempfile.TemporaryDirectory() as temporary:
-            metadata = Path(temporary) / "camoufox_profile_manager-0.6.0rc7.dist-info"
+            metadata = Path(temporary) / "nexora-0.6.0rc7.dist-info"
             metadata.mkdir()
             (metadata / "METADATA").write_text(
-                "Name: camoufox-profile-manager\nVersion: 0.6.0rc7\n", encoding="utf-8"
+                "Name: nexora\nVersion: 0.6.0rc7\n", encoding="utf-8"
             )
             hook = Path(temporary) / "runtime_hook.py"
             self.version_hook_module().write_runtime_version_hook(hook, stamped)
@@ -79,8 +79,8 @@ class FrozenVersionTests(unittest.TestCase):
                 [sys.executable, "-c", code], check=True, capture_output=True, text=True
             )
             self.assertEqual(result.stdout.strip(), repr(value))
-        source = (ROOT / "packaging/camoufox-pm.spec").read_text(encoding="utf-8")
-        self.assertIn('version("camoufox-profile-manager")', source)
+        source = (ROOT / "packaging/nexora.spec").read_text(encoding="utf-8")
+        self.assertIn('version("nexora")', source)
         self.assertIn("runtime_hooks=[str(version_hook)]", source)
 
 

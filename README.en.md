@@ -1,4 +1,4 @@
-# Camoufox Profile Manager
+# NEXORA
 
 [![CI](https://github.com/sincalanon/NEXORA/actions/workflows/ci.yml/badge.svg)](https://github.com/sincalanon/NEXORA/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -58,7 +58,7 @@ from it in January still looks like the same computer in June.
   [proxy guide](docs/proxy-library.md) and [protocol acceptance matrix](docs/proxy-support.md).
 - **Multi-user, when you need it.** Nothing to configure for the usual case: the
   app binds to loopback and is open. Set `CPM_API_KEY` for machine clients, or
-  create an account (`camoufox-pm user add`) and humans get a login screen —
+  create an account (`nexora user add`) and humans get a login screen —
   argon2id hashes, HttpOnly session cookies, a logout that really invalidates.
   Administrators assign operator/viewer roles, profile access and separate export
   grants from **Access**, with a searchable activity log. See [roles and access](docs/stage-three.md).
@@ -123,12 +123,12 @@ of plausible parts.
 
    | Computer | Download |
    | --- | --- |
-   | Mac, Apple Silicon (M1 or newer) | `camoufox-pm-macos-arm64.dmg` |
-   | Mac, Intel | `camoufox-pm-macos-x86_64.dmg` |
-   | Windows 10/11, Intel/AMD 64-bit | `camoufox-pm-windows-x86_64-setup.exe` |
-   | Ubuntu 22.04+/compatible Debian, Intel/AMD 64-bit | `camoufox-pm-linux-x86_64.deb` |
+   | Mac, Apple Silicon (M1 or newer) | `nexora-macos-arm64.dmg` |
+   | Mac, Intel | `nexora-macos-x86_64.dmg` |
+   | Windows 10/11, Intel/AMD 64-bit | `nexora-windows-x86_64-setup.exe` |
+   | Ubuntu 22.04+/compatible Debian, Intel/AMD 64-bit | `nexora-linux-x86_64.deb` |
 
-2. Install and open **Camoufox Profile Manager**. You do not need Python, Node.js
+2. Install and open **NEXORA**. You do not need Python, Node.js
    or a terminal. On Mac, drag the app into Applications first.
 3. Click **Choose browser** to use an existing Camoufox installation or
    **Install browser** to download one. On macOS, select **Camoufox.app**.
@@ -151,7 +151,7 @@ uv run python scripts/build_webui.py
 uv run python -m camoufox_pm.desktop
 ```
 
-To use a browser tab instead of a desktop window, run `uv run camoufox-pm`.
+To use a browser tab instead of a desktop window, run `uv run nexora`.
 This CLI keeps the existing `data/profiles.db` path by default. The desktop
 launcher uses a persistent OS data folder. See [CLI options](docs/cli.md).
 On Linux, source desktop mode needs a supported pywebview GUI backend and system
@@ -248,7 +248,7 @@ uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_
 ```
 
 Create the first administrator from the CLI, then manage users, roles and profile
-grants in **Access** in the web UI. CLI account management remains available: `camoufox-pm user add
+grants in **Access** in the web UI. CLI account management remains available: `nexora user add
 <name>` creates one, and from then on the API and UI require a login (see
 [SECURITY.md](SECURITY.md#authentication)).
 
@@ -266,8 +266,8 @@ the browser runs and expires `CPM_LEASE_TTL` seconds after an instance stops
 renewing, so a machine that died does not lock its profiles forever.
 
 ```bash
-camoufox-pm leases          # who holds what
-camoufox-pm unlock <id>     # force-release, after checking the holder is gone
+nexora leases          # who holds what
+nexora unlock <id>     # force-release, after checking the holder is gone
 ```
 
 Force-release is CLI-only by design: it is the one operation that can put two
@@ -327,7 +327,7 @@ it. See [CHANGELOG.md](CHANGELOG.md).
 ```
 src/camoufox_pm/
 ├── main.py             FastAPI app; serves the API and the bundled UI
-├── cli.py              the camoufox-pm command, including user accounts
+├── cli.py              the nexora command, including user accounts
 ├── config.py           environment-based settings
 ├── core/
 │   ├── models.py            profiles, groups, browser settings, schedules
@@ -372,7 +372,7 @@ that would otherwise be against a service's rules acceptable.
 
 ## License
 
-[MIT](LICENSE) © Camoufox Profile Manager Contributors.
+[MIT](LICENSE) © NEXORA Contributors.
 
 Built on [Camoufox](https://github.com/daijro/camoufox) by daijro.
 

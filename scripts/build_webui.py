@@ -2,7 +2,7 @@
 """Build the web UI as a static export and bundle it into the Python package.
 
 Runs ``npm run build:static`` in ``web/`` and copies the result into
-``src/camoufox_pm/webui/`` so ``camoufox-pm`` (and an installed wheel) can serve
+``src/camoufox_pm/webui/`` so ``nexora`` (and an installed wheel) can serve
 the UI on the same origin as the API. Requires Node.js.
 
     python scripts/build_webui.py

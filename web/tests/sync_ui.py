@@ -313,7 +313,7 @@ class SyncUI(StageThreeUI):
         self.assertEqual(sent[0]["target_device_id"], "other-device")
 
     def test_chinese_sync_settings(self):
-        self.page.add_init_script("localStorage.setItem('camoufox-pm.ui-language', 'zh-CN')")
+        self.page.add_init_script("localStorage.setItem('nexora.ui-language', 'zh-CN')")
         self.page.goto(self.origin + "/settings/")
         expect(self.page.get_by_role("heading", name="\u8bbe\u5907\u540c\u6b65")).to_be_visible()
 

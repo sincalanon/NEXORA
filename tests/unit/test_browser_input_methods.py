@@ -43,7 +43,7 @@ def test_headless_and_other_platforms_keep_their_preferences(monkeypatch, platfo
 def test_frozen_linux_restores_host_libraries_for_browser_only(linux, monkeypatch, original_path):
     """Bundled GLib used to make the system im-fcitx5.so fail to load."""
     monkeypatch.setattr(bs.sys, "frozen", True)
-    monkeypatch.setenv("LD_LIBRARY_PATH", "/opt/camoufox-pm/_internal")
+    monkeypatch.setenv("LD_LIBRARY_PATH", "/opt/nexora/_internal")
     if original_path is None:
         monkeypatch.delenv("LD_LIBRARY_PATH_ORIG", raising=False)
     else:

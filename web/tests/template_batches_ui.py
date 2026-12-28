@@ -189,7 +189,7 @@ class TemplateBatchesUI(StageTwoUI):
         self.assertEqual(self.creations[0], self.creations[1])
 
     def test_chinese_creation_flow_preserves_names_and_substitutes_counts(self):
-        self.page.add_init_script("localStorage.setItem('camoufox-pm.ui-language', 'zh-CN')")
+        self.page.add_init_script("localStorage.setItem('nexora.ui-language', 'zh-CN')")
         self.page.goto(self.origin + "/templates/")
         self.page.get_by_role("button", name="批量创建", exact=True).click()
         dialog = self.page.get_by_role("dialog", name="从模板批量创建配置")

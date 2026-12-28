@@ -1,4 +1,4 @@
-# Camoufox Profile Manager
+# NEXORA
 
 [![CI](https://github.com/sincalanon/NEXORA/actions/workflows/ci.yml/badge.svg)](https://github.com/sincalanon/NEXORA/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -55,7 +55,7 @@ Self-hosted менеджер профилей антидетект-браузе�
   жёлтым или красным, — а выделенные профили проверяются одной кнопкой.
 - **Несколько пользователей, когда нужно.** Для обычного случая настраивать
   нечего: приложение слушает loopback и открыто. Задайте `CPM_API_KEY` для
-  машинных клиентов или заведите аккаунт (`camoufox-pm user add`) — и для людей
+  машинных клиентов или заведите аккаунт (`nexora user add`) — и для людей
   появится экран входа: хеши argon2id, HttpOnly-куки сессии и выход, который
   действительно инвалидирует сессию.
 - **Перенос профиля куда угодно.** Экспорт профиля вместе с фингерпринтом *и*
@@ -101,12 +101,12 @@ Self-hosted менеджер профилей антидетект-браузе�
 
    | Компьютер | Файл |
    | --- | --- |
-   | Mac, Apple Silicon (M1 и новее) | `camoufox-pm-macos-arm64.dmg` |
-   | Mac, Intel | `camoufox-pm-macos-x86_64.dmg` |
-   | Windows 10/11, Intel/AMD 64 бит | `camoufox-pm-windows-x86_64-setup.exe` |
-   | Ubuntu 22.04+/совместимый Debian, Intel/AMD 64 бит | `camoufox-pm-linux-x86_64.deb` |
+   | Mac, Apple Silicon (M1 и новее) | `nexora-macos-arm64.dmg` |
+   | Mac, Intel | `nexora-macos-x86_64.dmg` |
+   | Windows 10/11, Intel/AMD 64 бит | `nexora-windows-x86_64-setup.exe` |
+   | Ubuntu 22.04+/совместимый Debian, Intel/AMD 64 бит | `nexora-linux-x86_64.deb` |
 
-2. Установите и откройте **Camoufox Profile Manager**. Python, Node.js и терминал
+2. Установите и откройте **NEXORA**. Python, Node.js и терминал
    не нужны. На Mac сначала перенесите приложение в Applications.
 3. Нажмите **Install browser**, дождитесь загрузки и создайте первый профиль.
    Приложение показывает ход установки и позволяет повторить её при ошибке.
@@ -128,7 +128,7 @@ uv run python scripts/build_webui.py
 uv run python -m camoufox_pm.desktop
 ```
 
-Для запуска во вкладке браузера выполните `uv run camoufox-pm`. CLI по-прежнему
+Для запуска во вкладке браузера выполните `uv run nexora`. CLI по-прежнему
 хранит данные в `data/profiles.db`; настольный запуск использует постоянную
 системную папку. Подробнее: [CLI](docs/cli.md).
 В Linux запуск из исходников требует графического backend для pywebview и его
@@ -206,7 +206,7 @@ Compose. При пересоздании контейнера указывайт
 uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
-Учётные записи для веб-интерфейса заводятся из CLI: `camoufox-pm user add
+Учётные записи для веб-интерфейса заводятся из CLI: `nexora user add
 <name>` создаёт запись, и с этого момента API и интерфейс требуют входа (см.
 [SECURITY.md](SECURITY.md#authentication)).
 
@@ -253,7 +253,7 @@ uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_
 ```
 src/camoufox_pm/
 ├── main.py             приложение FastAPI; отдаёт API и встроенный интерфейс
-├── cli.py              команда camoufox-pm, включая учётные записи
+├── cli.py              команда nexora, включая учётные записи
 ├── config.py           настройки из переменных окружения
 ├── core/
 │   ├── models.py            профили, группы, настройки браузера, расписания
@@ -298,7 +298,7 @@ uv run pytest -m browser          # запускает настоящий бра
 
 ## Лицензия
 
-[MIT](LICENSE) © Camoufox Profile Manager Contributors.
+[MIT](LICENSE) © NEXORA Contributors.
 
 Построено на [Camoufox](https://github.com/daijro/camoufox) от daijro.
 

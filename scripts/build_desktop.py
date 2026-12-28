@@ -38,9 +38,9 @@ def package_desktop() -> list[Path]:
         stage = ROOT / "build" / "dmg"
         shutil.rmtree(stage, ignore_errors=True)
         stage.mkdir(parents=True)
-        shutil.copytree(DIST / "Camoufox Profile Manager.app", stage / "Camoufox Profile Manager.app", symlinks=True)
+        shutil.copytree(DIST / "NEXORA.app", stage / "NEXORA.app", symlinks=True)
         (stage / "Applications").symlink_to("/Applications")
-        output = DIST / f"camoufox-pm-macos-{arch}.dmg"
+        output = DIST / f"nexora-macos-{arch}.dmg"
         create_dmg(stage, output)
         return [output]
     if sys.platform == "win32":
@@ -70,36 +70,36 @@ def package_desktop() -> list[Path]:
             check=True,
         )
         manifest = ROOT / "build" / "windows-uninstall.nsh"
-        write_uninstall_manifest(DIST / "camoufox-pm", manifest)
-        output = DIST / f"camoufox-pm-windows-{arch}-setup.exe"
-        subprocess.run([makensis, f"/DBUNDLE={DIST / 'camoufox-pm'}", f"/DOUTPUT={output}", f"/DWEBVIEW2={bootstrapper}", f"/DUNINSTALL_MANIFEST={manifest}", f"/DICON={ROOT / 'packaging' / 'camoufox-pm.ico'}", str(ROOT / "packaging" / "installer.nsi")], check=True)
+        write_uninstall_manifest(DIST / "nexora", manifest)
+        output = DIST / f"nexora-windows-{arch}-setup.exe"
+        subprocess.run([makensis, f"/DBUNDLE={DIST / 'nexora'}", f"/DOUTPUT={output}", f"/DWEBVIEW2={bootstrapper}", f"/DUNINSTALL_MANIFEST={manifest}", f"/DICON={ROOT / 'packaging' / 'nexora.ico'}", str(ROOT / "packaging" / "installer.nsi")], check=True)
         return [output]
     if not sys.platform.startswith("linux"):
         raise SystemExit(f"Packaging not supported on {sys.platform}")
-    bundle = DIST / "camoufox-pm"
-    output = DIST / f"camoufox-pm-linux-{arch}.tar.gz"
+    bundle = DIST / "nexora"
+    output = DIST / f"nexora-linux-{arch}.tar.gz"
     with tarfile.open(output, "w:gz") as archive:
-        archive.add(bundle, arcname="camoufox-pm")
+        archive.add(bundle, arcname="nexora")
     deb_root = ROOT / "build" / "deb"
     shutil.rmtree(deb_root, ignore_errors=True)
-    shutil.copytree(bundle, deb_root / "opt" / "camoufox-pm", symlinks=True)
+    shutil.copytree(bundle, deb_root / "opt" / "nexora", symlinks=True)
     bin_dir = deb_root / "usr" / "bin"
     bin_dir.mkdir(parents=True)
-    (bin_dir / "camoufox-pm").symlink_to("/opt/camoufox-pm/camoufox-pm")
+    (bin_dir / "nexora").symlink_to("/opt/nexora/nexora")
     applications = deb_root / "usr" / "share" / "applications"
     applications.mkdir(parents=True)
-    shutil.copy2(ROOT / "packaging" / "camoufox-pm.desktop", applications)
+    shutil.copy2(ROOT / "packaging" / "nexora.desktop", applications)
     icon_dir = deb_root / "usr" / "share" / "icons" / "hicolor" / "scalable" / "apps"
     icon_dir.mkdir(parents=True)
-    shutil.copy2(ROOT / "packaging" / "camoufox-pm.svg", icon_dir)
+    shutil.copy2(ROOT / "packaging" / "nexora.svg", icon_dir)
     # Debian uses '~' to order a prerelease before the corresponding final version.
-    version = re.sub(r"(a|b|rc)(\d+)$", r"~\1\2", installed_version("camoufox-profile-manager"))
+    version = re.sub(r"(a|b|rc)(\d+)$", r"~\1\2", installed_version("nexora"))
     control = deb_root / "DEBIAN"
     control.mkdir()
     deb_arch = {"x86_64": "amd64", "arm64": "arm64"}[arch]
     (control / "control").write_text(
-        f"Package: camoufox-pm\nVersion: {version}\nArchitecture: {deb_arch}\n"
-        "Maintainer: Camoufox Profile Manager Contributors\n"
+        f"Package: nexora\nVersion: {version}\nArchitecture: {deb_arch}\n"
+        "Maintainer: NEXORA Contributors\n"
         "Section: web\nPriority: optional\n"
         "Depends: libc6 (>= 2.35), libstdc++6 (>= 12), libx11-6, libegl1, libgl1, libwayland-server0, libxkbcommon0, libxcb-cursor0, "
         "libnss3, libasound2t64 | libasound2 (>= 1.2.6), libxcomposite1, libxdamage1, libxrandr2, libxtst6, libgbm1, "
@@ -107,7 +107,7 @@ def package_desktop() -> list[Path]:
         "libxcb-render-util0, libxcb-shape0, libxcb-xinerama0, libxcb-xkb1, libxkbcommon-x11-0, libxkbfile1, libx11-xcb1\n"
         "Description: Persistent Camoufox browser profile manager\n"
     )
-    deb = DIST / f"camoufox-pm-linux-{arch}.deb"
+    deb = DIST / f"nexora-linux-{arch}.deb"
     subprocess.run(["dpkg-deb", "--build", "--root-owner-group", str(deb_root), str(deb)], check=True)
     return [deb, output]
 
@@ -133,7 +133,7 @@ def main() -> int:
         return 0
     if not args.package_only:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "build_webui.py")], check=True)
-        subprocess.run([sys.executable, "-m", "PyInstaller", str(ROOT / "packaging" / "camoufox-pm.spec"), "--noconfirm", "--clean"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "-m", "PyInstaller", str(ROOT / "packaging" / "nexora.spec"), "--noconfirm", "--clean"], cwd=ROOT, check=True)
     if args.package or args.package_only:
         files = package_desktop()
         write_checksums(files)

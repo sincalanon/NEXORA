@@ -2,7 +2,7 @@
 Type=Application
 Name=NEXORA 格界
 Comment=Manage persistent Camoufox browser profiles
-Exec=camoufox-pm
-Icon=camoufox-pm
+Exec=nexora
+Icon=nexora
 Terminal=false
 Categories=Network;WebBrowser;

@@ -93,7 +93,7 @@ def test_desktop_recovery_never_bootstraps_or_generates_key(tmp_path, monkeypatc
         raise AssertionError("Recovery must never create a replacement key")
 
     monkeypatch.setattr(config, "bootstrap_desktop", forbidden_bootstrap)
-    monkeypatch.setattr(sys, "argv", ["camoufox-pm", "--desktop", "update-recovery", "status"])
+    monkeypatch.setattr(sys, "argv", ["nexora", "--desktop", "update-recovery", "status"])
     cli.main()
     assert "idle" in capsys.readouterr().out
     assert not (tmp_path / "desktop" / "secret.key").exists()
@@ -109,14 +109,14 @@ def test_legacy_scan_allows_known_uv_recovery_ancestor(monkeypatch):
     launcher = SimpleNamespace(
         pid=123,
         name=lambda: "uv",
-        cmdline=lambda: ["uv", "run", "camoufox-pm", "update-recovery", "checkpoint"],
+        cmdline=lambda: ["uv", "run", "nexora", "update-recovery", "checkpoint"],
         username=lambda: "user",
     )
     current = SimpleNamespace(pid=os.getpid(), username=lambda: "user", parents=lambda: [launcher])
     monkeypatch.setattr(psutil, "Process", lambda: current)
     monkeypatch.setattr(psutil, "process_iter", lambda: [launcher])
     assert recovery._legacy_processes_stopped()
-    launcher.name = lambda: "Camoufox Profile Manager"
+    launcher.name = lambda: "NEXORA"
     assert not recovery._legacy_processes_stopped()
 
 

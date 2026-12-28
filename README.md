@@ -35,7 +35,7 @@ Cookie、存储和历史记录。一月份用它登录的账号，到六月份�
   “检测代理”会显示真实出口 IP、国家、延迟，并提示时区与出口国家是否矛盾。
 - **代理库**：保存命名代理、批量导入、按顺序预览分配，或一次分配给多个配置。
 - **多用户与权限**：默认仅监听本机；可设置 `CPM_API_KEY`，或用
-  `camoufox-pm user add` 创建账号，启用登录、角色（操作员/只读）与操作日志。
+  `nexora user add` 创建账号，启用登录、角色（操作员/只读）与操作日志。
 - **加密设备同步（实验性）**：通过自托管中继在受信任设备间交接已关闭的配置。
 - **配置迁移**：将指纹与浏览器数据一起导出为单个归档，在另一台电脑上导入。
 - **Cookie 导入导出**：支持 JSON 与 Netscape 格式，带校验、合并/替换和替换前备份。
@@ -50,10 +50,10 @@ Cookie、存储和历史记录。一月份用它登录的账号，到六月份�
 
 | 系统 | 文件 |
 | --- | --- |
-| Windows 10/11（64 位） | `camoufox-pm-windows-x86_64-setup.exe` |
-| macOS Apple Silicon | `camoufox-pm-macos-arm64.dmg` |
-| macOS Intel | `camoufox-pm-macos-x86_64.dmg` |
-| Ubuntu 22.04+ / Debian（64 位） | `camoufox-pm-linux-x86_64.deb` |
+| Windows 10/11（64 位） | `nexora-windows-x86_64-setup.exe` |
+| macOS Apple Silicon | `nexora-macos-arm64.dmg` |
+| macOS Intel | `nexora-macos-x86_64.dmg` |
+| Ubuntu 22.04+ / Debian（64 位） | `nexora-linux-x86_64.deb` |
 
 安装包未做代码签名，首次运行时系统可能弹出安全提示，选择“仍要运行”即可。
 首次启动会自动下载 Camoufox 浏览器内核。
@@ -70,7 +70,7 @@ uv run python scripts/build_webui.py
 uv run python -m camoufox_pm.desktop
 ```
 
-想在浏览器标签页里使用而不是桌面窗口：`uv run camoufox-pm`，然后打开显示的地址。
+想在浏览器标签页里使用而不是桌面窗口：`uv run nexora`，然后打开显示的地址。
 
 打包桌面版：`uv sync --extra build` 后执行 `uv run python scripts/build_desktop.py --package`。
 
@@ -93,8 +93,8 @@ cd web && npm ci && npm test && npm run lint
 ## 许可与致谢
 
 本项目基于 MIT 协议发布。NEXORA 衍生自开源项目
-[Camoufox Profile Manager](https://github.com/polyackiy/camoufox-profile-manager)
-（MIT，© 2026 Camoufox Profile Manager Contributors），浏览器内核为
+[NEXORA](https://github.com/polyackiy/camoufox-profile-manager)
+（MIT，© 2026 NEXORA Contributors），浏览器内核为
 [Camoufox](https://github.com/daijro/camoufox)。原版权声明保留在 [LICENSE](LICENSE) 中。
 
 请遵守所在地法律法规及各平台服务条款，合法合规使用本工具。

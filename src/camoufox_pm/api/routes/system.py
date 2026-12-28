@@ -240,7 +240,7 @@ async def get_system_info():
         success=True,
         message="NEXORA API",
         data=SystemInfoData(
-            name="camoufox-profile-manager",
+            name="nexora",
             version=__version__,
             description="Antidetect browser profile manager API",
             uptime_seconds=int(time.time() - startup_time),

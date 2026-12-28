@@ -54,14 +54,14 @@ def test_failed_desktop_never_takes_successful_process_exit(monkeypatch):
     "arguments",
     [
         [
-            "camoufox-pm",
+            "nexora",
             "-B",
             "-S",
             "-I",
             "-c",
             "from multiprocessing.resource_tracker import main;main(22)",
         ],
-        ["camoufox-pm", "--multiprocessing-fork", "tracker_fd=6", "pipe_handle=8"],
+        ["nexora", "--multiprocessing-fork", "tracker_fd=6", "pipe_handle=8"],
     ],
 )
 def test_helper_dispatch_exits_without_importing_desktop(monkeypatch, arguments):
@@ -103,7 +103,7 @@ def test_sdk_renderer_child_uses_pipes_without_opening_desktop(monkeypatch, caps
             finish_packaged_desktop=lambda: None,
         ),
     )
-    monkeypatch.setattr(sys, "argv", ["camoufox-pm", "-m", "camoucore.camoufox.host_rendering"])
+    monkeypatch.setattr(sys, "argv", ["nexora", "-m", "camoucore.camoufox.host_rendering"])
     monkeypatch.setattr(
         sys,
         "stdin",

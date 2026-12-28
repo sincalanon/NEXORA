@@ -155,7 +155,7 @@ def export_profile(
     """Write ``profile`` and its browser data into a zip at ``destination``."""
     manifest = {
         "format_version": FORMAT_VERSION,
-        "produced_by": f"camoufox-pm {__version__}",
+        "produced_by": f"nexora {__version__}",
         "profile_id": profile.id,
         "profile_name": profile.name,
     }

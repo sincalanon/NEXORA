@@ -1,4 +1,4 @@
-"""API models for Camoufox Profile Manager."""
+"""API models for NEXORA."""
 
 from .groups import (
     GroupCreateRequest,

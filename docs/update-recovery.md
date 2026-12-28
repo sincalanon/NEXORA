@@ -12,8 +12,8 @@ public releases (including stable releases) and source installations.
 Close every manager instance and browser before running:
 
 ```sh
-camoufox-pm update-recovery checkpoint
-camoufox-pm update-recovery status
+nexora update-recovery checkpoint
+nexora update-recovery status
 ```
 
 Use the same working directory, database configuration and encryption key source
@@ -21,7 +21,7 @@ on every invocation. Desktop users add `--desktop` so the stable desktop databas
 is selected; put this global flag before the subcommand:
 
 ```sh
-camoufox-pm --desktop update-recovery checkpoint
+nexora --desktop update-recovery checkpoint
 ```
 
 Packaged applications dispatch the same recovery arguments before starting the
@@ -29,10 +29,10 @@ server or generating encryption keys. For example on macOS, invoke the bundle
 executable from Terminal (adjust the installed application name/path):
 
 ```sh
-"/Applications/Camoufox Profile Manager.app/Contents/MacOS/camoufox-pm" --desktop update-recovery status
+"/Applications/NEXORA.app/Contents/MacOS/nexora" --desktop update-recovery status
 ```
 
-On Windows, invoke the installed `camoufox-pm.exe` with these arguments from
+On Windows, invoke the installed `nexora.exe` with these arguments from
 PowerShell; on Linux invoke the installed desktop executable. Windowed bundles
 without stdout/stderr append command output to
 `update-control/recovery-command.log` beside the configured database. Open that
@@ -51,7 +51,7 @@ To restore, close every manager instance and browser, keep the compatible manage
 installer available and acknowledge the loss of changes since the checkpoint:
 
 ```sh
-camoufox-pm update-recovery restore --checkpoint-id ID --confirm-timestamp TIMESTAMP
+nexora update-recovery restore --checkpoint-id ID --confirm-timestamp TIMESTAMP
 ```
 
 The checkpoint records manager/wrapper versions and the configured browser identifier.
@@ -72,7 +72,7 @@ read-only checkpoint creation (`checkpoint_interrupted`) can be cancelled.
 Partial checkpoint copies are retained:
 
 ```sh
-camoufox-pm update-recovery cancel
+nexora update-recovery cancel
 ```
 
 A restart during maintenance refuses to migrate/open application data. The offline

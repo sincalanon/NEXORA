@@ -56,7 +56,7 @@ def native_registration(root: Path, host: str, addon_id: str, executable: Path):
     payload = json.dumps(
         {
             "name": host,
-            "description": "Camoufox Profile Manager action capture",
+            "description": "NEXORA action capture",
             "path": str(executable),
             "type": "stdio",
             "allowed_extensions": [addon_id],
@@ -112,7 +112,7 @@ def prepare_capture_addon(
     pattern = f"{parsed.scheme}://{parsed.hostname}/*"
     manifest = {
         "manifest_version": 2,
-        "name": "Camoufox Profile Manager action capture",
+        "name": "NEXORA action capture",
         "version": "0.1",
         "browser_specific_settings": {"gecko": {"id": addon_id}},
         "permissions": ["nativeMessaging", "tabs", pattern],

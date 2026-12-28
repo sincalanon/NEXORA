@@ -50,7 +50,7 @@ def write_uninstall_manifest(bundle: Path, output: Path) -> None:
                 files.append(relative)
             else:
                 raise ValueError("Windows bundle contains a special file")
-    if "camoufox-pm.exe" not in files:
+    if "nexora.exe" not in files:
         raise ValueError("Windows bundle has no manager executable")
     lines = [
         "; Generated from the bundle at build time. Do not edit.",

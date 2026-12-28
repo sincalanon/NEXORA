@@ -18,11 +18,11 @@ All publisher-signing and notarization steps were skipped. The repository had no
 configured repository Actions secrets when inspected; this is an observation
 at this date, not a requirement to disclose secret values.
 
-The downloaded `camoufox-pm-macos-arm64.dmg` was mounted read-only and inspected:
+The downloaded `nexora-macos-arm64.dmg` was mounted read-only and inspected:
 
 - SHA-256 `0fe56d93e47312f89383dd4fecf1af960e46f96ae693ab3e1bf7b7fcaa094267`
   matched the published sidecar.
-- App identifier: `com.github.polyackiy.camoufox-pm`; bundle version: `0.6.0rc1`.
+- App identifier: `com.github.polyackiy.nexora`; bundle version: `0.6.0rc1`.
   Main executable: Mach-O arm64.
 - `codesign --verify --deep --strict` passed, but `codesign -dv --verbose=4`
   reported `Signature=adhoc` and `TeamIdentifier=not set`. This is not a
@@ -156,7 +156,7 @@ supported minimum Ubuntu version and any additional OS version claimed in the
 release. Test native input through an installed IME on an actual desktop;
 synthetic composition events do not exercise Fcitx. Apply normal package-manager
 upgrade/uninstall/reinstall and verify that user data survives removal of the
-package's `/opt/camoufox-pm` installation directory.
+package's `/opt/nexora` installation directory.
 
 ## Stable release decision
 
@@ -234,7 +234,7 @@ bundled Qt/XCB/WebEngine shared-library resolution, and the frozen recovery
 command as a non-root user. Neither Python nor Node is installed in these runtime
 containers. Reinstall, remove, reinstall after removal and purge must preserve
 synthetic profile/key files in the normal user-data location and an unowned file
-inside `/opt/camoufox-pm`.
+inside `/opt/nexora`.
 
 `scripts/linux_package_acceptance.sh` requires an explicit disposable-container
 opt-in, refuses an existing manager installation/test account, and receives only

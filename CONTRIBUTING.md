@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving Camoufox Profile Manager! This document
+Thanks for your interest in improving NEXORA! This document
 describes how to set up a development environment and the conventions we follow.
 
 ## Development setup
@@ -68,7 +68,7 @@ fixture roots; only disposable Ubuntu provisioning steps pass `--root /`.
 The helper preserves suites, components, mirror metadata and signing keys, and
 sets bounded HTTP(S) timeouts/retries without relaxing TLS or APT verification.
 
-To work on the single-process mode (`camoufox-pm`), build the UI into the package
+To work on the single-process mode (`nexora`), build the UI into the package
 first — otherwise the server has nothing to serve:
 
 ```bash

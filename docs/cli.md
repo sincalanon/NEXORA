@@ -1,11 +1,11 @@
 # Command-line reference
 
-## `camoufox-pm`
+## `nexora`
 
 Runs the API and the web UI as one process on one port, and opens the UI.
 
 ```
-usage: camoufox-pm [-h] [--host HOST] [--port PORT] [--no-browser] [--desktop]
+usage: nexora [-h] [--host HOST] [--port PORT] [--no-browser] [--desktop]
                    {user} ...
 ```
 
@@ -21,9 +21,9 @@ The flags win over the environment, and the settings the app reports (including
 on the Settings screen) reflect what it actually bound to.
 
 ```bash
-camoufox-pm                          # http://localhost:8000, opens a browser
-camoufox-pm --port 9000 --no-browser # run headless on another port
-camoufox-pm --desktop                # native window
+nexora                          # http://localhost:8000, opens a browser
+nexora --port 9000 --no-browser # run headless on another port
+nexora --desktop                # native window
 ```
 
 To stop the web server, press `Ctrl+C`; in desktop mode close the window.
@@ -31,13 +31,13 @@ Any browsers it launched are closed with it.
 
 Desktop installers start the dedicated desktop launcher without flags (the
 source equivalent is `python -m camoufox_pm.desktop`). This launcher chooses a free loopback port
-and bootstraps the OS data folder and encryption key. `camoufox-pm --desktop`
+and bootstraps the OS data folder and encryption key. `nexora --desktop`
 also uses the desktop data folder but retains CLI host/port flag handling. Plain
-`camoufox-pm` and its administration commands retain their existing
+`nexora` and its administration commands retain their existing
 `data/profiles.db` default; set `CPM_DB_PATH` explicitly when managing a desktop
 database. [Data folder locations](getting-started.md#where-data-lives).
 
-## `camoufox-pm user`
+## `nexora user`
 
 Manages web UI login accounts. **Creating the first account turns login on**:
 from then on the API requires a session (or the API key), and the web UI shows
@@ -47,7 +47,7 @@ requires shell access to the host, and the first user can be created without a
 chicken-and-egg lockout.
 
 ```
-usage: camoufox-pm user {add,passwd,remove,list} ...
+usage: nexora user {add,passwd,remove,list} ...
 ```
 
 | Command | What it does |
@@ -61,14 +61,14 @@ usage: camoufox-pm user {add,passwd,remove,list} ...
 line of stdin instead of prompting — for provisioning scripts and containers:
 
 ```bash
-camoufox-pm user add alice                            # interactive
-openssl rand -base64 18 | camoufox-pm user add ci-bot --password-stdin
+nexora user add alice                            # interactive
+openssl rand -base64 18 | nexora user add ci-bot --password-stdin
 ```
 
 The commands work against `CPM_DB_PATH` and take effect immediately, even while
 the server is running — the guard checks the database per request.
 
-## `camoufox-pm leases` and `camoufox-pm unlock`
+## `nexora leases` and `nexora unlock`
 
 Every browser launch takes a lease on its profile so that two instances sharing
 a database cannot open the same one at once (see
@@ -76,8 +76,8 @@ a database cannot open the same one at once (see
 These two commands are the operator's view of that.
 
 ```bash
-camoufox-pm leases                  # id, name, holder, expiry, live or expired
-camoufox-pm unlock <profile-id>     # force-release; prompts unless --yes
+nexora leases                  # id, name, holder, expiry, live or expired
+nexora unlock <profile-id>     # force-release; prompts unless --yes
 ```
 
 `leases` lists every lease in `CPM_DB_PATH`, including expired ones that nobody
@@ -115,7 +115,7 @@ These live in `scripts/` and are for working on the project, not for daily use.
 
 | Command | What it does |
 | ------- | ------------ |
-| `python scripts/build_webui.py` | Builds the Next.js UI as a static export and copies it into the package, so `camoufox-pm` can serve it. Needs Node.js 20.9+. |
+| `python scripts/build_webui.py` | Builds the Next.js UI as a static export and copies it into the package, so `nexora` can serve it. Needs Node.js 20.9+. |
 | `python scripts/build_desktop.py --package` | Builds a standalone desktop bundle and platform installer. See [releasing.md](releasing.md) for build tools. |
 | `python examples/seed_demo.py` | Creates a handful of demo profiles for a look around. |
 
@@ -126,7 +126,7 @@ uv run python -m camoufox_pm.main
 ```
 
 This starts the API with reload enabled and serves the UI if one has been built.
-It reads `CPM_HOST` and `CPM_PORT` and takes no flags — `camoufox-pm` is the
+It reads `CPM_HOST` and `CPM_PORT` and takes no flags — `nexora` is the
 supported entry point.
 
 ## Environment variables
@@ -136,5 +136,5 @@ listed in the [README](../README.md#configuration). A `.env` file in the working
 directory is read automatically.
 
 ```bash
-CPM_PORT=9000 CPM_API_KEY=secret camoufox-pm --no-browser
+CPM_PORT=9000 CPM_API_KEY=secret nexora --no-browser
 ```

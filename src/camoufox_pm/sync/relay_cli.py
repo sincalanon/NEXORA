@@ -111,7 +111,7 @@ def main() -> None:
             development_loopback=args.development_loopback,
         )
     except ImportError:
-        parser.exit(1, "Install camoufox-profile-manager[sync] to run the relay.\n")
+        parser.exit(1, "Install nexora[sync] to run the relay.\n")
     except Exception:
         parser.exit(1, "Relay configuration or protected storage is invalid.\n")
     uvicorn.run(

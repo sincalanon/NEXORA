@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with Camoufox Profile Manager
+description: Report a problem with NEXORA
 labels: ["bug"]
 body:
   - type: markdown
@@ -45,7 +45,7 @@ body:
     attributes:
       label: Desktop package (if applicable)
       description: For installer or update failures, give the release tag, exact asset name, SHA-256, OS version/build and CPU architecture. Say whether this was a clean install, upgrade or reinstall, and whether WebView2 was already present on Windows.
-      placeholder: Desktop acceptance scenario D02; v0.6.0-rc.1; camoufox-pm-macos-arm64.dmg; macOS version; arm64; clean account
+      placeholder: Desktop acceptance scenario D02; v0.6.0-rc.1; nexora-macos-arm64.dmg; macOS version; arm64; clean account
   - type: textarea
     id: logs
     attributes:

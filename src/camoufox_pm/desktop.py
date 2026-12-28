@@ -167,7 +167,7 @@ def run_desktop(host: str = "127.0.0.1", port: int = 0, title: str = "NEXORA 格
                     icon_root = Path(
                         getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2] / "packaging")
                     )
-                    webview.start(icon=str(icon_root / "camoufox-pm.svg"))
+                    webview.start(icon=str(icon_root / "nexora.svg"))
                 else:
                     webview.start()
             finally:
@@ -296,7 +296,7 @@ def _run_packaged_recovery() -> None:
 
 
 def main() -> None:
-    """Double-click entry point; ordinary ``camoufox-pm`` keeps its CLI behavior."""
+    """Double-click entry point; ordinary ``nexora`` keeps its CLI behavior."""
     if "update-recovery" in sys.argv[1:] or any(
         flag in sys.argv[1:] for flag in ("--update-helper", "--update-validate")
     ):

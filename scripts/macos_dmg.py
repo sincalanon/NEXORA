@@ -19,7 +19,7 @@ def create_dmg(stage: Path, output: Path) -> None:
                     "hdiutil",
                     "create",
                     "-volname",
-                    "Camoufox Profile Manager",
+                    "NEXORA",
                     "-srcfolder",
                     str(stage),
                     "-format",

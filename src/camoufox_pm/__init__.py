@@ -16,7 +16,7 @@ if _build_version:
     __version__ = _build_version
 else:
     try:
-        __version__ = version("camoufox-profile-manager")
+        __version__ = version("nexora")
     except PackageNotFoundError:  # pragma: no cover - only when running from a source tree
         __version__ = "0.0.0+unknown"
 

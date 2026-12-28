@@ -149,7 +149,7 @@ remains disabled under its separate trust and platform acceptance requirements.
   in bulk are under test, and the six bugs that turned up in doing it are fixed.
   What is deliberately left uncovered, and why, is written down in
   [CONTRIBUTING.md](../CONTRIBUTING.md#what-is-deliberately-not-covered).
-- Authentication beyond the API key: user accounts (`camoufox-pm user add`),
+- Authentication beyond the API key: user accounts (`nexora user add`),
   argon2id password hashes, HttpOnly session cookies with a real server-side
   logout, and a login screen in the web UI. The three states stay coherent —
   nothing configured is as open as before (loopback), the API key keeps

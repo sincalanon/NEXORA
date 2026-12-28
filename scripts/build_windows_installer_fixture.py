@@ -22,7 +22,7 @@ def main():
     )
     compiler = shutil.which("makensis") or r"C:\Program Files (x86)\NSIS\makensis.exe"
     subprocess.run([compiler, str(stub)], check=True)
-    shutil.copy2(exe, bundle / "camoufox-pm.exe")
+    shutil.copy2(exe, bundle / "nexora.exe")
     (bundle / "_internal" / "nested" / "owned.txt").write_text("owned payload")
     manifest = work / "uninstall.nsh"
     write_uninstall_manifest(bundle, manifest)
@@ -31,10 +31,10 @@ def main():
             compiler,
             "/WX",
             f"/DBUNDLE={bundle}",
-            f"/DOUTPUT={work / 'camoufox-pm-fixture.exe'}",
+            f"/DOUTPUT={work / 'nexora-fixture.exe'}",
             f"/DWEBVIEW2={exe}",
             f"/DUNINSTALL_MANIFEST={manifest}",
-            f"/DICON={ROOT / 'packaging' / 'camoufox-pm.ico'}",
+            f"/DICON={ROOT / 'packaging' / 'nexora.ico'}",
             str(ROOT / "packaging" / "installer.nsi"),
         ],
         check=True,

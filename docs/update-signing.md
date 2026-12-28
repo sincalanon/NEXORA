@@ -146,7 +146,7 @@ The runtime accepts exactly these top-level fields:
 | Field | Meaning |
 | --- | --- |
 | `installation` | Absolute installed `.app` bundle or Windows standalone directory |
-| `entrypoint` | Fixed relative executable, e.g. `Contents/MacOS/camoufox-pm` or `camoufox-pm.exe` |
+| `entrypoint` | Fixed relative executable, e.g. `Contents/MacOS/nexora` or `nexora.exe` |
 | `trusted_root` | Absolute path to the independently provisioned manager TUF root |
 | `metadata_url`, `targets_url` | HTTPS bases for manager metadata and authenticated package targets |
 | `channels` | Object with exactly `stable` and `preview`, each a signed target path |

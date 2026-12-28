@@ -21,7 +21,7 @@ def run():
         raise RuntimeError("Windows only")
     import winreg
 
-    base = rf"Software\CamoufoxPMPrerequisiteTests\{uuid.uuid4()}"
+    base = rf"Software\NEXORAPrerequisiteTests\{uuid.uuid4()}"
     machine, user = base + r"\machine", base + r"\user"
     view = winreg.KEY_WOW64_32KEY
     compiler = shutil.which("makensis") or r"C:\Program Files (x86)\NSIS\makensis.exe"

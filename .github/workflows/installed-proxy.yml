@@ -24,7 +24,7 @@ on:
       - 'tests/unit/test_packaged_entry_point.py'
       - 'src/camoufox_pm/core/workflow*.py'
       - 'src/camoufox_pm/api/routes/workflows.py'
-      - 'packaging/camoufox-pm.spec'
+      - 'packaging/nexora.spec'
       - 'packaging/launch.py'
       - 'pyproject.toml'
       - 'uv.lock'
@@ -122,7 +122,7 @@ jobs:
       - name: Time a fresh packaged renderer probe on Intel macOS
         if: ${{ !cancelled() && matrix.os == 'macos-15-intel' && steps.desktop_build.outcome == 'success' }}
         env:
-          CPM_TEST_FROZEN_DESKTOP: dist/Camoufox Profile Manager.app/Contents/MacOS/camoufox-pm
+          CPM_TEST_FROZEN_DESKTOP: dist/NEXORA.app/Contents/MacOS/nexora
         run: uv run --no-sync pytest -q -s --no-network tests/unit/test_packaged_entry_point.py::test_time_real_frozen_renderer_probe
       - name: Upload sanitized acceptance report only
         if: always()

@@ -89,7 +89,7 @@ jobs:
         if: runner.os == 'macOS' && env.MACOS_CERT_P12 != ''
         env:
           MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
-        run: codesign --deep --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "dist/Camoufox Profile Manager.app"
+        run: codesign --deep --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "dist/NEXORA.app"
       - name: Import Windows certificate and sign app
         if: runner.os == 'Windows' && env.WINDOWS_CERT_PFX != ''
         shell: pwsh
@@ -99,7 +99,7 @@ jobs:
           $cert = "$env:RUNNER_TEMP\cert.pfx"
           [IO.File]::WriteAllBytes($cert, [Convert]::FromBase64String($env:WINDOWS_CERT_PFX))
           $signtool = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1).FullName
-          & $signtool sign /f $cert /p $env:WINDOWS_CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 "dist\camoufox-pm\camoufox-pm.exe" "dist\camoufox-pm\cpm-capture-host.exe"
+          & $signtool sign /f $cert /p $env:WINDOWS_CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 "dist\nexora\nexora.exe" "dist\nexora\cpm-capture-host.exe"
           if ($LASTEXITCODE -ne 0) { throw "App signing failed" }
       - name: Create installer (also for unsigned builds)
         run: uv run --no-sync python scripts/build_desktop.py --package-only
@@ -148,7 +148,7 @@ jobs:
               --mount type=bind,src="$PWD/scripts",dst=/tests,readonly \
               --mount type=bind,src="$PWD/linux-package-reports",dst=/reports \
               "ubuntu:$version" bash /tests/linux_package_acceptance.sh \
-              /packages/camoufox-pm-linux-x86_64.deb "/reports/ubuntu-$version.json"
+              /packages/nexora-linux-x86_64.deb "/reports/ubuntu-$version.json"
           done
       - name: Upload Linux package acceptance results
         if: always() && runner.os == 'Linux'
@@ -161,7 +161,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: camoufox-pm-${{ matrix.name }}
+          name: nexora-${{ matrix.name }}
           if-no-files-found: error
           path: |
             dist/*.dmg

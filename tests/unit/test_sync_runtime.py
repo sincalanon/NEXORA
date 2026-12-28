@@ -37,7 +37,7 @@ async def test_enable_and_handoff_preserve_local_profile_and_encrypt(runtime, ar
     state = await runtime.enable("owner-user", area.profile.id)
     assert state["phase"] == "held"
     assert state["installed_revision"] is not None
-    assert (area.old / ".camoufox-pm-sync.json").exists()
+    assert (area.old / ".nexora-sync.json").exists()
     state = await runtime.handoff("owner-user", area.profile.id)
     assert state["phase"] == "released"
     assert state["checkpoint"]["holder_device_id"] is None

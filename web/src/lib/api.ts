@@ -174,7 +174,7 @@ export function isStaleWrite(error: unknown): boolean {
   return error instanceof ApiRequestError && error.status === 409 && error.code === 'stale_write'
 }
 
-const API_KEY_STORAGE = 'camoufox-pm.api-key'
+const API_KEY_STORAGE = 'nexora.api-key'
 
 /** The key CPM_API_KEY expects, if the user has stored one. */
 export function getApiKey(): string {

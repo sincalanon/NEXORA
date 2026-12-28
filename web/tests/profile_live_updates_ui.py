@@ -91,9 +91,9 @@ class ProfileLiveUpdatesUI(unittest.TestCase):
         )
         path = f"/profiles/{profile['id']}"
         context = self.browser.new_context()
-        context.add_init_script("try { if (!localStorage.getItem('camoufox-pm.ui-language')) localStorage.setItem('camoufox-pm.ui-language', 'en') } catch (e) {}")
+        context.add_init_script("try { if (!localStorage.getItem('nexora.ui-language')) localStorage.setItem('nexora.ui-language', 'en') } catch (e) {}")
         self.addCleanup(context.close)
-        context.add_init_script(f"localStorage.setItem('camoufox-pm.api-key', '{API_KEY}')")
+        context.add_init_script(f"localStorage.setItem('nexora.api-key', '{API_KEY}')")
         context.add_init_script("""
             const fetch = window.fetch.bind(window)
             window.fetch = (url, options) => {
@@ -178,9 +178,9 @@ class ProfileLiveUpdatesUI(unittest.TestCase):
             },
         )
         context = self.browser.new_context()
-        context.add_init_script("try { if (!localStorage.getItem('camoufox-pm.ui-language')) localStorage.setItem('camoufox-pm.ui-language', 'en') } catch (e) {}")
+        context.add_init_script("try { if (!localStorage.getItem('nexora.ui-language')) localStorage.setItem('nexora.ui-language', 'en') } catch (e) {}")
         self.addCleanup(context.close)
-        context.add_init_script(f"localStorage.setItem('camoufox-pm.api-key', '{API_KEY}')")
+        context.add_init_script(f"localStorage.setItem('nexora.api-key', '{API_KEY}')")
         tab = context.new_page()
         with tab.expect_response(lambda response: EVENT_PATH in response.url and response.ok):
             tab.goto(self.origin)
@@ -234,7 +234,7 @@ class ProfileLiveUpdatesUI(unittest.TestCase):
         grant = f"/access/users/viewer/profiles/{profile['id']}"
         self.json("PUT", grant, json={"can_export": False})
         context = self.browser.new_context()
-        context.add_init_script("try { if (!localStorage.getItem('camoufox-pm.ui-language')) localStorage.setItem('camoufox-pm.ui-language', 'en') } catch (e) {}")
+        context.add_init_script("try { if (!localStorage.getItem('nexora.ui-language')) localStorage.setItem('nexora.ui-language', 'en') } catch (e) {}")
         self.addCleanup(context.close)
         login = context.request.post(
             self.origin + "/api/v1/auth/login",

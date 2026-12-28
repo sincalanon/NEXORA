@@ -12,7 +12,7 @@ on:
       - 'tests/standalone/test_frozen_version.py'
       - 'src/camoufox_pm/__init__.py'
       - 'packaging/build_version.py'
-      - 'packaging/camoufox-pm.spec'
+      - 'packaging/nexora.spec'
       - '.github/workflows/windows-installer.yml'
   workflow_dispatch:
 permissions:
@@ -47,7 +47,7 @@ jobs:
       - name: Compile production installer with synthetic payload
         run: python scripts/build_windows_installer_fixture.py
       - name: Verify reinstall, removal and redirected-path refusal
-        run: python scripts/windows_installer_acceptance.py build/installer-fixture/camoufox-pm-fixture.exe --output windows-installer.json
+        run: python scripts/windows_installer_acceptance.py build/installer-fixture/nexora-fixture.exe --output windows-installer.json
       - uses: actions/upload-artifact@v7
         if: always()
         with:

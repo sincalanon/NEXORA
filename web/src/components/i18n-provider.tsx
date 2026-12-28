@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useSyncExternalStore } from 'react'
 import { LANGUAGE_KEY, resolveLocale, translate, type Locale, type Translator } from '@/lib/i18n'
 
-const LANGUAGE_EVENT = 'camoufox-pm.language-changed'
+const LANGUAGE_EVENT = 'nexora.language-changed'
 let selectedLocale: Locale | undefined
 
 function getLocale(): Locale {

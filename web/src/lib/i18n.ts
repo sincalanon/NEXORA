@@ -6,7 +6,7 @@ export type PluralTranslation = Partial<Record<Intl.LDMLPluralRule, string>> & {
 export type TranslationCatalog = Record<string, string | PluralTranslation>
 export type TranslationValues = Record<string, string | number | null | undefined>
 export type Translator = (message: string, values?: TranslationValues) => string
-export const LANGUAGE_KEY = 'camoufox-pm.ui-language'
+export const LANGUAGE_KEY = 'nexora.ui-language'
 export const catalogs: Record<Exclude<Locale, 'en'>, TranslationCatalog> = { ru, 'zh-CN': zhCN }
 const pluralRules = { ru: new Intl.PluralRules('ru'), 'zh-CN': new Intl.PluralRules('zh-CN') }
 

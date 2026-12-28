@@ -389,7 +389,7 @@ async def prepare_action_leader(
         channel = CaptureChannel(profile_data_path(manager, profile), executable)
         resources.push_async_callback(channel.close)
         host = "cpm.capture." + secrets.token_hex(12)
-        addon_id = f"capture-{secrets.token_hex(12)}@camoufox-pm.local"
+        addon_id = f"capture-{secrets.token_hex(12)}@nexora.local"
         resources.enter_context(native_registration(root, host, addon_id, launcher))
         addon = prepare_capture_addon(
             root, origin=origin, generation=channel.generation, host=host, addon_id=addon_id

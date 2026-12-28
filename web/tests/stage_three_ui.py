@@ -252,7 +252,7 @@ class StageThreeUI(StageTwoUI):
         expect(self.page.get_by_text("Account 001", exact=True)).to_have_count(0)
 
     def test_chinese_access_ui(self):
-        self.page.add_init_script("localStorage.setItem('camoufox-pm.ui-language', 'zh-CN')")
+        self.page.add_init_script("localStorage.setItem('nexora.ui-language', 'zh-CN')")
         self.page.goto(self.origin + "/access/")
         expect(self.page.get_by_role("heading", name="访问权限与活动")).to_be_visible()
         expect(self.page.get_by_role("button", name="管理授权")).to_be_visible()

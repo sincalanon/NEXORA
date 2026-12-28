@@ -286,7 +286,7 @@ def installation_lock():
     """Serialize downloads across manager processes, released on process exit."""
     from camoufox.pkgman import INSTALL_DIR
 
-    lock_path = INSTALL_DIR.parent / ".camoufox-pm-install.lock"
+    lock_path = INSTALL_DIR.parent / ".nexora-install.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     with lock_path.open("a+b") as handle:
         if sys.platform == "win32":

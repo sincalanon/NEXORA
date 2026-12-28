@@ -411,23 +411,23 @@ def install_copy(destination):
             subprocess.run(
                 [
                     "ditto",
-                    str(mount / "Camoufox Profile Manager.app"),
+                    str(mount / "NEXORA.app"),
                     str(destination / "Manager.app"),
                 ],
                 check=True,
             )
         finally:
             subprocess.run(["hdiutil", "detach", str(mount)], check=True, capture_output=True)
-        return destination / "Manager.app" / "Contents" / "MacOS" / "camoufox-pm"
+        return destination / "Manager.app" / "Contents" / "MacOS" / "nexora"
     if sys.platform == "win32":
         installer = next((ROOT / "dist").glob("*-setup.exe"))
         subprocess.run([str(installer), "/S", f"/D={destination}"], check=True, timeout=180)
-        return destination / "camoufox-pm.exe"
+        return destination / "nexora.exe"
     archive = next((ROOT / "dist").glob("*.tar.gz"))
     # This is the artifact built in this job, not user-supplied profile input.
     with tarfile.open(archive) as package:
         package.extractall(destination, filter="data")
-    return destination / "camoufox-pm" / "camoufox-pm"
+    return destination / "nexora" / "nexora"
 
 
 def provision_test_trust(installation, certificate):

@@ -48,5 +48,5 @@ def test_the_reported_version_matches_the_package_metadata():
 
     from camoufox_pm import __version__
 
-    assert __version__ == version("camoufox-profile-manager")
+    assert __version__ == version("nexora")
     assert __version__ != "0.0.0+unknown", "the package should be installed for the test run"

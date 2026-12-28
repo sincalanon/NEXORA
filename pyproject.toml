@@ -1,11 +1,11 @@
 [project]
-name = "camoufox-profile-manager"
-version = "0.7.3"
+name = "nexora"
+version = "0.7.4"
 description = "Self-hosted, open-source antidetect browser profile manager built on Camoufox"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Camoufox Profile Manager Contributors" }]
+authors = [{ name = "NEXORA Contributors" }]
 keywords = [
     "camoufox",
     "antidetect",
@@ -73,7 +73,7 @@ sync = [
 ]
 
 [project.scripts]
-camoufox-pm = "camoufox_pm.cli:main"
+nexora = "camoufox_pm.cli:main"
 camoufox-sync-relay = "camoufox_pm.sync.relay_cli:main"
 camoufox-sync-recovery = "camoufox_pm.sync.recovery_workflow:main"
 

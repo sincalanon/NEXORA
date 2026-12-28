@@ -52,7 +52,7 @@ def github(monkeypatch):
 
 
 async def test_new_stable_release_uses_official_page_and_filters_foreign_assets(github):
-    official = f"{updates.RELEASES}/download/v999.0.0/camoufox-pm.zip"
+    official = f"{updates.RELEASES}/download/v999.0.0/nexora.zip"
     requests = github(
         {
             "tag_name": "v999.0.0",

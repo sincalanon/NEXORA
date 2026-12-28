@@ -24,8 +24,8 @@ For a source checkout instead of a desktop installer:
 ```sh
 uv sync --extra sync --extra dev
 uv run --no-sync python scripts/build_webui.py
-uv run --no-sync camoufox-pm user add owner
-uv run --no-sync camoufox-pm
+uv run --no-sync nexora user add owner
+uv run --no-sync nexora
 ```
 
 Use an administrator account on each computer. A manager API key or anonymous
