@@ -1,4 +1,4 @@
-"""Exercise file persistence with the paired Camoufox browser."""
+"""Exercise file persistence with the paired Camoucat browser."""
 
 import asyncio
 import os
@@ -7,7 +7,7 @@ from pathlib import Path
 from uuid import UUID
 
 import pytest
-from camoufox.fingerprints import Screen
+from camoucat.fingerprints import Screen
 
 from camoufox_pm.core.browser_downloads import default_downloads_dir
 from camoufox_pm.core.browser_session import BrowserSessionManager

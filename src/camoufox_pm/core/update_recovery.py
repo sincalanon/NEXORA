@@ -22,8 +22,8 @@ from .update_service import UpdateService
 def configured_layout(
     *, require_existing: bool = True, configuration_directory: Path | None = None
 ):
-    from camoufox.multiversion import CONFIG_FILE
-    from camoufox.pkgman import INSTALL_DIR
+    from camoucat.multiversion import CONFIG_FILE
+    from camoucat.pkgman import INSTALL_DIR
 
     settings = get_settings()
     configuration_directory = (
@@ -134,6 +134,7 @@ def _legacy_processes_stopped() -> bool:
             name = process.name().lower()
             candidate = (
                 "camoufox" in name
+                or "camoucat" in name
                 or "nexora" in name
                 or "firefox" in name
                 or name.startswith("python")
@@ -164,6 +165,9 @@ def _legacy_processes_stopped() -> bool:
                 "camoufox",
                 "camoufox.exe",
                 "camoufox-bin",
+                "camoucat",
+                "camoucat.exe",
+                "camoucat-bin",
                 "firefox",
                 "firefox.exe",
                 "firefox-bin",
@@ -216,7 +220,7 @@ def offline_checkpoint() -> str:
                         "secret_key_sha256": key_reference,
                         "local_key": paths["secret_key"].exists(),
                         "manager_version": __version__,
-                        "wrapper_version": version("camoufox"),
+                        "wrapper_version": version("camoucat"),
                         "browser_active": json.loads(
                             (paths["browser"] / "config.json").read_text()
                         ).get("active_version"),

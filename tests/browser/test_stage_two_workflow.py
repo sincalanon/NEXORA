@@ -1,4 +1,4 @@
-"""A combined daily workflow against real Camoufox and portable profile files."""
+"""A combined daily workflow against real Camoucat and portable profile files."""
 
 import io
 import json

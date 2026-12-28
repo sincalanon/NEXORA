@@ -1,7 +1,7 @@
 """Integration tests for the browser-control endpoints.
 
 No browser is started: a stand-in session is registered so the endpoints that
-report and close them can be checked without a Camoufox binary.
+report and close them can be checked without a Camoucat binary.
 """
 
 from unittest.mock import AsyncMock
@@ -15,7 +15,7 @@ from camoufox_pm.core.browser_session import BrowserLaunchBlocked, BrowserSessio
 
 
 class FakeCamoufox:
-    """Stands in for a running AsyncCamoufox and records that it was closed."""
+    """Stands in for a running AsyncCamoucat and records that it was closed."""
 
     def __init__(self):
         self.exits = 0
@@ -135,7 +135,7 @@ async def test_unclassified_launch_failure_stays_generic_in_the_api(client, monk
 
     manager = get_profile_manager()
     failure = FailedCamoufox()
-    monkeypatch.setattr(browser_session, "AsyncCamoufox", lambda **_: failure)
+    monkeypatch.setattr(browser_session, "AsyncCamoucat", lambda **_: failure)
     monkeypatch.setattr(
         manager,
         "launch_browser",

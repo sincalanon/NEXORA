@@ -1,4 +1,4 @@
-"""Browser session lifecycle: launch, monitor, and close Camoufox instances.
+"""Browser session lifecycle: launch, monitor, and close Camoucat instances.
 
 Extracted from ``profile_manager`` so profile CRUD and browser control have
 clear, independently testable responsibilities.
@@ -45,11 +45,11 @@ if TYPE_CHECKING:
     from .database import StorageManager
 
 try:
-    from camoufox.async_api import AsyncCamoufox
+    from camoucat.async_api import AsyncCamoucat
 
     CAMOUFOX_AVAILABLE = True
 except ImportError:  # pragma: no cover - exercised only without camoufox installed
-    AsyncCamoufox = None  # type: ignore[assignment, misc]
+    AsyncCamoucat = None  # type: ignore[assignment, misc]
     CAMOUFOX_AVAILABLE = False
 
 ExitHandler = Callable[[str], Awaitable[None]]
@@ -57,7 +57,7 @@ ACTION_SYNC_DRAIN_SECONDS = 5
 
 
 class BrowserLaunchError(RuntimeError):
-    """Raised when a Camoufox browser fails to launch."""
+    """Raised when a Camoucat browser fails to launch."""
 
 
 BROWSER_LAUNCH_BLOCK_MESSAGES: dict[WindowsLaunchBlock, str] = {
@@ -191,7 +191,7 @@ def _browser_launch_options(launch_options: dict[str, Any]) -> dict[str, Any]:
             for key in ("screen.width", "screen.height")
         )
     ):
-        from camoufox.fingerprints import Screen
+        from camoucat.fingerprints import Screen
 
         # This profile already declares its screen. Do not add unrelated host
         # monitor bounds to fpgen's intermediate sample: some display/model
@@ -216,6 +216,15 @@ def _browser_launch_options(launch_options: dict[str, Any]) -> dict[str, Any]:
             env.pop("LD_LIBRARY_PATH", None)
         options["env"] = env
     return options
+
+
+# Reviewed Juggler builds whose SOCKS5 credential handler (TargetRegistry.js) is
+# known. 159.0-beta.48 is the first Camoucat-named build; its handler is the
+# beta.44 one with only comments renamed. Unknown builds use the local relay.
+_NATIVE_SOCKS_HANDLERS = {
+    "159.0-beta.44": "0775947def87cf2fd2d85bfe7142d3f54888e47a9c308487e24c0c593bbf5ff4",
+    "159.0-beta.48": "3ab2c496832b843c86cc6a05d81779fdee2c7394e6fda3c856463e5d2f28df5c",
+}
 
 
 def _has_native_socks_handler(omni: Path) -> bool:
@@ -245,14 +254,14 @@ def _has_native_socks_handler(omni: Path) -> bool:
             return False
         jar.seek(extra_size, os.SEEK_CUR)
         digest = hashlib.sha256(jar.read(handler.file_size)).hexdigest()
-    return digest == "0775947def87cf2fd2d85bfe7142d3f54888e47a9c308487e24c0c593bbf5ff4"
+    return digest in _NATIVE_SOCKS_HANDLERS.values()
 
 
 def _native_socks_executable(options: dict[str, Any]) -> str | None:
     """Check the selected build's Juggler before sending a credential script."""
-    from camoufox.exceptions import UnsupportedVersion
-    from camoufox.pkgman import build_file, camoufox_path, launch_path
-    from camoufox.utils import resolve_verstr
+    from camoucat.exceptions import UnsupportedVersion
+    from camoucat.pkgman import build_file, camoucat_path, launch_path
+    from camoucat.utils import resolve_verstr
 
     # Wire debug can print the entire script. Action capture uses a separate
     # executable, and from_options or an SDK browser selector can also replace it.
@@ -266,11 +275,15 @@ def _native_socks_executable(options: dict[str, Any]) -> str | None:
     ):
         return None
     try:
-        executable = options.get("executable_path") or os.environ.get("CAMOUFOX_EXECUTABLE_PATH")
+        executable = (
+            options.get("executable_path")
+            or os.environ.get("CAMOUCAT_EXECUTABLE_PATH")
+            or os.environ.get("CAMOUFOX_EXECUTABLE_PATH")
+        )
         if not executable:
-            executable = launch_path(camoufox_path(download_if_missing=False))
+            executable = launch_path(camoucat_path(download_if_missing=False))
         path = Path(executable).resolve(strict=True)
-        if resolve_verstr(path) != "159.0-beta.44":
+        if resolve_verstr(path) not in _NATIVE_SOCKS_HANDLERS:
             return None
         if _has_native_socks_handler(build_file(path, "omni.ja")):
             return str(path)
@@ -401,7 +414,7 @@ async def _drain_cleanup(task: asyncio.Task) -> Any:
 
 
 class BrowserSession:
-    """A single running Camoufox browser tied to a profile."""
+    """A single running Camoucat browser tied to a profile."""
 
     def __init__(
         self,
@@ -412,7 +425,7 @@ class BrowserSession:
     ):
         self.exit_measurement: BrowserExitMeasurement | None = None
         self.profile_id = profile_id
-        self.camoufox = camoufox  # AsyncCamoufox context manager instance
+        self.camoufox = camoufox  # AsyncCamoucat context manager instance
         self.process_id = process_id
         self._owned_processes = _OwnedProcessTree(process_id)
         self.started_at = datetime.now()
@@ -615,7 +628,7 @@ class BrowserSessionManager:
 
         A pure read: it used to drop sessions whose driver process had gone,
         which skipped ``terminate()`` and the exit handler and so leaked the
-        Camoufox context. Teardown belongs to the close event and, failing that,
+        Camoucat context. Teardown belongs to the close event and, failing that,
         to :meth:`_monitor`; both route through ``_handle_exit``.
         """
         return [session.info() for session in self.active_sessions.values()]
@@ -628,10 +641,10 @@ class BrowserSessionManager:
         *,
         capture_launch: "CaptureLaunch | None" = None,
     ) -> BrowserSession:
-        """Launch a Camoufox browser and register a monitored session."""
+        """Launch a Camoucat browser and register a monitored session."""
         if not CAMOUFOX_AVAILABLE:
             raise BrowserLaunchError(
-                "Camoufox is not installed. Reinstall NEXORA with its dependencies."
+                "Camoucat is not installed. Reinstall NEXORA with its dependencies."
             )
         if profile_id in self.active_sessions:
             return self.active_sessions[profile_id]
@@ -673,7 +686,7 @@ class BrowserSessionManager:
                 if auth_socks5 and proxy_auth == "native" and capture_launch is None:
                     executable = await asyncio.to_thread(_native_socks_executable, options)
                     if executable is not None:
-                        from camoufox.ip import proxy_auth_init_script, socks5_auth
+                        from camoucat.ip import proxy_auth_init_script, socks5_auth
 
                         bare_proxy, credentials = socks5_auth(proxy)
                         if credentials is not None:
@@ -708,12 +721,12 @@ class BrowserSessionManager:
                     )
                 with _linux_ime_startup_preferences(options):
                     if capture_launch is None:
-                        camoufox = AsyncCamoufox(telemetry=False, **options)
+                        camoufox = AsyncCamoucat(telemetry=False, **options)
                         browser = await _start_browser(camoufox)
                     else:
                         private = await capture_launch.options(options)
                         try:
-                            camoufox = AsyncCamoufox(telemetry=False, **private)
+                            camoufox = AsyncCamoucat(telemetry=False, **private)
                             browser = await _start_browser(camoufox)
                         finally:
                             private["from_options"]["env"].pop("CPM_ACTION_CAPTURE_PROBE", None)
@@ -738,7 +751,7 @@ class BrowserSessionManager:
             session = BrowserSession(profile_id, camoufox, process_id, socks_relay=relay)
             session.checkout_files = checkout_files
             # Expose the ready Playwright context; automation never reaches into
-            # AsyncCamoufox internals or passes destination URLs at startup.
+            # AsyncCamoucat internals or passes destination URLs at startup.
             session.context = browser
             session.exit_measurement = exit_measurement
             if self._downloads_dir is not None or (

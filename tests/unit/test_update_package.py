@@ -229,16 +229,16 @@ def raw_name_archive(archive: Path, name: str) -> None:
 def test_authenticated_upstream_archive_exact_root(tmp_path):
     archive = tmp_path / "upstream.zip"
     with zipfile.ZipFile(archive, "w") as zipped:
-        zipped.writestr("Camoufox.app/Contents/MacOS/camoufox", b"browser")
-        zipped.writestr("Camoufox.app/Contents/Resources/library", b"resource")
+        zipped.writestr("Camoucat.app/Contents/MacOS/camoufox", b"browser")
+        zipped.writestr("Camoucat.app/Contents/Resources/library", b"resource")
     verified = target(archive, "darwin")
     verified.manifest["component"] = "camoufox"
     staging = tmp_path / "staging"
     create_private_directory(staging)
     package = extract_verified_browser_archive(verified, staging)
-    assert (package.path / "Camoufox.app/Contents/MacOS/camoufox").read_bytes() == b"browser"
+    assert (package.path / "Camoucat.app/Contents/MacOS/camoufox").read_bytes() == b"browser"
     package.verify_tree()
-    (package.path / "Camoufox.app/Contents/Resources/library").write_bytes(b"modified")
+    (package.path / "Camoucat.app/Contents/Resources/library").write_bytes(b"modified")
     with pytest.raises(UpdateVerificationError, match="inventory"):
         package.verify_tree()
 

@@ -103,7 +103,7 @@ export function VerifiedUpdateSettings({ preview }: { preview: boolean }) {
     {status && <div className="mt-3 space-y-2" role="status" aria-live="polite">
       <p>{t(stateLabels[status.state] ?? 'Update status is unavailable. Refresh to try again.')}</p>
       <p className="text-ink-dim">{status.maintenance_active ? t('Update maintenance is active. Profile changes and launches are paused.') : t('No update maintenance is active.')}</p>
-      {status.target_version && <p>{t('Target manager: {manager}; Camoufox: {browser}.', { manager: status.target_version, browser: status.browser_version ?? '—' })}</p>}
+      {status.target_version && <p>{t('Target manager: {manager}; Camoucat: {browser}.', { manager: status.target_version, browser: status.browser_version ?? '—' })}</p>}
       {recoveryTimestamp && <p>{t('Recovery point: {date}', { date: new Date(recoveryTimestamp).toLocaleString(locale) })}</p>}
       {pending && <p>{t('The manager is closing for the update. Recovery will remain available if the update cannot finish.')}</p>}
       {status.can_cancel && <p className="text-ink-dim">{t('Cancel preparation to resume normal work. No installed application or profile data will be replaced.')}</p>}

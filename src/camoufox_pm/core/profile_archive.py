@@ -198,7 +198,7 @@ def _read_metadata(archive: zipfile.ZipFile) -> tuple[dict, dict]:
             if archive.getinfo(name).file_size > _MAX_METADATA_BYTES:
                 raise ValueError(f"Archive entry {name} is implausibly large")
     except KeyError as exc:
-        raise ValueError("Not a Camoufox profile archive") from exc
+        raise ValueError("Not a Camoucat profile archive") from exc
 
     manifest = json.loads(archive.read(MANIFEST_NAME))
     record = json.loads(archive.read(PROFILE_NAME))

@@ -8,14 +8,14 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-from camoufox.async_api import AsyncCamoufox
+from camoucat.async_api import AsyncCamoucat
 from playwright.async_api import BrowserType, Error
 
 from camoufox_pm.core import browser_session as bs
 from camoufox_pm.core import windows_browser_launch as windows
 
-EXE = r"C:\Users\测试\Camoufox\camoufox.exe"
-IMAGE = r"\Device\HarddiskVolume3\Users\测试\Camoufox\camoufox.exe"
+EXE = r"C:\Users\测试\Camoucat\camoufox.exe"
+IMAGE = r"\Device\HarddiskVolume3\Users\测试\Camoucat\camoufox.exe"
 PID = 1234
 SAC_GUID = "{0283AC0F-FFF1-49AE-ADA1-8A933130CAD6}"
 
@@ -83,7 +83,7 @@ async def test_failed_browser_start_uses_only_correlated_enforcement(
     camoufox = SimpleNamespace(
         start=lambda: browser_type.launch(executable_path=EXE), __aexit__=AsyncMock()
     )
-    monkeypatch.setattr(bs, "AsyncCamoufox", lambda **_: camoufox)
+    monkeypatch.setattr(bs, "AsyncCamoucat", lambda **_: camoufox)
     monkeypatch.setattr(bs, "_resolve_process_id", lambda _: PID)
 
     def nt_image_path(path):
@@ -99,7 +99,7 @@ async def test_failed_browser_start_uses_only_correlated_enforcement(
             raise PermissionError("private event log path")
         return event_xml(
             event_time - timedelta(minutes=1) if event == "stale" else event_time,
-            image=IMAGE.replace("Camoufox", "Other") if event == "other_browser" else IMAGE,
+            image=IMAGE.replace("Camoucat", "Other") if event == "other_browser" else IMAGE,
             pid=PID + 1 if event == "other_process" else PID,
             event_id=3076 if event == "audit" else 3077,
             policy_guid="" if event == "other_policy" else SAC_GUID,
@@ -135,7 +135,7 @@ async def test_sdk_failure_retains_the_browser_argument_and_driver_pid(tmp_path,
     options = {"executable_path": executable}
     if persistent:
         options["user_data_dir"] = tmp_path / "profile"
-    camoufox = AsyncCamoufox(from_options=options, persistent_context=persistent, telemetry=False)
+    camoufox = AsyncCamoucat(from_options=options, persistent_context=persistent, telemetry=False)
 
     with pytest.raises(Error) as caught:
         await camoufox.start()

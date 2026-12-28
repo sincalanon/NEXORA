@@ -1,6 +1,6 @@
 """The core antidetect property: a profile is the same machine every session.
 
-Camoufox generates a fresh fingerprint per launch, so without pinning the same
+Camoucat generates a fresh fingerprint per launch, so without pinning the same
 profile reports different hardware each time it opens — which is exactly what a
 long-lived account must never do. These tests launch a real browser twice and
 compare what a site would actually observe.
@@ -17,7 +17,7 @@ import shutil
 from pathlib import Path
 
 import pytest
-from camoufox import AsyncCamoufox
+from camoucat import AsyncCamoucat
 
 from camoufox_pm.core import fingerprint_store
 from camoufox_pm.core.models import BrowserSettings, Profile, ProxyConfig, ProxyType
@@ -41,7 +41,7 @@ async def observe(options, user_data_dir):
     launch = offline_launch(options)
     launch["headless"] = True
     launch["user_data_dir"] = str(user_data_dir)
-    async with AsyncCamoufox(**launch) as browser:
+    async with AsyncCamoucat(**launch) as browser:
         page = await browser.new_page()
         await page.goto("about:blank")
         return await page.evaluate(IDENTITY)
@@ -52,10 +52,10 @@ async def observe(options, user_data_dir):
 async def test_unpinned_profiles_look_like_new_hardware(tmp_path):
     """Guards the premise: without a pin, the identity really does drift.
 
-    If this ever starts passing as "stable", Camoufox changed its behaviour and
+    If this ever starts passing as "stable", Camoucat changed its behaviour and
     the pinning below may no longer be needed.
 
-    Three launches, not two: Camoufox draws from a finite catalogue of machines,
+    Three launches, not two: Camoucat draws from a finite catalogue of machines,
     so two consecutive draws can coincide by chance and did once here. Three
     identical draws would mean it is not drawing at all.
     """
@@ -78,7 +78,7 @@ async def test_a_pinned_profile_is_the_same_machine_every_launch(tmp_path):
     options = profile.to_camoufox_launch_options()
 
     profile.fingerprint = fingerprint_store.resolve(options)
-    assert profile.fingerprint, "Camoufox should have resolved a fingerprint to pin"
+    assert profile.fingerprint, "Camoucat should have resolved a fingerprint to pin"
 
     def pinned_options():
         fresh = profile.to_camoufox_launch_options()
@@ -294,7 +294,7 @@ async def read_canvases(options, user_data_dir, *urls, diagnostics=None):
     launch = offline_launch(options)
     launch["headless"] = True
     launch["user_data_dir"] = str(user_data_dir)
-    async with AsyncCamoufox(**launch) as browser:
+    async with AsyncCamoucat(**launch) as browser:
         page = await browser.new_page()
         seen = []
         for url in urls:
@@ -400,7 +400,7 @@ async def test_stable_canvas_survives_a_relaunch(tmp_path, local_sites):
     """The whole point of the setting: the canvas reads the same next session.
 
     The protection preference and pinned font list must keep text and pixels
-    stable. Camoufox 0.5.8 no longer emits canvas or glyph-spacing noise seeds;
+    stable. Camoucat 0.5.8 no longer emits canvas or glyph-spacing noise seeds;
     retaining the complete equality check still verifies the page-visible result.
     """
     profile = Profile(
@@ -504,14 +504,14 @@ async def test_stable_canvas_is_linkable_across_sites(tmp_path, local_sites):
 async def test_the_pinned_machine_decides_the_operating_system_a_page_reads(tmp_path):
     """Every property naming the OS must come from the pin, including appVersion.
 
-    Camoufox builds a preset fingerprint without navigator.appVersion, so the
+    Camoucat builds a preset fingerprint without navigator.appVersion, so the
     value is generated per launch from the profile's *setting* instead. That is
     invisible until the two disagree — a state this product allows on purpose
     and reports as os_mismatch — and then a page reads platform "Linux x86_64"
     beside appVersion "5.0 (Windows)". Measured, in that order, before the fill.
 
     The upstream half of this is daijro/camoufox#753: a preset launched through
-    Camoufox's own path leaks the *host* OS the same way.
+    Camoucat's own path leaks the *host* OS the same way.
     """
     pinned = next(
         machine
@@ -535,7 +535,7 @@ async def test_the_pinned_machine_decides_the_operating_system_a_page_reads(tmp_
     launch = offline_launch(pinned_options(profile))
     launch["headless"] = True
     launch["user_data_dir"] = str(tmp_path / "preset")
-    async with AsyncCamoufox(**launch) as browser:
+    async with AsyncCamoucat(**launch) as browser:
         page = await browser.new_page()
         # Read by the page itself: automation's world is not what a site gets.
         await page.set_content(

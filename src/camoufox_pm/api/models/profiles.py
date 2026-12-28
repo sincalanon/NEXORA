@@ -168,7 +168,7 @@ class ProfileResponse(BaseModel):
         None,
         description=(
             "Summary of the pinned machine, null until the first launch. Its values "
-            "come from Camoufox and may gain keys as Camoufox changes; not frozen "
+            "come from Camoucat and may gain keys as Camoucat changes; not frozen "
             "by the API contract."
         ),
     )
@@ -312,7 +312,7 @@ class ProfileLaunchRequest(BaseModel):
     headless: bool = Field(False, description="Launch in headless mode")
     window_size: str | None = Field(None, description="Window size (1920x1080)")
     additional_options: dict[str, Any] | None = Field(
-        None, description="Additional Camoufox options"
+        None, description="Additional Camoucat options"
     )
 
     model_config = ConfigDict(
@@ -343,7 +343,7 @@ class ProfileLaunchResponse(BaseModel):
     process_id: int | None = Field(None, description="SDK driver/browser OS process id, if known")
     camoufox_options: dict[str, Any] = Field(
         ...,
-        description="Launch internals passed to Camoufox; shape not covered by the API contract",
+        description="Launch internals passed to Camoucat; shape not covered by the API contract",
     )
 
 

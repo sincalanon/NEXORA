@@ -1,4 +1,4 @@
-"""Data models for the Camoufox profile management system."""
+"""Data models for the Camoucat profile management system."""
 
 import re
 import secrets
@@ -132,7 +132,7 @@ class ProxyConfig(BaseModel):
             raise ValueError("A proxy password requires a username")
 
     def to_camoufox_format(self) -> dict[str, str]:
-        """Convert to the proxy dict Camoufox/Playwright expects."""
+        """Convert to the proxy dict Camoucat/Playwright expects."""
         self.validate_authentication()
         config = {"server": f"{self.type.value}://{self.server}"}
         if self.username:
@@ -145,9 +145,9 @@ class ProxyConfig(BaseModel):
 class BrowserSettings(BaseModel):
     """Browser fingerprint and behaviour settings.
 
-    High-level fields (os, screen, languages, fonts) are handed to Camoufox,
+    High-level fields (os, screen, languages, fonts) are handed to Camoucat,
     which generates a consistent fingerprint. Only explicit overrides that
-    Camoufox cannot derive on its own are emitted via :meth:`to_camoufox_config`.
+    Camoucat cannot derive on its own are emitted via :meth:`to_camoufox_config`.
     """
 
     # Browser chrome only; fingerprint and privacy settings remain independent.
@@ -186,7 +186,7 @@ class BrowserSettings(BaseModel):
     device_memory: int | None = None
     max_touch_points: int = 0
 
-    # Fingerprint noise preferences. Camoufox applies canvas/WebGL/audio spoofing
+    # Fingerprint noise preferences. Camoucat applies canvas/WebGL/audio spoofing
     # itself; these flags are stored intent and are not forwarded as config keys.
     canvas_noise: bool = True
     webgl_noise: bool = True
@@ -207,8 +207,8 @@ class BrowserSettings(BaseModel):
     def clear_geography(self) -> bool:
         """Drop the stated location so the proxy's exit address supplies it again.
 
-        Only the two fields Camoufox derives from that address. Languages and
-        locale are left alone: they are not geography — Camoufox applies them
+        Only the two fields Camoucat derives from that address. Languages and
+        locale are left alone: they are not geography — Camoucat applies them
         after its IP lookup regardless, and an English browser is unremarkable
         from any country — so clearing them would change the profile's identity
         rather than free it to follow the proxy.
@@ -220,9 +220,9 @@ class BrowserSettings(BaseModel):
         return True
 
     def to_camoufox_config(self) -> dict[str, Any]:
-        """Build Camoufox ``config`` property overrides.
+        """Build Camoucat ``config`` property overrides.
 
-        Only values Camoufox does not derive itself are included; the browser's
+        Only values Camoucat does not derive itself are included; the browser's
         own generator owns user-agent, WebGL, canvas and audio to keep the
         fingerprint internally consistent.
         """
@@ -367,9 +367,9 @@ class Profile(BaseModel):
         return self.storage_path
 
     def to_camoufox_launch_options(self, *, use_default_browser: bool = True) -> dict[str, Any]:
-        """Build the keyword arguments passed to ``AsyncCamoufox``.
+        """Build the keyword arguments passed to ``AsyncCamoucat``.
 
-        Passes high-level constraints and lets Camoufox generate the fingerprint;
+        Passes high-level constraints and lets Camoucat generate the fingerprint;
         does not inject a manual user-agent or WebGL renderer.
         """
         bs = self.browser_settings
@@ -381,7 +381,7 @@ class Profile(BaseModel):
             "persistent_context": True,
             "humanize": True,
             "i_know_what_im_doing": True,
-            # Let Camoufox derive geo/timezone from the proxy IP unless we set coordinates.
+            # Let Camoucat derive geo/timezone from the proxy IP unless we set coordinates.
             "geoip": not bool(bs.geolocation),
         }
         from .browser_install import selected_browser
@@ -389,7 +389,7 @@ class Profile(BaseModel):
         executable = bs.executable_path or (selected_browser() if use_default_browser else None)
         if executable is not None:
             options["executable_path"] = executable
-        # "none" fully disables WebRTC; other modes use Camoufox's default handling
+        # "none" fully disables WebRTC; other modes use Camoucat's default handling
         # (which reports the proxy's public IP when a proxy is set).
         if bs.webrtc_mode == WebRTCMode.NONE:
             options["block_webrtc"] = True

@@ -6,7 +6,7 @@
   <a href="https://github.com/sincalanon/NEXORA/actions/workflows/ci.yml"><img src="https://github.com/sincalanon/NEXORA/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3268F5.svg" alt="MIT"></a>
   <img src="https://img.shields.io/badge/python-3.11+-16B8F3.svg" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/内核-Camoufox-7652E8.svg" alt="Camoufox">
+  <img src="https://img.shields.io/badge/内核-Camoucat-7652E8.svg" alt="Camoucat">
 </p>
 
 **简体中文** · [English](README.en.md) · [Русский](README.ru.md)
@@ -14,7 +14,7 @@
 # NEXORA 格界 · 浏览器环境工作台
 
 NEXORA（格界）是一款可自托管、开源的本地多账号浏览器环境管理工具，基于
-[Camoufox](https://github.com/daijro/camoufox) 内核。它可以替代 AdsPower、Dolphin、
+[Camoucat](https://github.com/daijro/camoucat)（原 Camoufox）内核。它可以替代 AdsPower、Dolphin、
 Multilogin、GoLogin 等商业工具，数据完全掌握在自己手里。
 
 每个配置就是**一台长期存在的“电脑”**：每次启动都使用同一套指纹，并保留各自的
@@ -26,7 +26,7 @@ Cookie、存储和历史记录。一月份用它登录的账号，到六月份�
 
 - **配置即固定设备**：首次启动时生成并保存指纹，此后每次启动都原样复用；地理位置、
   时区和 WebRTC 跟随代理动态变化。
-- **真实设备指纹**：可从 Camoufox 采集自真实设备的 312 套指纹中创建配置。
+- **真实设备指纹**：可从 Camoucat 采集自真实设备的 312 套指纹中创建配置。
 - **配置与分组**：新建、编辑、克隆、删除、搜索、筛选、批量操作，按客户或用途分组。
   克隆默认生成新设备，避免两个配置共用一套指纹。
 - **浏览器控制**：按配置启动/停止浏览器，手动关闭窗口也会被识别并清理会话。
@@ -56,7 +56,7 @@ Cookie、存储和历史记录。一月份用它登录的账号，到六月份�
 | Ubuntu 22.04+ / Debian（64 位） | `nexora-linux-x86_64.deb` |
 
 安装包未做代码签名，首次运行时系统可能弹出安全提示，选择“仍要运行”即可。
-首次启动会自动下载 Camoufox 浏览器内核。
+首次启动会自动下载 Camoucat 浏览器内核。
 
 ### 从源码运行（开发者）
 
@@ -95,6 +95,6 @@ cd web && npm ci && npm test && npm run lint
 本项目基于 MIT 协议发布。NEXORA 衍生自开源项目
 [NEXORA](https://github.com/polyackiy/camoufox-profile-manager)
 （MIT，© 2026 NEXORA Contributors），浏览器内核为
-[Camoufox](https://github.com/daijro/camoufox)。原版权声明保留在 [LICENSE](LICENSE) 中。
+[Camoucat](https://github.com/daijro/camoucat)（原 Camoufox）。原版权声明保留在 [LICENSE](LICENSE) 中。
 
 请遵守所在地法律法规及各平台服务条款，合法合规使用本工具。

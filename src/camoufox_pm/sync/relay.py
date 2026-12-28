@@ -597,7 +597,7 @@ def create_relay_app(
         store = _Store(directory)
     except Exception:
         raise ValueError("Protected sync relay storage is unavailable") from None
-    app = FastAPI(title="Camoufox PM sync relay", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="Camoucat PM sync relay", docs_url=None, redoc_url=None, openapi_url=None)
     streams = asyncio.Semaphore(4)
     downloads = asyncio.Semaphore(4)
     small_requests = asyncio.Semaphore(8)

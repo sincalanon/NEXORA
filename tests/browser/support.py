@@ -14,7 +14,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any, NamedTuple
 
-# In the MaxMind database Camoufox ships, which not every address is — 1.1.1.1
+# In the MaxMind database Camoucat ships, which not every address is — 1.1.1.1
 # is not.
 GEOIP_ADDRESS = "8.8.8.8"
 
@@ -24,7 +24,7 @@ PAGE = b"<!doctype html><meta charset=utf-8><title>test page</title><p>test page
 def offline_launch(options: dict[str, Any]) -> dict[str, Any]:
     """These launch options with the one thing that reaches the internet replaced.
 
-    A real launch passes `geoip=True`, and Camoufox then asks the internet what
+    A real launch passes `geoip=True`, and Camoucat then asks the internet what
     this machine's public address is. The answer is cached per process, so it is
     one lookup per run rather than one per launch — but a *failed* lookup is not
     cached, so with no internet every launch retries and fails, and the answer
@@ -112,7 +112,7 @@ def serve_local_sites() -> Iterator[LocalSites]:
 
 
 # What the page itself computes, written where automation can read it back.
-# Automation must not evaluate this directly: since 152.0.4-beta.29 Camoufox runs
+# Automation must not evaluate this directly: since 152.0.4-beta.29 Camoucat runs
 # `page.evaluate` in an isolated world, and a timezone override belongs to the
 # realm that received it. The page's realm is the one a site actually gets, so
 # that is the only observer worth asserting on.

@@ -1,7 +1,7 @@
 """Switching upstream browser chrome must preserve the profile's identity/data."""
 
 import pytest
-from camoufox.async_api import AsyncCamoufox
+from camoucat.async_api import AsyncCamoucat
 
 from camoufox_pm.core.fingerprint_store import resolve
 from camoufox_pm.core.models import Profile
@@ -22,7 +22,7 @@ async def test_interface_switch_preserves_pinned_hardware_and_session(tmp_path):
             options = offline_launch(profile.to_camoufox_launch_options())
             options["config"] = {**pin, **options["config"]}
             options.update(headless=True, user_data_dir=str(tmp_path / "identity"))
-            async with AsyncCamoufox(**options) as browser:
+            async with AsyncCamoucat(**options) as browser:
                 page = await browser.new_page()
                 await page.goto(sites.first)
                 seen.append(await page.evaluate(IDENTITY))

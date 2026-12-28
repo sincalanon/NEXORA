@@ -100,7 +100,7 @@ class SystemConfigData(BaseModel):
 
 
 class DevicePreset(BaseModel):
-    """A fingerprint captured from a real machine, from Camoufox's catalogue."""
+    """A fingerprint captured from a real machine, from Camoucat's catalogue."""
 
     id: str = Field(..., description="Preset id, '<os>:<index>'")
     os: str

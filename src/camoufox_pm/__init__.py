@@ -1,4 +1,4 @@
-"""NEXORA 格界 — browser workspace and profile management built on Camoufox."""
+"""NEXORA 格界 — browser workspace and profile management built on Camoucat."""
 
 import sys
 from importlib.metadata import PackageNotFoundError, version
@@ -20,4 +20,4 @@ else:
     except PackageNotFoundError:  # pragma: no cover - only when running from a source tree
         __version__ = "0.0.0+unknown"
 
-__description__ = "Self-hosted, open-source antidetect browser profile manager built on Camoufox"
+__description__ = "Self-hosted, open-source antidetect browser profile manager built on Camoucat"

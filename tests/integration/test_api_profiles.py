@@ -278,7 +278,7 @@ async def test_preset_catalogue_is_listed(client):
     response = await client.get("/api/fingerprints/presets", params={"os": "windows"})
     assert response.status_code == 200
     presets = response.json()["data"]["presets"]
-    assert presets, "Camoufox ships real device presets"
+    assert presets, "Camoucat ships real device presets"
     first = presets[0]
     assert first["id"].startswith("windows:")
     assert first["os"] == "windows"
@@ -316,12 +316,12 @@ async def test_created_profile_uses_managed_storage_when_started_elsewhere(
 async def test_creating_from_a_preset_pins_that_device(client):
     """The pinned machine must be the device the user picked, not a generated one.
 
-    Marked ``browser``: pinning resolves a full Camoufox config, which needs the
+    Marked ``browser``: pinning resolves a full Camoucat config, which needs the
     browser binary. Without the marker this would be skipped by the fast suite
     and absent from the browser suite — covered by neither.
     """
     if not fingerprint_store.can_resolve():
-        pytest.skip("pinning a preset needs the Camoufox browser on disk")
+        pytest.skip("pinning a preset needs the Camoucat browser on disk")
     listed = await client.get("/api/fingerprints/presets", params={"os": "windows"})
     preset = listed.json()["data"]["presets"][2]
 
@@ -341,7 +341,7 @@ async def test_creating_from_a_preset_pins_that_device(client):
 @pytest.mark.asyncio
 async def test_explicit_settings_still_beat_the_preset(client):
     if not fingerprint_store.can_resolve():
-        pytest.skip("pinning a preset needs the Camoufox browser on disk")
+        pytest.skip("pinning a preset needs the Camoucat browser on disk")
 
     listed = await client.get("/api/fingerprints/presets", params={"os": "windows"})
     preset = listed.json()["data"]["presets"][0]
@@ -373,7 +373,7 @@ async def test_preset_without_the_browser_says_so(client, monkeypatch):
         "/api/profiles", json={"name": "no-browser", "fingerprint_preset": "windows:0"}
     )
     assert response.status_code == 400
-    assert "camoufox fetch" in response.json()["detail"]
+    assert "camoucat fetch" in response.json()["detail"]
 
 
 @pytest.mark.asyncio
@@ -450,7 +450,7 @@ async def test_refresh_browser_version_keeps_the_machine(client, monkeypatch):
     itself unusual enough to notice.
 
     ``resolve`` is stubbed so this covers the wiring without needing the browser
-    binary; ``tests/browser`` exercises it against a real Camoufox.
+    binary; ``tests/browser`` exercises it against a real Camoucat.
     """
     from camoufox_pm.api.dependencies import get_profile_manager
 
@@ -658,7 +658,7 @@ async def test_clear_geography_hands_the_location_back_to_the_proxy(client):
 
     profile = await get_profile_manager().get_profile(profile_id)
     options = profile.to_camoufox_launch_options()
-    assert options["geoip"] is True, "the whole point: Camoufox derives it from the exit address"
+    assert options["geoip"] is True, "the whole point: Camoucat derives it from the exit address"
 
 
 @pytest.mark.asyncio

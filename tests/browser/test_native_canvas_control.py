@@ -2,7 +2,7 @@
 
 This is not a product warmup: the control retains exact restart equality and
 its failure artifacts, then CI runs the unchanged manager test independently.
-Record the packaged Firefox version separately from the paired Camoufox build.
+Record the packaged Firefox version separately from the paired Camoucat build.
 """
 
 import hashlib

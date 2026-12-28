@@ -116,7 +116,7 @@ export function SyncSettings() {
   async function selectRecovery(file: File | undefined) {
     setSavedPackage(''); setError('')
     if (!file) return
-    if (!file.size || file.size > 90000) { setError(t('Choose a saved Camoufox recovery package smaller than 90 KB.')); return }
+    if (!file.size || file.size > 90000) { setError(t('Choose a saved Camoucat recovery package smaller than 90 KB.')); return }
     try { const bytes = new Uint8Array(await file.arrayBuffer()); if (mounted.current) setSavedPackage(toBase64(bytes)) }
     catch { setError(t('The recovery file could not be read. Choose it again.')) }
   }

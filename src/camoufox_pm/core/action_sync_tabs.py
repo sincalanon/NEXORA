@@ -210,7 +210,7 @@ class ReviewedTab:
             and not page.is_closed()
             and page.main_frame is self._frame
             and page.url == self._url
-            # Camoufox may use the native window without a configured viewport.
+            # Camoucat may use the native window without a configured viewport.
             # The in-document checks always inspect the actual viewport.
             and (viewport is None or viewport == {"width": self._width, "height": self._height})
         )

@@ -582,7 +582,7 @@ export default function ProfilesPage() {
     setConfirm({
       title: ids.length === 1 ? t('Clear geography of 1 profile') : t('Clear geography of {count} profiles', { count: ids.length }),
       body:
-        t("The stored timezone and coordinates are unset, so Camoufox derives both — and the WebRTC address — from where each profile's proxy comes out, as a profile created today does. Languages and the pinned machine are untouched."),
+        t("The stored timezone and coordinates are unset, so Camoucat derives both — and the WebRTC address — from where each profile's proxy comes out, as a profile created today does. Languages and the pinned machine are untouched."),
       label: t('Clear'),
       run: async () => {
         const result = await profilesAPI.clearGeography(ids)
@@ -1142,7 +1142,7 @@ export default function ProfilesPage() {
         </>}>
         <label className="flex items-start gap-2">
           <input type="checkbox" checked={includePath} onChange={(event) => setIncludePath(event.target.checked)} />
-          {'file' in archive ? t('Use the Camoufox executable path from this trusted archive') : t('Include the local Camoufox executable path')}
+          {'file' in archive ? t('Use the Camoucat executable path from this trusted archive') : t('Include the local Camoucat executable path')}
         </label>
       </Modal>}
 

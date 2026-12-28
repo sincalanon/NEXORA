@@ -15,12 +15,12 @@ test('known proxy diagnostics use the UI language and unknown upstream text pres
 })
 
 test('location-resource advice stays visible without reporting a reachable proxy as broken', () => {
-  const info = { ...record, reachable: true, error: null, findings: [{ level: 'info' as const, field: 'proxy', message: "The proxy works, but its address could not be placed on the map. Run 'camoufox fetch' to install the location database." }] }
+  const info = { ...record, reachable: true, error: null, findings: [{ level: 'info' as const, field: 'proxy', message: "The proxy works, but its address could not be placed on the map. Run 'camoucat fetch' to install the location database." }] }
   for (const [locale, action] of [['en', 'Settings → Browser setup'], ['ru', 'Настройки → Установка браузера'], ['zh-CN', '设置 → 浏览器安装']] as const) {
     const result = readProxyCheck(info, locale)
     assert.equal(result.tone, 'ok')
     assert.ok(result.detail.includes(action))
-    assert.ok(!result.detail.includes('camoufox fetch'))
+    assert.ok(!result.detail.includes('camoucat fetch'))
   }
   assert.equal(readProxyCheck({ ...info, findings: [{ level: 'warning', field: 'timezone', message: 'Unknown advisory' }] }, 'ru').tone, 'warn')
   assert.equal(readProxyCheck({ ...info, findings: [{ level: 'error', field: 'proxy', message: 'Unknown error' }] }, 'ru').tone, 'danger')

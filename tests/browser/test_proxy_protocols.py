@@ -1,4 +1,4 @@
-"""Real Camoufox HTTP/HTTPS destinations, proxy authentication, TLS and cleanup.
+"""Real Camoucat HTTP/HTTPS destinations, proxy authentication, TLS and cleanup.
 
 Only the isolated browser profile trusts the ephemeral test CA. Verification is
 never disabled, and no OS/user/browser trust store outside tmp_path is modified.
@@ -158,7 +158,7 @@ async def test_real_browser_rejects_untrusted_destination_or_proxy(tmp_path, pro
 @pytest.mark.asyncio
 @pytest.mark.parametrize("route", ["native", "fallback"])
 async def test_persistent_socks5_auth_on_the_wire(tmp_path, monkeypatch, route):
-    from camoufox.addons import DefaultAddons
+    from camoucat.addons import DefaultAddons
 
     from camoufox_pm.core import browser_session
 

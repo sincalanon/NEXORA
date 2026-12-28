@@ -1,11 +1,22 @@
-# Camoufox compatibility and upstream changes
+# Camoucat (formerly Camoufox) compatibility and upstream changes
 
-Reviewed against the official
-[browser releases](https://github.com/daijro/camoufox/releases) and
-[Python package](https://pypi.org/project/camoufox/0.5.10b3/).
+Camoufox was renamed **Camoucat** on 2026-12-13. The `camoufox` PyPI package
+(0.5.11) is now only a redirect to [`camoucat`](https://pypi.org/project/camoucat/0.5.12/);
+browser releases live at [daijro/camoucat](https://github.com/daijro/camoucat/releases).
 
-The project lockfile uses **Camoufox 0.5.10b3**, **camoucore 0.6.3**, **Playwright 1.62.0** and the
-wrapper's paired [**159.0-beta.44** browser](https://github.com/daijro/camoufox/releases/tag/v159.0-beta.44).
+The project lockfile uses **camoucat 0.5.12**, **camoucore 0.8.3**, **Playwright 1.62.0** and the
+wrapper's paired [**159.0-beta.48** browser](https://github.com/daijro/camoucat/releases/tag/v159.0-beta.48).
+
+## Camoucat migration (NEXORA 0.7.5)
+
+| Change | What NEXORA does |
+| --- | --- |
+| Package `camoufox` → `camoucat` (module `camoucat`, launcher code in `camoucore.camoucat`) | Depend on `camoucat[geoip]==0.5.12`; import `camoucat.*` everywhere; use `AsyncCamoucat`, `CamoucatFetcher`, `camoucat_path` |
+| camoucore 0.6 → 0.8: launcher state lives on shared `PKGMAN` / `MULTIVERSION` / `PINS` instances (`camoucore.launcher`) | Module-level names still work for reads; tests point `PKGMAN.install_dir` at a temp dir |
+| Renderer probe module is `camoucore.camoucat.host_rendering`; the child request carries `timeout` | Frozen entry point accepts both the new and old module names |
+| Browser binary `camoucat` / `camoucat-bin` / `Camoucat.app`, cache `~/.cache/camoucat`, env `CAMOUCAT_*` (old `camoufox` names still found by upstream) | Process scans recognise both names; `CAMOUCAT_EXECUTABLE_PATH` is read before `CAMOUFOX_EXECUTABLE_PATH` |
+| CLI `camoufox fetch` → `camoucat fetch` | User-facing messages updated |
+| Paired browser 159.0-beta.44 → 159.0-beta.48 | Juggler SOCKS5 credential handler reviewed: unchanged apart from comments, so native proxy auth stays enabled for beta.48 |
 Upstream now ships uBlock Origin inside each browser archive. The manager checks
 the executable and bundled add-on manifest together before reporting readiness.
 
@@ -38,7 +49,7 @@ Firefox preferences and does not patch the browser.
 ## Installation and upgrades
 
 Source installs require Python 3.11 or later. After updating a checkout, run `uv sync --extra dev`, then use **Settings →
-Install browser** or `uv run camoufox fetch`. The first launch remains gated on
+Install browser** or `uv run camoucat fetch`. The first launch remains gated on
 setup readiness. The new SDK stores GeoIP databases in its shared camoucore cache,
 so an existing installation may need to run browser setup again.
 
@@ -47,8 +58,8 @@ An older build without bundled add-ons needs a compatible selection before launc
 To use the browser paired with the current wrapper, run:
 
 ```bash
-uv run camoufox set --release
-uv run camoufox fetch
+uv run camoucat set --release
+uv run camoucat fetch
 ```
 
 Close browsers and back up profiles before opening existing data in a newer

@@ -7,7 +7,7 @@ as long as the profile does not override them. A profile that reports
 page can measure with two lines of JavaScript, and no amount of fingerprint
 pinning hides it.
 
-Languages are not in that list. Camoufox applies ``handle_locales`` after its IP
+Languages are not in that list. Camoucat applies ``handle_locales`` after its IP
 lookup and overwrites ``locale:*`` unconditionally, so a profile's languages
 always win — by design here, since an English-language browser is unremarkable
 from any country and warning about one would fire on nearly every profile.
@@ -47,7 +47,7 @@ from .models import (
 from .proxy_import import normalize_proxy_server
 from .socks_relay import SocksRelay, validate_credentials
 
-# Three of the endpoints Camoufox asks for the exit address, so a check sees the
+# Three of the endpoints Camoucat asks for the exit address, so a check sees the
 # address the browser will. We make the request ourselves rather than calling
 # camoucore.ip.public_ip: that answer is cached for the life of the process, and a
 # check button has to see the proxy as it is now, not as it was an hour ago.
@@ -79,7 +79,7 @@ CERTIFICATE_ERROR = (
     "Check certificate trust; verification is never skipped."
 )
 
-# The launch path is not a person waiting for an answer, so it gets Camoufox's own
+# The launch path is not a person waiting for an answer, so it gets Camoucat's own
 # 5 seconds: a tarpitting proxy must not hold a browser open indefinitely.
 LAUNCH_TIMEOUT = 5.0
 
@@ -206,7 +206,7 @@ def _distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 def locate(ip: str) -> ProxyLocation:
-    """Place an address using the database Camoufox itself uses at launch.
+    """Place an address using the database Camoucat itself uses at launch.
 
     Raises LocationUnavailable when the database is missing or does not know the
     address, so the caller can still report a working proxy it cannot place.
@@ -356,7 +356,7 @@ async def resolve_exit_ip(
     """Ask, through the proxy, what address the internet sees. Returns (ip, ms).
 
     An endpoint that answers with something other than an address is treated as a
-    failure and the next one is tried, as Camoufox does. A captive portal or a
+    failure and the next one is tried, as Camoucat does. A captive portal or a
     rate-limit page can answer 200 with HTML, and that string must never reach a
     fingerprint key.
     """
@@ -492,9 +492,9 @@ async def prepare_proxy_geoip(
 async def fill_what_geoip_would_have(
     proxy: ProxyConfig | None, options: dict[str, Any]
 ) -> BrowserExitMeasurement | None:
-    """Supply the IP-derived values Camoufox skips when geoip is off.
+    """Supply the IP-derived values Camoucat skips when geoip is off.
 
-    Setting coordinates turns geoip off, because that is the only way Camoufox
+    Setting coordinates turns geoip off, because that is the only way Camoucat
     keeps them — with geoip on it overwrites the geolocation keys from the exit
     address. But the same branch is what fills the timezone and the WebRTC
     address, so turning it off leaves both unset and Firefox falls back to *this
@@ -504,7 +504,7 @@ async def fill_what_geoip_would_have(
 
     This reproduces that branch — the address, the timezone and the IPv6 pref that
     goes with a spoofed v4 candidate — from the same endpoints and the same
-    database Camoufox would have used. It deliberately does not touch the
+    database Camoucat would have used. It deliberately does not touch the
     coordinates, which are the reason geoip is off in the first place. A lookup
     that fails blocks a proxied launch; direct launches retain their previous behavior.
     """
@@ -532,7 +532,7 @@ async def fill_what_geoip_would_have(
     if needs_webrtc:
         if valid_ipv4(ip):
             config["webrtc:ipv4"] = ip
-            # Camoufox pairs the v4 spoof with this pref, so a page cannot reach
+            # Camoucat pairs the v4 spoof with this pref, so a page cannot reach
             # around the spoofed candidate over IPv6.
             options.setdefault("firefox_user_prefs", {})["network.dns.disableIPv6"] = True
         else:
@@ -582,7 +582,7 @@ async def check(
                 "info",
                 "proxy",
                 "The proxy works, but its address could not be placed on the map. "
-                "Run 'camoufox fetch' to install the location database.",
+                "Run 'camoucat fetch' to install the location database.",
             )
         )
         return ProxyCheckResult(

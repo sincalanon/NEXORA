@@ -11,7 +11,7 @@ from camoufox_pm.core.browser_session import BrowserSession
 
 
 class FakeCamoufox:
-    """Stands in for a running AsyncCamoufox and records that it was closed."""
+    """Stands in for a running AsyncCamoucat and records that it was closed."""
 
     def __init__(self):
         self.exits = 0

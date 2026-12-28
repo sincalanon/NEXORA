@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from types import SimpleNamespace
 
 import pytest
-from camoufox import AsyncCamoufox
+from camoucat import AsyncCamoucat
 
 from camoufox_pm.core.action_sync import Click
 from camoufox_pm.core.action_sync_tabs import ReviewedTab, ReviewedTabRejected
@@ -106,7 +106,7 @@ async def test_browser_dispatch_stays_in_reviewed_document(local_sites, tmp_path
     options.update(
         headless=True, viewport=VIEWPORT, user_data_dir=str(tmp_path), persistent_context=True
     )
-    async with AsyncCamoufox(**options) as context:
+    async with AsyncCamoucat(**options) as context:
         page = await context.new_page()
         await exercise_reviewed_click(page, local_sites.first, local_sites.second)
 
@@ -127,7 +127,7 @@ async def test_measured_scrolling_moves_only_the_reviewed_nested_element(local_s
     footer { height: 1200px; }
     </style>
     <div id=outer><div id=inner><em>Inner region</em></div><footer></footer></div>"""
-    async with AsyncCamoufox(**options) as context:
+    async with AsyncCamoucat(**options) as context:
         page = await context.new_page()
         await page.goto(local_sites.first)
         await page.set_content(html)

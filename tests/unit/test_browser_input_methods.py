@@ -76,10 +76,10 @@ def test_explicit_browser_environment_is_preserved(linux, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_session_launch_applies_input_method_defaults(linux, monkeypatch):
-    """The compatibility defaults must reach Camoufox on the real launch path."""
+    """The compatibility defaults must reach Camoucat on the real launch path."""
     received = {}
 
-    class Camoufox:
+    class Camoucat:
         def __init__(self, **options):
             received.update(options)
 
@@ -89,7 +89,7 @@ async def test_session_launch_applies_input_method_defaults(linux, monkeypatch):
         async def __aexit__(self, *_exc):
             pass
 
-    monkeypatch.setattr(bs, "AsyncCamoufox", Camoufox)
+    monkeypatch.setattr(bs, "AsyncCamoucat", Camoucat)
     monkeypatch.setattr(bs, "CAMOUFOX_AVAILABLE", True)
     manager = bs.BrowserSessionManager()
     await manager.launch("ime", {})
@@ -110,7 +110,7 @@ async def test_focus_preference_is_present_before_launch_and_user_js_is_restored
         path.write_bytes(existing)
     expected = (existing or b"") + b'\nuser_pref("focusmanager.testmode", false);\n'
 
-    class Camoufox:
+    class Camoucat:
         def __init__(self, **options):
             pass
 
@@ -123,7 +123,7 @@ async def test_focus_preference_is_present_before_launch_and_user_js_is_restored
         async def __aexit__(self, *_exc):
             pass
 
-    monkeypatch.setattr(bs, "AsyncCamoufox", Camoufox)
+    monkeypatch.setattr(bs, "AsyncCamoucat", Camoucat)
     monkeypatch.setattr(bs, "CAMOUFOX_AVAILABLE", True)
     manager = bs.BrowserSessionManager()
     options = {"persistent_context": True, "user_data_dir": str(tmp_path)}

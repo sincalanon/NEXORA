@@ -132,7 +132,7 @@ async def test_direct_launch_reuses_its_geoip_measurement(client, monkeypatch):
     sdk = SimpleNamespace(start=AsyncMock(), __aexit__=AsyncMock())
     sdk.start.return_value = SimpleNamespace()
     launcher = Mock(return_value=sdk)
-    monkeypatch.setattr(browser_session, "AsyncCamoufox", launcher)
+    monkeypatch.setattr(browser_session, "AsyncCamoucat", launcher)
 
     created = await client.post("/api/v1/profiles", json={"name": "Direct"})
     created.raise_for_status()

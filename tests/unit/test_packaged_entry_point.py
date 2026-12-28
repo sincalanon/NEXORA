@@ -103,7 +103,7 @@ def test_sdk_renderer_child_uses_pipes_without_opening_desktop(monkeypatch, caps
             finish_packaged_desktop=lambda: None,
         ),
     )
-    monkeypatch.setattr(sys, "argv", ["nexora", "-m", "camoucore.camoufox.host_rendering"])
+    monkeypatch.setattr(sys, "argv", ["nexora", "-m", "camoucore.camoucat.host_rendering"])
     monkeypatch.setattr(
         sys,
         "stdin",
@@ -114,6 +114,7 @@ def test_sdk_renderer_child_uses_pipes_without_opening_desktop(monkeypatch, caps
                     "headless": True,
                     "env": {},
                     "prefs": {},
+                    "timeout": 30,
                 }
             )
         ),
@@ -131,9 +132,9 @@ def test_time_real_frozen_renderer_probe(monkeypatch):
     binary = os.environ.get("CPM_TEST_FROZEN_DESKTOP")
     if not binary:
         pytest.skip("Requires a packaged desktop executable")
-    from camoucore.camoufox import host_rendering
-    from camoufox.multiversion import get_active_path
-    from camoufox.pkgman import launch_path
+    from camoucat.multiversion import get_active_path
+    from camoucat.pkgman import launch_path
+    from camoucore.camoucat import host_rendering
 
     from camoufox_pm.core.renderer_probe import configure_renderer_probe
 

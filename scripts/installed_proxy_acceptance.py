@@ -122,7 +122,7 @@ class InstalledFixture(ProxyFixture):
             ).encode("ascii")
         elif re.fullmatch(r"/proof/[a-f0-9]{24}-(?:http|https)", path):
             # A second, same-origin request proves the page body executed in
-            # Camoufox; an API health request or a mere TLS connection cannot pass.
+            # Camoucat; an API health request or a mere TLS connection cannot pass.
             receipt = path.replace("/proof/", "/receipt/")
             body = (
                 "<!doctype html><meta charset=utf-8><title>CPM protocol proof</title>"
@@ -700,7 +700,7 @@ def main():
     device = None
     try:
         result["package"] = package_identity()
-        result["build_wrapper"] = public_version(version("camoufox"))
+        result["build_wrapper"] = public_version(version("camoucat"))
         result["build_playwright"] = public_version(version("playwright"))
         with tempfile.TemporaryDirectory(prefix="installed-proxy-") as temporary:
             work = Path(temporary).resolve()

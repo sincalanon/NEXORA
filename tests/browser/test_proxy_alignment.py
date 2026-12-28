@@ -1,6 +1,6 @@
 """A profile must not tell a page where this computer really is.
 
-Setting coordinates turns Camoufox's geoip off — the only way it keeps them —
+Setting coordinates turns Camoucat's geoip off — the only way it keeps them —
 and that same branch is what fills the timezone. Without the fill this exercises,
 Firefox falls back to the host machine's own zone, which is the real machine
 showing through.
@@ -16,7 +16,7 @@ Run with:  uv run pytest -m browser
 """
 
 import pytest
-from camoufox import AsyncCamoufox
+from camoucat import AsyncCamoucat
 
 from camoufox_pm.core import proxy_check
 from camoufox_pm.core.models import BrowserSettings, Profile
@@ -38,7 +38,7 @@ async def timezone_seen(options, user_data_dir):
     launch = offline_launch(options)
     launch["headless"] = True
     launch["user_data_dir"] = str(user_data_dir)
-    async with AsyncCamoufox(**launch) as browser:
+    async with AsyncCamoucat(**launch) as browser:
         page = await browser.new_page()
         return await timezone_a_page_sees(page)
 

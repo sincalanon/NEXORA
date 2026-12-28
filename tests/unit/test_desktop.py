@@ -311,9 +311,9 @@ def test_browser_picker_only_returns_a_selection_to_the_manager(desktop_runtime)
     picker = create.call_args.kwargs["js_api"]
     window = create.return_value
     window.get_current_url = Mock(return_value="https://example.org/")
-    window.create_file_dialog = Mock(side_effect=[None, ("/Applications/Camoufox.app",)])
+    window.create_file_dialog = Mock(side_effect=[None, ("/Applications/Camoucat.app",)])
     assert picker.choose_browser() is None
     window.create_file_dialog.assert_not_called()
     window.get_current_url.return_value = create.call_args.args[1] + "settings/"
     assert picker.choose_browser() is None
-    assert picker.choose_browser() == "/Applications/Camoufox.app"
+    assert picker.choose_browser() == "/Applications/Camoucat.app"

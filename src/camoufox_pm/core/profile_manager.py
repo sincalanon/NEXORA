@@ -154,8 +154,8 @@ class ProfileManager:
                 and not fingerprint_store.can_resolve()
             ):
                 raise ValueError(
-                    "The Camoufox browser is required to pin a device preset. "
-                    "Run 'camoufox fetch', then create the profile."
+                    "The Camoucat browser is required to pin a device preset. "
+                    "Run 'camoucat fetch', then create the profile."
                 )
 
             # A preset carries its own OS; keep the profile's setting in step so
@@ -748,7 +748,7 @@ class ProfileManager:
             if not resolved:
                 raise ValueError(
                     "Could not read the installed browser to refresh from. "
-                    "Check that Camoufox is installed ('camoufox fetch')."
+                    "Check that Camoucat is installed ('camoucat fetch')."
                 )
 
             before = fingerprint_store.browser_major(profile.fingerprint)
@@ -812,7 +812,7 @@ class ProfileManager:
                 if not resolved:
                     raise ValueError(
                         "Could not resolve a machine for this operating system. "
-                        "Check that Camoufox is installed ('camoufox fetch')."
+                        "Check that Camoucat is installed ('camoucat fetch')."
                     )
                 profile.fingerprint = resolved
                 # The stored screen described the machine that has just been replaced.
@@ -852,7 +852,7 @@ class ProfileManager:
         it — so this is the offer instead: the same change, made deliberately.
 
         Clearing the coordinates is the part that matters beyond tidiness. Their
-        presence turns Camoufox's IP lookup off, and that lookup is also what
+        presence turns Camoucat's IP lookup off, and that lookup is also what
         fills the timezone and the WebRTC address; without them the profile is
         back to deriving all three from where its proxy comes out, exactly as a
         profile created today does.
@@ -997,7 +997,7 @@ class ProfileManager:
         overrides: dict[str, Any] | None = None,
         capture_launch: "CaptureLaunch | None" = None,
     ) -> dict[str, Any]:
-        """Launch a Camoufox browser for a profile.
+        """Launch a Camoucat browser for a profile.
 
         The lease is taken first and is the authority on "is this profile
         already running". ``active_sessions`` below is only a fast local path:
@@ -1052,7 +1052,7 @@ class ProfileManager:
             options = profile.to_camoufox_launch_options(use_default_browser=not synchronized)
             options["headless"] = headless
             if window_size:
-                # Camoufox expects a (width, height) tuple, not a "1280x720" string.
+                # Camoucat expects a (width, height) tuple, not a "1280x720" string.
                 try:
                     width, height = (int(part) for part in window_size.lower().split("x"))
                     options["window"] = (width, height)

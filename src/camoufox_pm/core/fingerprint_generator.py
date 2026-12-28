@@ -1,7 +1,7 @@
 """Browser fingerprint generator.
 
 Produces high-level constraints only (os, screen, region-derived locale,
-timezone and geolocation, and hardware characteristics). Camoufox owns the
+timezone and geolocation, and hardware characteristics). Camoucat owns the
 concrete fingerprint — user-agent, WebGL, canvas and fonts — so those are never
 hand-crafted here; doing so would break the fingerprint's internal consistency.
 """
@@ -13,7 +13,7 @@ from .models import BrowserSettings
 
 
 class FingerprintGenerator:
-    """Generate realistic, Camoufox-friendly browser constraints."""
+    """Generate realistic, Camoucat-friendly browser constraints."""
 
     def __init__(self) -> None:
         # Realistic screen resolutions per operating system.
@@ -97,7 +97,7 @@ class FingerprintGenerator:
         hardware = random.choice(self.hardware_specs)
 
         # A new profile is a machine, not a place. Where it appears to be comes
-        # from its proxy: Camoufox derives the timezone, the coordinates and the
+        # from its proxy: Camoucat derives the timezone, the coordinates and the
         # WebRTC address from the exit address, but only for the values a profile
         # leaves unset. Picking a random country here — as this used to — gave
         # every new profile a timezone and coordinates that contradicted whatever

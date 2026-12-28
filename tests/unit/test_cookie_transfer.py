@@ -358,10 +358,10 @@ async def test_cancel_during_ack_restores_retryability_before_untracking(
         "Browser", (), {"clear_cookies": AsyncMock(), "add_cookies": AsyncMock(), "on": Mock()}
     )()
     camoufox = type(
-        "Camoufox", (), {"start": AsyncMock(return_value=browser), "__aexit__": AsyncMock()}
+        "Camoucat", (), {"start": AsyncMock(return_value=browser), "__aexit__": AsyncMock()}
     )()
     monkeypatch.setattr(bs, "CAMOUFOX_AVAILABLE", True)
-    monkeypatch.setattr(bs, "AsyncCamoufox", lambda **options: camoufox)
+    monkeypatch.setattr(bs, "AsyncCamoucat", lambda **options: camoufox)
     manager = bs.BrowserSessionManager()
     options = {"persistent_context": True, "user_data_dir": str(directory)}
     launch = asyncio.create_task(manager.launch(profile.id, options))

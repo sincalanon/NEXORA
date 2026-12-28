@@ -20,8 +20,8 @@ from camoufox_pm.core.browser_session import BrowserLaunchError
 @pytest.fixture
 def upstream_cache(tmp_path, monkeypatch):
     """Every upstream cache path is temporary; imports never start downloads."""
+    from camoucat import addons, multiversion, pkgman
     from camoucore import fpgen_model, geolocation
-    from camoufox import addons, multiversion, pkgman
 
     browser = tmp_path / "browser"
     browser.mkdir()
@@ -38,7 +38,7 @@ def upstream_cache(tmp_path, monkeypatch):
     monkeypatch.setattr(fpgen_model, "is_pinned", lambda: True)
     monkeypatch.setattr(fpgen_model, "ensure_fpgen_model", lambda: None)
     monkeypatch.setattr(
-        pkgman, "camoufox_path", Mock(side_effect=AssertionError("implicit download"))
+        pkgman, "camoucat_path", Mock(side_effect=AssertionError("implicit download"))
     )
     monkeypatch.setattr(geolocation, "MMDB_DIR", tmp_path / "mmdb")
     monkeypatch.setattr(
@@ -47,7 +47,10 @@ def upstream_cache(tmp_path, monkeypatch):
         lambda: {"name": "Example", "urls": {"combined": ["https://unused.invalid"]}},
     )
     monkeypatch.setattr(pkgman, "INSTALL_DIR", tmp_path / "cache")
-    monkeypatch.setattr(multiversion, "BROWSERS_DIR", tmp_path / "browsers")
+    # Camoucat's launcher (camoucore >= 0.8) keeps its paths on the shared
+    # Pkgman instance; pointing install_dir there moves every derived path.
+    monkeypatch.setattr(pkgman.PKGMAN, "install_dir", tmp_path / "cache")
+    monkeypatch.setattr(multiversion, "BROWSERS_DIR", tmp_path / "cache" / "browsers")
     return SimpleNamespace(
         addons=addons,
         geolocation=geolocation,
@@ -80,7 +83,7 @@ def test_readiness_inspects_files_without_triggering_download(upstream_cache, mo
     status = installer.status()
     assert status.installed and status.state == "ready"
     assert status.version == "135.0-beta.1"
-    cache.pkgman.camoufox_path.assert_not_called()
+    cache.pkgman.camoucat_path.assert_not_called()
 
 
 def test_missing_or_unsupported_browser_is_not_reported_ready(upstream_cache, monkeypatch):
@@ -103,7 +106,7 @@ def test_invalid_addon_manifest_blocks_launch_without_fetching(upstream_cache):
     assert not browser_install.installed_browser()[0]
     with pytest.raises(BrowserLaunchError, match="Settings"):
         browser_install.ensure_browser_ready()
-    cache.pkgman.camoufox_path.assert_not_called()
+    cache.pkgman.camoucat_path.assert_not_called()
 
 
 def test_complete_resources_allow_launch_preflight(upstream_cache):
@@ -143,7 +146,7 @@ def test_explicit_setup_prepares_the_pinned_model(upstream_cache, monkeypatch):
     model = Mock()
     monkeypatch.setattr(fpgen_model, "ensure_fpgen_model", model)
     monkeypatch.setattr(
-        upstream_cache.pkgman.CamoufoxFetcher, "__init__", Mock(side_effect=AssertionError("fetch"))
+        upstream_cache.pkgman.CamoucatFetcher, "__init__", Mock(side_effect=AssertionError("fetch"))
     )
     browser_install.BrowserInstaller()._install()
     model.assert_called_once_with()
@@ -251,9 +254,10 @@ def fake_fetcher(cache, monkeypatch, *, checksum=None, payload=b"downloaded arch
             yield payload[5:]
 
     monkeypatch.setattr(cache.pkgman, "launch_path", lambda path: str(path / "camoufox"))
-    monkeypatch.setattr(cache.pkgman.CamoufoxFetcher, "__init__", initialize)
-    monkeypatch.setattr(cache.pkgman.CamoufoxFetcher, "install", install)
+    monkeypatch.setattr(cache.pkgman.CamoucatFetcher, "__init__", initialize)
+    monkeypatch.setattr(cache.pkgman.CamoucatFetcher, "install", install)
     monkeypatch.setattr(cache.multiversion, "get_repo_name", lambda repo: "test")
+    monkeypatch.setattr(cache.multiversion.MULTIVERSION, "get_repo_name", lambda repo: "test")
     monkeypatch.setattr(browser_install.httpx, "stream", lambda *args, **kwargs: Response())
     monkeypatch.setattr(browser_install, "installed_browser", lambda: (False, None))
     monkeypatch.setattr(browser_install, "browser_resources_ready", lambda: True)
@@ -297,13 +301,17 @@ def test_retry_reinstalls_partial_archive_without_touching_other_builds(
         archive.writestr("camoufox", "new executable")
         archive.writestr(manifest_path, '{"manifest_version": 2}')
     checksum = hashlib.sha256(payload.getvalue()).hexdigest()
-    real_install = cache.pkgman.CamoufoxFetcher.install
+    real_install = cache.pkgman.CamoucatFetcher.install
     # Restore the SDK installer while retaining the isolated release and stream.
     fake_fetcher(cache, monkeypatch, checksum=checksum, payload=payload.getvalue())
-    monkeypatch.setattr(cache.pkgman.CamoufoxFetcher, "install", real_install)
+    monkeypatch.setattr(cache.pkgman.CamoucatFetcher, "install", real_install)
     monkeypatch.setattr(cache.pkgman, "ensure_browser_profile_dir", lambda: None)
+    monkeypatch.setattr(cache.pkgman.PKGMAN, "ensure_browser_profile_dir", lambda: None)
     monkeypatch.setattr(multi, "COMPAT_FLAG", cache.root / "compat")
     monkeypatch.setattr(multi, "set_active", lambda path: config.update(active_version=path))
+    monkeypatch.setattr(
+        multi.MULTIVERSION, "set_active", lambda path: config.update(active_version=path)
+    )
     monkeypatch.setattr(cache.pkgman, "launch_path", lambda build: str(build / "camoufox"))
     monkeypatch.setattr(
         cache.pkgman,
@@ -340,7 +348,7 @@ def test_retry_reinstalls_partial_archive_without_touching_other_builds(
 @pytest.mark.skipif(sys.platform == "win32", reason="creating symlinks needs Windows privileges")
 @pytest.mark.parametrize("linked_part", ["camoufox", "browsers"])
 def test_install_does_not_write_through_a_linked_cache(tmp_path, monkeypatch, linked_part):
-    from camoufox import multiversion
+    from camoucat import multiversion
 
     cache = tmp_path / "camoufox"
     browsers = cache / "browsers"
@@ -373,13 +381,13 @@ def test_install_does_not_write_through_a_linked_cache(tmp_path, monkeypatch, li
 
 
 def test_setup_does_not_override_an_explicit_incompatible_choice(upstream_cache, monkeypatch):
-    from camoufox import browser_pin
+    from camoucat import browser_pin
 
     config = {"pinned": "official/135.0-beta.1", "active_version": "browsers/official/old"}
     monkeypatch.setattr(upstream_cache.multiversion, "load_config", lambda: config)
     monkeypatch.setattr(browser_pin, "is_explicit_choice", lambda config: True)
     fetcher = Mock(side_effect=AssertionError("must preserve the user's explicit selection"))
-    monkeypatch.setattr(upstream_cache.pkgman.CamoufoxFetcher, "__init__", fetcher)
+    monkeypatch.setattr(upstream_cache.pkgman.CamoucatFetcher, "__init__", fetcher)
     with pytest.raises(RuntimeError, match="explicitly selected"):
         browser_install.BrowserInstaller()._install()
     fetcher.assert_not_called()
@@ -409,7 +417,7 @@ def github_transport(monkeypatch, handler):
 
 
 def test_github_limit_can_be_retried_with_a_one_attempt_token(monkeypatch):
-    from camoufox import pkgman
+    from camoucat import pkgman
 
     monkeypatch.setattr(pkgman, "GITHUB_TOKEN", None)
     credential = "github_pat_test_only"
@@ -435,7 +443,7 @@ def test_github_limit_can_be_retried_with_a_one_attempt_token(monkeypatch):
 
 
 def test_source_environment_token_still_authenticates_release_discovery(monkeypatch):
-    from camoufox import pkgman
+    from camoucat import pkgman
 
     monkeypatch.setattr(pkgman, "GITHUB_TOKEN", "environment_test_token")
 
@@ -527,7 +535,7 @@ def test_progress_fetcher_uses_per_attempt_auth_only_for_release_discovery(
 ):
     cache = upstream_cache
     result = fake_fetcher(cache, monkeypatch)
-    original_initialize = cache.pkgman.CamoufoxFetcher.__init__
+    original_initialize = cache.pkgman.CamoucatFetcher.__init__
     token = SecretStr("github_pat_private_test_value")
     lookup = Mock(return_value=[])
     monkeypatch.setattr(browser_install, "github_releases", lookup)
@@ -537,7 +545,7 @@ def test_progress_fetcher_uses_per_attempt_auth_only_for_release_discovery(
         fetcher._get_releases("owner/browser")
 
     monkeypatch.setattr(cache.pkgman, "launch_path", lambda path: str(path / "camoufox"))
-    monkeypatch.setattr(cache.pkgman.CamoufoxFetcher, "__init__", initialize)
+    monkeypatch.setattr(cache.pkgman.CamoucatFetcher, "__init__", initialize)
     stream = browser_install.httpx.stream
     requests = []
 
@@ -555,8 +563,8 @@ def test_progress_fetcher_uses_per_attempt_auth_only_for_release_discovery(
 def test_authenticated_real_fetcher_keeps_wrapper_browser_pin_and_checksum(
     upstream_cache, monkeypatch
 ):
-    from camoufox.browser_pin import load_pin
-    from camoufox.pkgman import RepoConfig
+    from camoucat.browser_pin import load_pin
+    from camoucat.pkgman import RepoConfig
 
     cache = upstream_cache
     pin = load_pin()
@@ -594,7 +602,7 @@ def test_authenticated_real_fetcher_keeps_wrapper_browser_pin_and_checksum(
     def install(fetcher, replace=False):
         selected.append((fetcher.version, fetcher.build, fetcher._url, fetcher.installed_sha256))
 
-    monkeypatch.setattr(cache.pkgman.CamoufoxFetcher, "install", install)
+    monkeypatch.setattr(cache.pkgman.CamoucatFetcher, "install", install)
     monkeypatch.setattr(
         browser_install, "_install_paired_bundle", lambda fetcher: fetcher.install()
     )

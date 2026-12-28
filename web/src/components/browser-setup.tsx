@@ -97,12 +97,12 @@ export function BrowserSetup({ firstProfile = false, onCreate }: { firstProfile?
           {downloading ? <LoaderCircle size={19} className="animate-spin motion-reduce:animate-none" /> : ready ? <Check size={19} /> : <Download size={19} />}
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="font-semibold">{ready ? (firstProfile ? t('Ready for your first profile') : t('Camoufox browser is ready')) : local ? t('Browser setup') : downloading ? t('Installing Camoufox browser') : t('Set up your browser')}</h2>
+          <h2 className="font-semibold">{ready ? (firstProfile ? t('Ready for your first profile') : t('Camoucat browser is ready')) : local ? t('Browser setup') : downloading ? t('Installing Camoucat browser') : t('Set up your browser')}</h2>
           <p className="mt-1 text-ink-dim">
-            {ready ? t('Browser {version}. Each profile keeps its own cookies, storage and fingerprint.', { version: browser.version || t('installed') }) : !local && t('Choose an installed Camoufox browser or download a new copy.')}
+            {ready ? t('Browser {version}. Each profile keeps its own cookies, storage and fingerprint.', { version: browser.version || t('installed') }) : !local && t('Choose an installed Camoucat browser or download a new copy.')}
           </p>
           {firstProfile && <ol className="mt-3 space-y-1 text-ink-dim">
-            <li>{t('1. Choose or install Camoufox. You can also create a profile first.')}</li>
+            <li>{t('1. Choose or install Camoucat. You can also create a profile first.')}</li>
             <li>{t('2. Give the profile a name. Defaults are ready to use; a proxy is optional.')}</li>
             <li>{t('3. Click Run to open the browser. Click Stop before editing, moving or backing up the profile.')}</li>
           </ol>}
@@ -115,7 +115,7 @@ export function BrowserSetup({ firstProfile = false, onCreate }: { firstProfile?
           {(!onCreate || !ready) && <div className="mt-3">
             {local && <p className="mb-2 break-all font-mono">{local}</p>}
             <div className="flex flex-wrap items-center gap-2">
-              <input className="field min-w-48 flex-1" aria-label={t('Camoufox path')} placeholder={t('Absolute path to Camoufox or Camoufox.app')} spellCheck={false} autoComplete="off" disabled={selecting || downloading} value={path} onChange={event => setPath(event.target.value)} />
+              <input className="field min-w-48 flex-1" aria-label={t('Camoucat path')} placeholder={t('Absolute path to Camoucat or Camoucat.app')} spellCheck={false} autoComplete="off" disabled={selecting || downloading} value={path} onChange={event => setPath(event.target.value)} />
               <button className="btn btn-default" disabled={selecting || downloading} onClick={() => selectBrowser()}>{path.trim() ? t('Use this path') : t('Choose browser')}</button>
               {local && <button className="btn btn-ghost" disabled={selecting || downloading} onClick={() => selectBrowser(true)}>{t('Use managed browser')}</button>}
             </div>

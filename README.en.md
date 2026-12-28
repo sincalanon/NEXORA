@@ -358,7 +358,7 @@ uv sync --extra dev
 uv run ruff check src tests
 uv run mypy src/camoufox_pm
 uv run pytest -m "not browser"    # fast suite
-uv run pytest -m browser          # launches a real browser, needs `camoufox fetch`
+uv run pytest -m browser          # launches a real browser, needs `camoucat fetch`
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).

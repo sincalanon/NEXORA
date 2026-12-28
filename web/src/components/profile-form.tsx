@@ -701,7 +701,7 @@ export function ProfileForm({ open, profile, currentProfile, groups, onClose, on
           <div className="flex flex-col gap-5">
           {canManageAccess && (
             <div>
-              <label className="field-label" htmlFor="pf-executable">{t('Camoufox executable')}</label>
+              <label className="field-label" htmlFor="pf-executable">{t('Camoucat executable')}</label>
               <input id="pf-executable" className="field font-mono" value={form.executablePath}
                 onChange={(event) => set('executablePath', event.target.value)} autoComplete="off" spellCheck={false}
                 aria-describedby="pf-executable-help" />
@@ -715,7 +715,7 @@ export function ProfileForm({ open, profile, currentProfile, groups, onClose, on
             <label className="field-label" htmlFor="pf-browser-ui">{t('Browser interface')}</label>
             <select id="pf-browser-ui" className="field" value={form.browserUi} onChange={(event) => set('browserUi', event.target.value as FormState['browserUi'])}>
               <option value="desktop">{t('Desktop (standard tabs and controls)')}</option>
-              <option value="camoufox">{t('Camoufox (minimal)')}</option>
+              <option value="camoufox">{t('Camoucat (minimal)')}</option>
             </select>
             <p className="mt-1.5 text-ink-dim">{t('Controls the browser window interface. It does not change the operating system websites see in your fingerprint.')}</p>
           </div>
@@ -760,7 +760,7 @@ export function ProfileForm({ open, profile, currentProfile, groups, onClose, on
 
         <Section
           title={t('Fingerprint')}
-          hint={t('Camoufox keeps the fingerprint internally consistent; only override what you need.')}
+          hint={t('Camoucat keeps the fingerprint internally consistent; only override what you need.')}
         >
           <div>
             <label className="field-label" htmlFor="pf-tz">
@@ -941,7 +941,7 @@ export function ProfileForm({ open, profile, currentProfile, groups, onClose, on
                 {t('This profile states where it is instead of taking it from its proxy.')}
               </p>
               <p className="mt-0.5 text-ink-faint">
-                {t('A profile created today leaves both unset, so Camoufox derives the timezone, the coordinates and the WebRTC address from the exit address. Profiles created earlier were given a randomly chosen region, and nothing records which values were a choice — so clear them if this one was not.')}
+                {t('A profile created today leaves both unset, so Camoucat derives the timezone, the coordinates and the WebRTC address from the exit address. Profiles created earlier were given a randomly chosen region, and nothing records which values were a choice — so clear them if this one was not.')}
               </p>
               <div className="mt-2 flex justify-end">
                 <button
@@ -975,7 +975,7 @@ export function ProfileForm({ open, profile, currentProfile, groups, onClose, on
  */
 function shortGpu(gpu?: string | null): string {
   if (!gpu) return ''
-  // Drop Camoufox's ", or similar" suffix before unwrapping, or the closing
+  // Drop Camoucat's ", or similar" suffix before unwrapping, or the closing
   // bracket of the ANGLE wrapper is no longer at the end of the string.
   const base = gpu.replace(/,\s*or similar\s*$/i, '')
   const angle = base.match(/^ANGLE \([^,]+,\s*(.*)\)$/)

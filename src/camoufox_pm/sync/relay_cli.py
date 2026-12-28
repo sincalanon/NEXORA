@@ -34,7 +34,7 @@ def read_registration_token(path: Path) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Self-hosted encrypted Camoufox PM sync relay")
+    parser = argparse.ArgumentParser(description="Self-hosted encrypted Camoucat PM sync relay")
     parser.add_argument("--data", type=Path, default=Path("sync-relay-data"))
     parser.add_argument(
         "--expire-uploads",

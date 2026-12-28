@@ -39,7 +39,7 @@ class FakeBrowser:
 
 
 class FakeCamoufox:
-    """Stands in for AsyncCamoufox, counting how often it was started and closed."""
+    """Stands in for AsyncCamoucat, counting how often it was started and closed."""
 
     def __init__(self, browser: FakeBrowser | None = None, fail: Exception | None = None):
         self.browser = browser if browser is not None else FakeBrowser()
@@ -62,11 +62,11 @@ class FakeCamoufox:
 
 @pytest.fixture
 def installed(monkeypatch):
-    """Pretend Camoufox is installed and hand every launch the given stand-in."""
+    """Pretend Camoucat is installed and hand every launch the given stand-in."""
 
     def install(camoufox: FakeCamoufox) -> FakeCamoufox:
         monkeypatch.setattr(bs, "CAMOUFOX_AVAILABLE", True)
-        monkeypatch.setattr(bs, "AsyncCamoufox", lambda **_options: camoufox)
+        monkeypatch.setattr(bs, "AsyncCamoucat", lambda **_options: camoufox)
         return camoufox
 
     return install
@@ -321,7 +321,7 @@ def vanished_driver(monkeypatch):
 @pytest.mark.asyncio
 async def test_a_session_whose_process_vanished_is_still_listed(vanished_driver):
     """Listing used to prune those sessions, which skipped terminate() and the
-    exit handler and so leaked the Camoufox context. Listing is a pure read."""
+    exit handler and so leaked the Camoucat context. Listing is a pure read."""
     mgr = BrowserSessionManager()
     mgr.active_sessions["p1"] = BrowserSession("p1", camoufox=None, process_id=vanished_driver)
 
@@ -565,7 +565,7 @@ async def test_socks_relay_follows_session_lifetime(monkeypatch, ending, protoco
         return fake
 
     monkeypatch.setattr(bs, "CAMOUFOX_AVAILABLE", True)
-    monkeypatch.setattr(bs, "AsyncCamoufox", launch)
+    monkeypatch.setattr(bs, "AsyncCamoucat", launch)
     monkeypatch.setattr(bs, "SocksRelay", RecordingRelay)
     manager = BrowserSessionManager()
     original = {
@@ -663,7 +663,7 @@ async def test_cancel_during_failed_launch_cleanup_keeps_starting_until_drained(
     camoufox = FakeCamoufox(fail=RuntimeError("failed"))
     monkeypatch.setattr(bs, "CAMOUFOX_AVAILABLE", True)
     monkeypatch.setattr(bs, "SocksRelay", PendingRelay)
-    monkeypatch.setattr(bs, "AsyncCamoufox", lambda **kwargs: camoufox)
+    monkeypatch.setattr(bs, "AsyncCamoucat", lambda **kwargs: camoufox)
     manager = BrowserSessionManager()
     launch = asyncio.create_task(
         manager.launch(

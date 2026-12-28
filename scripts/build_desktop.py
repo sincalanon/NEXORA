@@ -3,7 +3,7 @@
 
 Run with ``--package`` after signing the app/binary, or ``--package-only`` when
 CI already built/signed it. Python and Node are build dependencies only; the
-Camoufox browser is downloaded through the first-run UI.
+Camoucat browser is downloaded through the first-run UI.
 """
 
 import argparse
@@ -105,7 +105,7 @@ def package_desktop() -> list[Path]:
         "libnss3, libasound2t64 | libasound2 (>= 1.2.6), libxcomposite1, libxdamage1, libxrandr2, libxtst6, libgbm1, "
         "libgtk-3-0, libdbus-1-3, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, "
         "libxcb-render-util0, libxcb-shape0, libxcb-xinerama0, libxcb-xkb1, libxkbcommon-x11-0, libxkbfile1, libx11-xcb1\n"
-        "Description: Persistent Camoufox browser profile manager\n"
+        "Description: Persistent Camoucat browser profile manager\n"
     )
     deb = DIST / f"nexora-linux-{arch}.deb"
     subprocess.run(["dpkg-deb", "--build", "--root-owner-group", str(deb_root), str(deb)], check=True)

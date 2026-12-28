@@ -23,8 +23,8 @@ from pathlib import Path
 from typing import Any, Literal, cast
 from urllib.parse import urlsplit
 
-from camoufox.addons import DefaultAddons
-from camoufox.async_api import AsyncCamoufox
+from camoucat.addons import DefaultAddons
+from camoucat.async_api import AsyncCamoucat
 from playwright.async_api import BrowserContext
 
 from .browser_install import ensure_browser_ready, selected_browser
@@ -469,7 +469,7 @@ async def _stage_store(
     from .browser_session import BrowserSession, _browser_launch_options, _resolve_process_id
 
     options = _browser_launch_options(options)
-    camoufox = AsyncCamoufox(telemetry=False, **options)
+    camoufox = AsyncCamoucat(telemetry=False, **options)
     session = BrowserSession(profile.id, camoufox)
     try:
         opened = await camoufox.start()

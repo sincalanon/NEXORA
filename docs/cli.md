@@ -91,7 +91,7 @@ want to wait out. Check `leases` first — force-releasing a lease that is still
 live lets a second browser open a profile that is already running, which is the
 corruption the lease prevents. There is deliberately no API endpoint for it.
 
-## `camoufox fetch`
+## `camoucat fetch`
 
 Downloads the Camoufox browser (~300 MB). This comes from Camoufox itself, not
 from this project. Desktop and web UI users can instead click **Install browser**
@@ -99,8 +99,8 @@ in the setup banner or use the download action in Settings, with visible
 progress and retry. The CLI is an alternative for advanced deployments.
 
 ```bash
-camoufox fetch          # installed release
-uv run camoufox fetch   # from source
+camoucat fetch          # installed release
+uv run camoucat fetch   # from source
 ```
 
 Without it the app still runs: you can create, edit, group, import and export

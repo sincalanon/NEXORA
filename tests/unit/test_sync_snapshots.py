@@ -557,11 +557,11 @@ def test_firefox_generated_metadata_is_portable_without_changing_extension_state
     from camoufox_pm.core.profile_archive import export_profile
 
     root, data = area
-    selected = "/host builds/Camoufox.app/Contents/MacOS/camoufox"
+    selected = "/host builds/Camoucat.app/Contents/MacOS/camoufox"
     profile = Profile(name="Portable", browser_settings=BrowserSettings(executable_path=selected))
     version = b"LastVersion=156.0.1-beta.36_20261006020952/20261006020952\r\n"
     ini = b"[Compatibility]\r\n" + version + b"LastOSABI=Darwin_aarch64-gcc3\r\n"
-    local = b"LastPlatformDir=/host builds/Camoufox.app/Contents/Resources\r\nLastAppDir=/host builds/Camoufox.app/Contents/Resources/browser\r\n"
+    local = b"LastPlatformDir=/host builds/Camoucat.app/Contents/Resources\r\nLastAppDir=/host builds/Camoucat.app/Contents/Resources/browser\r\n"
     (data / "compatibility.ini").write_bytes(ini + local)
     cache = b"mozLz40\0local startup cache"
     (data / "addonStartup.json.lz4").write_bytes(cache)

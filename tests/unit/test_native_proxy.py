@@ -59,7 +59,7 @@ async def test_native_credentials_reach_only_the_verified_context(fail, monkeypa
     monkeypatch.setattr(
         browser_session, "_native_socks_executable", lambda options: "/verified/browser"
     )
-    monkeypatch.setattr(browser_session, "AsyncCamoufox", launch)
+    monkeypatch.setattr(browser_session, "AsyncCamoucat", launch)
     fake.browser.add_init_script = register
     options = {
         "proxy_auth": "native",

@@ -284,7 +284,7 @@ uv sync --extra dev
 uv run ruff check src tests
 uv run mypy src/camoufox_pm
 uv run pytest -m "not browser"    # быстрый прогон
-uv run pytest -m browser          # запускает настоящий браузер, нужен `camoufox fetch`
+uv run pytest -m browser          # запускает настоящий браузер, нужен `camoucat fetch`
 ```
 
 См. [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -205,8 +205,25 @@ wheels = [
 ]
 
 [[package]]
+name = "camoucat"
+version = "0.5.12"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "camoucore" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/05/39/54d39acd5a34ca91a503173ada1c4faf873d5bb082e92a945dbbb18c588b/camoucat-0.5.12.tar.gz", hash = "sha256:673822690c992afcfa8028d62c53ac2a8bb02bf08e0f5f0f90f9fb76d170d105", size = 40710, upload-time = "2026-12-14T18:25:34.684Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b3/2c/aefc3cd51aa6dc729742696eaca9de5a7b5a43184dc85a5739f70232bee9/camoucat-0.5.12-py3-none-any.whl", hash = "sha256:931ec4b556df20d887709d41767f205e335b8eb6ee21c34d573eaa9705271191", size = 23910, upload-time = "2026-12-14T18:25:33.542Z" },
+]
+
+[package.optional-dependencies]
+geoip = [
+    { name = "camoucore", extra = ["geoip"] },
+]
+
+[[package]]
 name = "camoucore"
-version = "0.6.3"
+version = "0.8.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "fpgen" },
@@ -215,7 +232,6 @@ dependencies = [
     { name = "myuri" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "orjson" },
     { name = "platformdirs" },
     { name = "playwright" },
     { name = "pysocks" },
@@ -227,128 +243,15 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "ua-parser" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/41/e3/316c2b0eeda76f71287b0c2c7d1ce841cc2d29fd0b4cc06bef6fe6a1c5a5/camoucore-0.6.3.tar.gz", hash = "sha256:0a5cd712008a5bbbd6e189714b0a8c582aa9d46294cdafd222a897ba6e295c5f", size = 379291, upload-time = "2026-11-29T00:50:58.115Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/86/20/9372c91cb25adbafe5039f18ae4d84dd9a55e0e1c7b31ff0f434a5383a82/camoucore-0.8.3.tar.gz", hash = "sha256:6ca197e2ec391143d2caa093929bdf680760b9fd5bc6da4b1aaf507ae509119b", size = 365873, upload-time = "2026-12-14T15:54:02.493Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/88/6f/39154069bbb21c940e32846b33afe4df7e4d88effa37f25359e1fce2832d/camoucore-0.6.3-py3-none-any.whl", hash = "sha256:d146b738288cd2ddf3cff8092cfceabad424ad81977c174dc8c4bc595161dba5", size = 412954, upload-time = "2026-11-29T00:50:56.517Z" },
+    { url = "https://files.pythonhosted.org/packages/bb/91/03dc260c2d06dd2dbf10e87d42e99bc370adec0a8396f421a7ad3e5d3838/camoucore-0.8.3-py3-none-any.whl", hash = "sha256:d4da5f482b399e8f240e62a6166896d487e4dc26760a0591ccdbb89ab60cf5b2", size = 403633, upload-time = "2026-12-14T15:54:00.893Z" },
 ]
 
 [package.optional-dependencies]
 geoip = [
     { name = "maxminddb" },
 ]
-
-[[package]]
-name = "camoufox"
-version = "0.5.10b3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "camoucore" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/08/72/7fa47a6e81089467ea50dcfc8f12bf51dbbe9fff79261354f7913ff372c3/camoufox-0.5.10b3.tar.gz", hash = "sha256:dc2daddc0e438cde7451922e102cb2e73000485a16a0aafa1f617ae402303ce1", size = 40895, upload-time = "2026-12-04T09:30:47.851Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c5/90/e65564555aadc142d9608cab2957f933107daf4cdc1ff032ab4a316ab7d3/camoufox-0.5.10b3-py3-none-any.whl", hash = "sha256:1799dc1169dc0da2b1a24a205170351b6288877adfc1f8fc4e8b396c4f1ae7ca", size = 28691, upload-time = "2026-12-04T09:30:46.464Z" },
-]
-
-[package.optional-dependencies]
-geoip = [
-    { name = "camoucore", extra = ["geoip"] },
-]
-
-[[package]]
-name = "nexora"
-version = "0.7.4"
-source = { editable = "." }
-dependencies = [
-    { name = "aiofiles" },
-    { name = "argon2-cffi" },
-    { name = "camoufox", extra = ["geoip"] },
-    { name = "certifi" },
-    { name = "cryptography" },
-    { name = "fastapi" },
-    { name = "httpcore" },
-    { name = "httpx", extra = ["socks"] },
-    { name = "loguru" },
-    { name = "openpyxl" },
-    { name = "packaging" },
-    { name = "playwright" },
-    { name = "psutil" },
-    { name = "pydantic" },
-    { name = "pydantic-settings" },
-    { name = "python-dotenv" },
-    { name = "python-multipart" },
-    { name = "sqlalchemy" },
-    { name = "urllib3" },
-    { name = "uvicorn", extra = ["standard"] },
-]
-
-[package.optional-dependencies]
-build = [
-    { name = "pyinstaller" },
-    { name = "pywebview" },
-]
-chrome-migration = [
-    { name = "pycryptodome" },
-    { name = "pywin32", marker = "sys_platform == 'win32'" },
-    { name = "pyyaml" },
-]
-desktop = [
-    { name = "pywebview" },
-]
-dev = [
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-cov" },
-    { name = "ruff" },
-]
-sync = [
-    { name = "cryptography" },
-    { name = "keyring" },
-    { name = "pynacl" },
-]
-updates = [
-    { name = "tuf" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "aiofiles", specifier = ">=24.1" },
-    { name = "argon2-cffi", specifier = ">=23.1" },
-    { name = "camoufox", extras = ["geoip"], specifier = "==0.5.10b3" },
-    { name = "certifi", specifier = ">=2026.10.19" },
-    { name = "cryptography", specifier = ">=44.0" },
-    { name = "cryptography", marker = "extra == 'sync'", specifier = ">=50.0.2,<51" },
-    { name = "fastapi", specifier = ">=0.115" },
-    { name = "httpcore", specifier = "==1.0.9" },
-    { name = "httpx", extras = ["socks"], specifier = ">=0.28" },
-    { name = "keyring", marker = "extra == 'sync'", specifier = ">=25.7,<26" },
-    { name = "loguru", specifier = ">=0.7" },
-    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.13" },
-    { name = "openpyxl", specifier = ">=3.1" },
-    { name = "packaging", specifier = ">=24.1" },
-    { name = "playwright", specifier = ">=1.61,<1.63" },
-    { name = "psutil", specifier = ">=6.1" },
-    { name = "pycryptodome", marker = "extra == 'chrome-migration'", specifier = ">=3.19" },
-    { name = "pydantic", specifier = ">=2.10" },
-    { name = "pydantic-settings", specifier = ">=2.6" },
-    { name = "pyinstaller", marker = "extra == 'build'", specifier = ">=6.0" },
-    { name = "pynacl", marker = "extra == 'sync'", specifier = ">=1.6.2,<1.7" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3" },
-    { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.24" },
-    { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=6.0" },
-    { name = "python-dotenv", specifier = ">=1.0" },
-    { name = "python-multipart", specifier = ">=0.0.18" },
-    { name = "pywebview", marker = "extra == 'build'", specifier = ">=5.0" },
-    { name = "pywebview", marker = "extra == 'desktop'", specifier = ">=5.0" },
-    { name = "pywin32", marker = "sys_platform == 'win32' and extra == 'chrome-migration'", specifier = ">=306" },
-    { name = "pyyaml", marker = "extra == 'chrome-migration'", specifier = ">=6.0" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.8" },
-    { name = "sqlalchemy", specifier = ">=2.0" },
-    { name = "tuf", marker = "extra == 'updates'", specifier = ">=7,<8" },
-    { name = "urllib3", specifier = ">=2.8.0" },
-    { name = "uvicorn", extras = ["standard"], specifier = ">=0.30" },
-]
-provides-extras = ["updates", "chrome-migration", "desktop", "build", "dev", "sync"]
 
 [[package]]
 name = "certifi"
@@ -1444,15 +1347,111 @@ wheels = [
 
 [[package]]
 name = "myuri"
-version = "5.1.0"
+version = "5.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cursory" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a6/df/14cc464754f9c312d0327ca8a6151e96d9a3b826d848c7a839c21bcdcb14/myuri-5.1.0.tar.gz", hash = "sha256:761d2f8dd7f4a49376d2c251789c7661a52ce1438e375c5dd25c687b8f189279", size = 83994, upload-time = "2026-11-20T05:40:53.255Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/08/b7/aed4c2d6d5717a2f77dba820771d5acaf77ebe8989ace82176a047a4d3b3/myuri-5.1.1.tar.gz", hash = "sha256:fb54d60589f9aaa8a544c6bb386375b5150eab19343a35dc1dd0366e390334e0", size = 84473, upload-time = "2026-12-12T00:50:54.114Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c5/aa/fc0042f9e347ad462a85581bfa3c2e74f894e8aee7dcf551d56efa0dc3fa/myuri-5.1.0-py3-none-any.whl", hash = "sha256:a6674ec403e006cb02b3c9ce3a31b7043935551e30c43e4fc16906c87eeea26f", size = 82389, upload-time = "2026-11-20T05:40:51.93Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/b9/286c57e6fec7576817a1165aa4b4132073121f850b6a54653a021702a987/myuri-5.1.1-py3-none-any.whl", hash = "sha256:0af74093f7ff8866f33f342bed95791fb79c6adee3a9c692856e5ce81f2f2b56", size = 82653, upload-time = "2026-12-12T00:50:52.817Z" },
 ]
+
+[[package]]
+name = "nexora"
+version = "0.7.5"
+source = { editable = "." }
+dependencies = [
+    { name = "aiofiles" },
+    { name = "argon2-cffi" },
+    { name = "camoucat", extra = ["geoip"] },
+    { name = "certifi" },
+    { name = "cryptography" },
+    { name = "fastapi" },
+    { name = "httpcore" },
+    { name = "httpx", extra = ["socks"] },
+    { name = "loguru" },
+    { name = "openpyxl" },
+    { name = "packaging" },
+    { name = "playwright" },
+    { name = "psutil" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
+    { name = "python-dotenv" },
+    { name = "python-multipart" },
+    { name = "sqlalchemy" },
+    { name = "urllib3" },
+    { name = "uvicorn", extra = ["standard"] },
+]
+
+[package.optional-dependencies]
+build = [
+    { name = "pyinstaller" },
+    { name = "pywebview" },
+]
+chrome-migration = [
+    { name = "pycryptodome" },
+    { name = "pywin32", marker = "sys_platform == 'win32'" },
+    { name = "pyyaml" },
+]
+desktop = [
+    { name = "pywebview" },
+]
+dev = [
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+]
+sync = [
+    { name = "cryptography" },
+    { name = "keyring" },
+    { name = "pynacl" },
+]
+updates = [
+    { name = "tuf" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aiofiles", specifier = ">=24.1" },
+    { name = "argon2-cffi", specifier = ">=23.1" },
+    { name = "camoucat", extras = ["geoip"], specifier = "==0.5.12" },
+    { name = "certifi", specifier = ">=2026.10.19" },
+    { name = "cryptography", specifier = ">=44.0" },
+    { name = "cryptography", marker = "extra == 'sync'", specifier = ">=50.0.2,<51" },
+    { name = "fastapi", specifier = ">=0.115" },
+    { name = "httpcore", specifier = "==1.0.9" },
+    { name = "httpx", extras = ["socks"], specifier = ">=0.28" },
+    { name = "keyring", marker = "extra == 'sync'", specifier = ">=25.7,<26" },
+    { name = "loguru", specifier = ">=0.7" },
+    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.13" },
+    { name = "openpyxl", specifier = ">=3.1" },
+    { name = "packaging", specifier = ">=24.1" },
+    { name = "playwright", specifier = ">=1.61,<1.63" },
+    { name = "psutil", specifier = ">=6.1" },
+    { name = "pycryptodome", marker = "extra == 'chrome-migration'", specifier = ">=3.19" },
+    { name = "pydantic", specifier = ">=2.10" },
+    { name = "pydantic-settings", specifier = ">=2.6" },
+    { name = "pyinstaller", marker = "extra == 'build'", specifier = ">=6.0" },
+    { name = "pynacl", marker = "extra == 'sync'", specifier = ">=1.6.2,<1.7" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3" },
+    { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.24" },
+    { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=6.0" },
+    { name = "python-dotenv", specifier = ">=1.0" },
+    { name = "python-multipart", specifier = ">=0.0.18" },
+    { name = "pywebview", marker = "extra == 'build'", specifier = ">=5.0" },
+    { name = "pywebview", marker = "extra == 'desktop'", specifier = ">=5.0" },
+    { name = "pywin32", marker = "sys_platform == 'win32' and extra == 'chrome-migration'", specifier = ">=306" },
+    { name = "pyyaml", marker = "extra == 'chrome-migration'", specifier = ">=6.0" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.8" },
+    { name = "sqlalchemy", specifier = ">=2.0" },
+    { name = "tuf", marker = "extra == 'updates'", specifier = ">=7,<8" },
+    { name = "urllib3", specifier = ">=2.8.0" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.30" },
+]
+provides-extras = ["updates", "chrome-migration", "desktop", "build", "dev", "sync"]
 
 [[package]]
 name = "numpy"

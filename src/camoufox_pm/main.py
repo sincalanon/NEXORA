@@ -1,4 +1,4 @@
-"""NEXORA (Camoufox-based browser workspace) REST API."""
+"""NEXORA (Camoucat-based browser workspace) REST API."""
 
 import asyncio
 from contextlib import asynccontextmanager, suppress
@@ -165,7 +165,7 @@ app = FastAPI(
     title="NEXORA API",
     description=(
         "Self-hosted, open-source antidetect browser profile manager built on "
-        "Camoufox. Manage profiles and groups, generate fingerprints, launch the "
+        "Camoucat. Manage profiles and groups, generate fingerprints, launch the "
         "browser, and drive everything over a REST API.\n\n"
         "Endpoints live under `/api/v1`. The unversioned `/api/...` paths from "
         "before 0.2 keep working as aliases but are left out of this schema; "

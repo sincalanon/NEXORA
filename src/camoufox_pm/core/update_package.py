@@ -419,7 +419,7 @@ def _authenticate_archive(target: VerifiedTarget, stream) -> None:
 
 
 def extract_verified_browser_archive(target: VerifiedTarget, staging: Path) -> VerifiedPackage:
-    """Bind an upstream Camoufox ZIP authenticated independently through TUF.
+    """Bind an upstream Camoucat ZIP authenticated independently through TUF.
 
     Retain the exact upstream root/layout; do not strip wrapper directories. The
     browser installer owns exact version identity/cache metadata and activation.

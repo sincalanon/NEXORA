@@ -6,6 +6,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.5] - 2026-12-28
+
+### Changed
+
+- Migrated from `camoufox` to its renamed successor **Camoucat**: depend on
+  `camoucat[geoip]==0.5.12` (camoucore 0.8.3, paired browser 159.0-beta.48)
+  instead of the `camoufox` 0.5.11 redirect package. Imports, the frozen
+  desktop build, the renderer probe entry point and process detection follow
+  the new names; old `camoufox` browser installs and `CAMOUFOX_*` variables are
+  still recognised.
+- Native SOCKS5 proxy authentication is enabled for 159.0-beta.48 after
+  reviewing its Juggler credential handler.
+- User-facing setup messages now refer to Camoucat and `camoucat fetch`.
+
+## [0.7.4] - 2026-12-28
+
+### Changed
+
+- Renamed the app, command line (`nexora`), installers and data directories to NEXORA.
+
 ## [0.7.3] - 2026-12-25
 
 Back up the manager's data directory before upgrading. Version 0.7.3 upgrades

@@ -77,7 +77,7 @@ jobs:
       - name: Install Windows installer compiler
         if: runner.os == 'Windows'
         run: choco install nsis --no-progress -y
-      - name: Install the upstream paired Camoufox browser
+      - name: Install the upstream paired Camoucat browser
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: uv run --no-sync python scripts/install_ci_browser.py

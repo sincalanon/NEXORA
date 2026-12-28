@@ -96,7 +96,7 @@ profile connects to an authenticated upstream proxy.
   The browser receives the loopback address. Other local processes can reach
   this listener while it is active.
 - **Native browser authentication** connects the persistent browser directly
-  to the upstream proxy. For Camoufox 159.0-beta.44 the manager checks the
+  to the upstream proxy. For Camoucat 159.0-beta.44 and 159.0-beta.48 the manager checks the
   browser's credential handler, then passes credentials to Juggler before
   exposing the browser context. Unknown builds, Action Sync capture sessions
   and Playwright wire-debug sessions use the local relay.

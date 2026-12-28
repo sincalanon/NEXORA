@@ -28,7 +28,7 @@ and [Russian guide](getting-started.ru.md) are the default entry points.
   planned or required under the [release policy](signing.md).
 
 The web UI is bundled with the backend. Neither Python, Node.js, two separate
-servers, `.env` edits nor a `camoufox fetch` command is needed for desktop users.
+servers, `.env` edits nor a `camoucat fetch` command is needed for desktop users.
 
 ## Validation boundaries
 

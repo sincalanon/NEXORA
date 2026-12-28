@@ -166,8 +166,8 @@ def record_ambiguous_browser_checks(report, *, native_control=None):
                     )
                 )
             try:
-                from camoufox.multiversion import get_active_path
-                from camoufox.pkgman import launch_path
+                from camoucat.multiversion import get_active_path
+                from camoucat.pkgman import launch_path
 
                 active = get_active_path()
                 if active is not None:
@@ -530,7 +530,7 @@ def delete_native_slot(owner_id, slot):
 
 def verified_build_pair(device):
     """Compare the installed runtime with the build inputs, never emit raw API fields."""
-    from camoufox.browser_pin import load_pin
+    from camoucat.browser_pin import load_pin
 
     from camoufox_pm import __version__
 
@@ -1018,7 +1018,7 @@ def exercise(owner, recipient, relay_url, registration, site, report):
         {"name": NAME, "generate_fingerprint": False, "browser_settings": {"stable_canvas": True}},
     )
     local_id = original["id"]
-    print("Installed acceptance: first native Camoufox launch", flush=True)
+    print("Installed acceptance: first native Camoucat launch", flush=True)
     before = observe(owner, local_id, site, "first", report)
     pinned = owner.call(f"/profiles/{local_id}")
     assert pinned["fingerprint"] and pinned["browser_settings"]["stable_canvas"]
@@ -1074,13 +1074,13 @@ def exercise(owner, recipient, relay_url, registration, site, report):
     assert transferred["fingerprint"] == pinned["fingerprint"]
     assert transferred["browser_settings"] == pinned["browser_settings"]
     assert transferred["storage_path"] != pinned["storage_path"]
-    print("Installed acceptance: recipient native Camoufox reopen", flush=True)
+    print("Installed acceptance: recipient native Camoucat reopen", flush=True)
     after = observe(recipient, imported, site, "second", report)
     assert before == after, "Installed profile session or identity changed during transfer"
     print("Installed acceptance: recipient UI handoff", flush=True)
     recipient.complete_close_upload(imported)
     owner.action("Get latest profile", "Ready on this device")
-    print("Installed acceptance: owner native Camoufox return", flush=True)
+    print("Installed acceptance: owner native Camoucat return", flush=True)
     final = observe(owner, local_id, site, "return", report)
     assert final.pop("state") == "second"
     before.pop("state")
@@ -1138,7 +1138,7 @@ def exercise(owner, recipient, relay_url, registration, site, report):
     dialog.get_by_role("button", name="Cancel historical cleanup", exact=True).click()
     expect(dialog.get_by_text("Cleanup cancelled", exact=True)).to_be_visible()
     owner.assert_password_cleared(dialog)
-    print("Installed acceptance: restored native Camoufox fourth launch", flush=True)
+    print("Installed acceptance: restored native Camoucat fourth launch", flush=True)
     recovered = observe(owner, local_id, site, "restored", report)
     assert recovered.pop("state") == "second"
     assert recovered == before, "Installed profile session or identity changed after Trash restore"

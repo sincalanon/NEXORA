@@ -825,7 +825,7 @@ export const recoveryAPI = {
   },
 }
 
-/** A fingerprint captured from a real machine, bundled with Camoufox. */
+/** A fingerprint captured from a real machine, bundled with Camoucat. */
 export interface DevicePreset {
   id: string
   os: string

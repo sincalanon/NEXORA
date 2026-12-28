@@ -11,7 +11,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from camoufox import AsyncCamoufox
+from camoucat import AsyncCamoucat
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from scripts.action_sync_probe import capture_probe
 
@@ -62,14 +62,14 @@ async def test_native_capture_routes_only_selected_trusted_input(local_sites, hu
         )
         viewport = {"width": 900, "height": 700}
         options.update(headless=True, viewport=viewport, humanize=humanize)
-        # Camoufox 159 dispatches wheel notches in lines for both input engines.
+        # Camoucat 159 dispatches wheel notches in lines for both input engines.
         # Let Gecko expose this trusted event in the units under test.
         options.setdefault("firefox_user_prefs", {})[
             "dom.event.wheel-deltaMode-lines.always-disabled"
         ] = mode == 0
         async with (
-            AsyncCamoufox(**{**options, **prepared}) as leader,
-            AsyncCamoufox(**{**options, "user_data_dir": str(root / "follower")}) as follower,
+            AsyncCamoucat(**{**options, **prepared}) as leader,
+            AsyncCamoucat(**{**options, "user_data_dir": str(root / "follower")}) as follower,
         ):
             source = await leader.new_page()
             target = await follower.new_page()
@@ -220,7 +220,7 @@ async def test_a_copied_extension_and_key_cannot_change_the_bound_profile(local_
         options.update(headless=True, viewport={"width": 900, "height": 700})
         prepared["user_data_dir"] = str(root / "different-profile")
         # Even sharing the launch key is insufficient when ancestry/profile differs.
-        async with AsyncCamoufox(**{**options, **prepared}) as browser:
+        async with AsyncCamoucat(**{**options, **prepared}) as browser:
             page = await browser.new_page()
             await page.goto(local_sites.first)
             assert await asyncio.to_thread(broker.closed.wait, 15)

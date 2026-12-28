@@ -1,7 +1,7 @@
 """Tests for the fingerprint generator.
 
 The generator sets only high-level constraints: the machine (os, screen,
-hardware) always, and geography only when a region is asked for. Camoufox owns
+hardware) always, and geography only when a region is asked for. Camoucat owns
 the user-agent and WebGL, so those are never hand-crafted here.
 """
 
@@ -17,7 +17,7 @@ async def test_delegates_user_agent_to_camoufox():
     assert bs.os == "windows"
     assert bs.languages[0].startswith("en")
     assert bs.timezone == "America/New_York"
-    # UA is owned by Camoufox now — must not be hand-crafted.
+    # UA is owned by Camoucat now — must not be hand-crafted.
     assert bs.user_agent is None
 
 
@@ -42,7 +42,7 @@ async def test_a_profile_with_no_region_has_no_geography():
 
     Generating a timezone and coordinates gave every profile a random country
     that contradicted whatever proxy it was later given — and coordinates turn
-    Camoufox's IP lookup off entirely, so nothing followed the proxy at all.
+    Camoucat's IP lookup off entirely, so nothing followed the proxy at all.
     """
     gen = FingerprintGenerator()
 

@@ -6,7 +6,8 @@ import sys
 from unittest.mock import Mock
 
 import pytest
-from camoucore.camoufox import host_rendering
+from camoucore.camoucat import host_rendering
+from camoucore.launcher import host_rendering as launcher_host_rendering
 
 from camoufox_pm.core import browser_session, fingerprint_store
 
@@ -37,7 +38,7 @@ def test_renderer_child_finishes_or_is_terminated_within_platform_budget(
         return '["vendor","renderer"]', ""
 
     child.communicate.side_effect = communicate
-    monkeypatch.setattr(host_rendering.subprocess, "Popen", lambda *args, **kwargs: child)
+    monkeypatch.setattr(launcher_host_rendering.subprocess, "Popen", lambda *args, **kwargs: child)
     browser_session._browser_launch_options({"headless": True})
     if success:
         assert host_rendering._probe_host_gpu("synthetic", True, (), ()) == ("vendor", "renderer")
@@ -53,7 +54,7 @@ def test_renderer_child_finishes_or_is_terminated_within_platform_budget(
 def test_pin_resolution_configures_the_probe_before_reading_the_renderer(
     monkeypatch, prior, expected, system, machine
 ):
-    from camoufox import utils
+    from camoucat import utils
 
     monkeypatch.setattr(sys, "platform", system)
     monkeypatch.setattr(platform, "machine", lambda: machine)

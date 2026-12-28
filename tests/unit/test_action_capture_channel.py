@@ -56,7 +56,7 @@ raise SystemExit(1)
 """
 ADDON = "synthetic@nexora.local"
 ORIGIN = "https://example.invalid"
-# Pin the image reported by the OS, just as the manager does for Camoufox.
+# Pin the image reported by the OS, just as the manager does for Camoucat.
 # The venv's executable can be a redirector or a framework launcher, with
 # a different on-disk path and an extra process in the ancestry.
 EXECUTABLE = Path(psutil.Process().exe())

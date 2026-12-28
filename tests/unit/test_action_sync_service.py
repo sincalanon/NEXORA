@@ -235,7 +235,7 @@ async def test_private_capture_configuration_never_enters_launch_receipt(
     captured = []
     public = []
 
-    class Camoufox(FakeCamoufox):
+    class Camoucat(FakeCamoufox):
         def __init__(self, **options):
             super().__init__()
             self.options = options
@@ -248,8 +248,8 @@ async def test_private_capture_configuration_never_enters_launch_receipt(
         public.append(dict(options.get("env") or {}))
         return {"env": public[-1].copy()}
 
-    monkeypatch.setattr("camoufox.utils.launch_options", sdk_options)
-    monkeypatch.setattr("camoufox_pm.core.browser_session.AsyncCamoufox", Camoufox)
+    monkeypatch.setattr("camoucat.utils.launch_options", sdk_options)
+    monkeypatch.setattr("camoufox_pm.core.browser_session.AsyncCamoucat", Camoucat)
     monkeypatch.setattr("camoufox_pm.core.fingerprint_store.resolve", lambda _options: None)
     channel = SimpleNamespace(
         environment=lambda *_a, **_kw: "private-native-token", stop=lambda: None

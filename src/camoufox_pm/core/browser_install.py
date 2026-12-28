@@ -1,6 +1,6 @@
-"""Small adapter around Camoufox's versioned installer, with UI progress.
+"""Small adapter around Camoucat's versioned installer, with UI progress.
 
-Readiness probes never invoke Camoufox's auto-downloading path resolver. The
+Readiness probes never invoke Camoucat's auto-downloading path resolver. The
 upstream package owns release selection and layout; no browser files are patched.
 """
 
@@ -19,7 +19,7 @@ import httpx
 from pydantic import BaseModel, SecretStr
 
 if TYPE_CHECKING:
-    from camoufox.pkgman import CamoufoxFetcher
+    from camoucat.pkgman import CamoucatFetcher
 
 GITHUB_RATE_LIMIT = (
     "GitHub's download request limit was reached. Wait and retry, or use a GitHub token below."
@@ -30,7 +30,7 @@ GITHUB_UNAVAILABLE = "Could not read browser releases from GitHub. Check your co
 SETUP_FAILED = "Could not finish installing the browser. Check your connection and retry."
 EXPLICIT_BROWSER_SETUP = (
     "The explicitly selected browser is missing or incompatible. Repair that selection "
-    "with the Camoufox CLI, or select the paired build with camoufox set --release and retry."
+    "with the Camoucat CLI, or select the paired build with camoucat set --release and retry."
 )
 
 
@@ -44,7 +44,7 @@ class GitHubDownloadError(RuntimeError):
 
 def github_releases(repository: str, token: SecretStr | None = None) -> list[dict]:
     """Authenticate release discovery only, without modifying upstream global state."""
-    from camoufox.pkgman import GITHUB_TOKEN
+    from camoucat.pkgman import GITHUB_TOKEN
 
     credential = token.get_secret_value() if token is not None else GITHUB_TOKEN
     headers = {"Accept": "application/vnd.github+json"}
@@ -117,7 +117,7 @@ def selected_browser() -> str | None:
 
 
 def _selected_version(path: str) -> str:
-    from camoufox.pkgman import build_file
+    from camoucat.pkgman import build_file
 
     version = custom_browser_version(path)
 
@@ -140,7 +140,7 @@ def _selected_version(path: str) -> str:
         ):
             raise ValueError
     except (OSError, ValueError):
-        raise ValueError("Select a Camoufox installation with a valid properties.json.") from None
+        raise ValueError("Select a Camoucat installation with a valid properties.json.") from None
     return version
 
 
@@ -157,7 +157,7 @@ def default_browser() -> tuple[bool, str | None]:
 def installed_browser() -> tuple[bool, str | None]:
     """Inspect the active browser bundle without fetching or clearing old caches."""
     try:
-        from camoufox.multiversion import get_active_path
+        from camoucat.multiversion import get_active_path
 
         active = get_active_path()
         if active is None:
@@ -170,7 +170,7 @@ def installed_browser() -> tuple[bool, str | None]:
 
 
 def _compatible_version(build: Path) -> str | None:
-    from camoufox.pkgman import Version, installed_interface, interface_supported
+    from camoucat.pkgman import Version, installed_interface, interface_supported
 
     try:
         version_file = build / "version.json"
@@ -186,8 +186,8 @@ def _compatible_version(build: Path) -> str | None:
 
 def _complete_bundle(build: Path) -> bool:
     """Check the executable and add-ons from this version's own archive."""
-    from camoufox.addons import DefaultAddons, get_addon_path
-    from camoufox.pkgman import launch_path
+    from camoucat.addons import DefaultAddons, get_addon_path
+    from camoucat.pkgman import launch_path
 
     try:
         root = build.resolve(strict=True)
@@ -223,8 +223,8 @@ def browser_resources_ready() -> bool:
 
 def managed_executable() -> Path | None:
     """Locate the currently selected managed browser without triggering a download."""
-    from camoufox.multiversion import get_active_path
-    from camoufox.pkgman import launch_path
+    from camoucat.multiversion import get_active_path
+    from camoucat.pkgman import launch_path
 
     try:
         active = get_active_path()
@@ -235,8 +235,8 @@ def managed_executable() -> Path | None:
 
 def custom_browser_version(executable_path: str) -> str:
     """Read build metadata without executing the administrator-selected program."""
-    from camoufox.pkgman import build_file
-    from camoufox.utils import resolve_verstr
+    from camoucat.pkgman import build_file
+    from camoucat.utils import resolve_verstr
 
     executable = Path(executable_path)
     try:
@@ -284,7 +284,7 @@ def ensure_browser_ready(executable_path: str | None = None) -> None:
 @contextmanager
 def installation_lock():
     """Serialize downloads across manager processes, released on process exit."""
-    from camoufox.pkgman import INSTALL_DIR
+    from camoucat.pkgman import INSTALL_DIR
 
     lock_path = INSTALL_DIR.parent / ".nexora-install.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)
@@ -299,7 +299,7 @@ def installation_lock():
                 msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
             except OSError as exc:
                 raise RuntimeError(
-                    "Another application is installing Camoufox. Try again later."
+                    "Another application is installing Camoucat. Try again later."
                 ) from exc
             try:
                 yield
@@ -313,7 +313,7 @@ def installation_lock():
                 fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
             except OSError as exc:
                 raise RuntimeError(
-                    "Another application is installing Camoufox. Try again later."
+                    "Another application is installing Camoucat. Try again later."
                 ) from exc
             try:
                 yield
@@ -370,9 +370,9 @@ class BrowserInstaller:
             result.message = (
                 "Browser is ready."
                 if installed
-                else "Camoufox found. Prepare location data and the fingerprint model to launch profiles."
+                else "Camoucat found. Prepare location data and the fingerprint model to launch profiles."
                 if path
-                else "Select an existing browser or download Camoufox."
+                else "Select an existing browser or download Camoucat."
             )
         return result
 
@@ -432,13 +432,13 @@ class BrowserInstaller:
             )
 
     def _install(self, github_token: SecretStr | None = None) -> None:
+        from camoucat.pkgman import CamoucatFetcher
         from camoucore.fpgen_model import ensure_fpgen_model
         from camoucore.geolocation import download_mmdb
-        from camoufox.pkgman import CamoufoxFetcher
 
         owner = self
 
-        class ProgressFetcher(CamoufoxFetcher):
+        class ProgressFetcher(CamoucatFetcher):
             def _get_releases(self, github_repo):
                 return github_releases(github_repo, github_token)
 
@@ -454,7 +454,7 @@ class BrowserInstaller:
                         count += len(chunk)
                         owner._update(
                             progress=min(95, int(count / total * 95)) if total else None,
-                            message="Downloading Camoufox…",
+                            message="Downloading Camoucat…",
                         )
                 expected = self.installed_sha256
                 if expected and digest.hexdigest() != expected:
@@ -467,8 +467,8 @@ class BrowserInstaller:
         if path:
             _selected_version(path)
         elif not installed_browser()[0]:
-            from camoufox.browser_pin import is_explicit_choice
-            from camoufox.multiversion import load_config
+            from camoucat.browser_pin import is_explicit_choice
+            from camoucat.multiversion import load_config
 
             if is_explicit_choice(load_config()):
                 raise BrowserSelectionError(EXPLICIT_BROWSER_SETUP)
@@ -483,8 +483,8 @@ class BrowserInstaller:
             )
 
 
-def _install_paired_bundle(fetcher: "CamoufoxFetcher") -> None:
-    from camoufox.multiversion import BROWSERS_DIR, get_repo_name, version_folder_name
+def _install_paired_bundle(fetcher: "CamoucatFetcher") -> None:
+    from camoucat.multiversion import BROWSERS_DIR, get_repo_name, version_folder_name
 
     from .update_permissions import reject_reparse_paths
 

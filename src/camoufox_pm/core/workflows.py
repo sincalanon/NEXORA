@@ -67,7 +67,7 @@ async def navigate_once(page, url, **options):
     if not hasattr(page, "on"):
         return await page.goto(url, **options)
 
-    # Camoufox can expose the HTTP proxy challenge and the authenticated
+    # Camoucat can expose the HTTP proxy challenge and the authenticated
     # GET as separate navigation responses with no redirected_from link.
     # Require exactly this pair before the only main-frame commit.
     responses: list[Response] = []

@@ -17,7 +17,7 @@ from tests.integration.test_profile_authorization import setup_actor
 
 @pytest.fixture
 def executable(tmp_path):
-    contents = tmp_path / "Camoufox.app/Contents"
+    contents = tmp_path / "Camoucat.app/Contents"
     (contents / "MacOS").mkdir(parents=True)
     (contents / "Resources").mkdir()
     path = contents / "MacOS" / ("camoufox.exe" if os.name == "nt" else "camoufox")
@@ -190,8 +190,8 @@ async def test_action_capture_rejects_different_build_before_host_registration(
     monkeypatch.setattr(ActionSyncAuthority, "authenticate", AsyncMock(return_value=object()))
     trusted = executable.parent / "managed"
     trusted.touch()
-    monkeypatch.setattr("camoufox.multiversion.get_active_path", lambda: trusted.parent)
-    monkeypatch.setattr("camoufox.pkgman.launch_path", lambda _: str(trusted))
+    monkeypatch.setattr("camoucat.multiversion.get_active_path", lambda: trusted.parent)
+    monkeypatch.setattr("camoucat.pkgman.launch_path", lambda _: str(trusted))
     with pytest.raises(ActionSyncUnavailable, match="managed browser"):
         async with profile_manager.prepare_action_capture(
             None, None, profile_id=selected.id, origin="http://localhost"

@@ -9,16 +9,20 @@ from camoufox_pm.core.update_validation import _activate_paired_browser
 
 @pytest.fixture
 def upstream(tmp_path, monkeypatch):
-    import camoufox.browser_pin as pin
-    import camoufox.multiversion as multi
+    import camoucat.browser_pin as pin
+    import camoucat.multiversion as multi
+    import camoucat.pkgman as pkgman
 
     root = tmp_path / "browser"
     root.mkdir()
+    # Camoucat's launcher keeps its paths on the shared Pkgman instance.
+    monkeypatch.setattr(pkgman.PKGMAN, "install_dir", root)
     monkeypatch.setattr(multi, "INSTALL_DIR", root)
     monkeypatch.setattr(multi, "BROWSERS_DIR", root / "browsers")
     monkeypatch.setattr(multi, "CONFIG_FILE", root / "config.json")
-    release = pin.BrowserPin("156-beta.2", "upstream/camoufox", "official", "156.0", "beta.2")
+    release = pin.BrowserPin("156-beta.2", "upstream/camoucat", "official", "156.0", "beta.2")
     monkeypatch.setattr(pin, "load_pin", lambda: release)
+    monkeypatch.setattr(pin.PINS, "load_pin", lambda path=None: release)
     digest = "a" * 64
     for repo, suffix in [
         ("official", "legacy"),
@@ -41,7 +45,7 @@ def upstream(tmp_path, monkeypatch):
 
 
 def test_exact_verified_cache_selection_uses_upstream_pin_protocol(upstream):
-    from camoucore.camoufox.__main__ import _pin_target
+    from camoucore.launcher.cli import _pin_target
 
     multi, pin, release, digest = upstream
     paired = _activate_paired_browser(
@@ -71,6 +75,7 @@ def test_installed_wrapper_release_pin_must_match_before_config_write(upstream):
 def test_unstamped_wrapper_clears_stale_digest_and_uses_real_default_origin(upstream, monkeypatch):
     multi, pin, release, digest = upstream
     monkeypatch.setattr(pin, "load_pin", lambda: None)
+    monkeypatch.setattr(pin.PINS, "load_pin", lambda path=None: None)
     # Keep one authenticated cache candidate so the legacy no-digest contract is
     # unambiguous. It cannot retain another version's stale upstream digest.
     candidates = [item for item in multi.list_installed() if item.repo_name == "cpm-verified"]

@@ -1,12 +1,12 @@
 """Freeze a profile's fingerprint so it looks like the same machine every time.
 
-Camoufox generates a fresh fingerprint on every launch. That is the right default
+Camoucat generates a fresh fingerprint on every launch. That is the right default
 for a privacy tool, but it is the opposite of what a profile manager needs: an
 account opened from a machine with 12 cores and an NVIDIA GPU should not come
 back tomorrow with 32 cores and an AMD GPU.
 
 So the first launch resolves the fingerprint once, and it is stored and replayed
-from then on. Camoufox fills a config key only when it is absent (``set_into`` /
+from then on. Camoucat fills a config key only when it is absent (``set_into`` /
 ``merge_into``), so a stored value always wins over a freshly generated one.
 
 Not everything is frozen. A profile's hardware is an identity and must never
@@ -47,7 +47,7 @@ _FROZEN_PREFIXES = (
 # Never frozen, even though they match a prefix above:
 #  - navigator.language(s) follow the profile's configured languages.
 #  - window.history.length is session state, not hardware; a real profile's
-#    history grows, so let Camoufox keep varying it.
+#    history grows, so let Camoucat keep varying it.
 #  - addons are absolute paths on the machine that generated them.
 _NEVER_FROZEN = frozenset(
     {
@@ -64,7 +64,7 @@ _NEVER_FROZEN = frozenset(
 # are the only parts a version refresh replaces. Everything else in the pin —
 # GPU, screen, cores, fonts, noise seeds — is the device and must survive.
 #
-# Only navigator.userAgent carries the version in Camoufox 152 (the HTTP
+# Only navigator.userAgent carries the version in Camoucat 152 (the HTTP
 # User-Agent header is derived from it, so freezing one keeps both in step, and
 # navigator.buildID is not emitted). buildID is listed for when it is.
 _BROWSER_VERSION_KEYS = frozenset(
@@ -80,7 +80,7 @@ _UA_VERSION = re.compile(r"rv:(\d+)")
 def normalize_screen_origin(pin: dict[str, Any]) -> dict[str, Any]:
     """Pin the browser's existing zero defaults for a complete available rect.
 
-    Camoufox's fpgen converter drops zero values, but each subsequent launch
+    Camoucat's fpgen converter drops zero values, but each subsequent launch
     fills absent config keys from another generated fingerprint. An omitted
     availLeft can therefore become another monitor's nonzero origin. The native
     MaskConfig::GetRect defaults only left/top to zero when both available
@@ -96,7 +96,7 @@ def normalize_screen_origin(pin: dict[str, Any]) -> dict[str, Any]:
 
 
 def freeze(resolved: dict[str, Any]) -> dict[str, Any]:
-    """Return the subset of a resolved Camoufox config that identifies the machine.
+    """Return the subset of a resolved Camoucat config that identifies the machine.
 
     Everything else — geolocation, timezone, locale, WebRTC, request headers —
     is left out so it keeps tracking the profile's settings and its proxy.
@@ -146,7 +146,7 @@ def _app_version_from_user_agent(user_agent: str) -> str | None:
 def _fill_app_version(pin: dict[str, Any]) -> None:
     """Give a pin the appVersion its own user agent implies, if it has none.
 
-    Camoufox's generated fingerprints carry one; the ones built from a device
+    Camoucat's generated fingerprints carry one; the ones built from a device
     preset do not, and an absent value falls through to the *host's* — a Linux
     preset pinned on a macOS machine reported "5.0 (Macintosh)" beside platform
     "Linux x86_64", which any page can read in two properties. Worse for a pin:
@@ -166,19 +166,19 @@ def _fill_app_version(pin: dict[str, Any]) -> None:
 
 
 def resolve(launch_options: dict[str, Any], preset: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Ask Camoufox to resolve a full fingerprint for these launch constraints.
+    """Ask Camoucat to resolve a full fingerprint for these launch constraints.
 
     With a ``preset``, the fingerprint is built from a captured real device
     instead of being generated synthetically.
 
-    Returns the frozen subset, or an empty dict if Camoufox cannot resolve one
+    Returns the frozen subset, or an empty dict if Camoucat cannot resolve one
     (it is not installed, or its internals moved). An empty result is not fatal:
     the browser still launches, it just keeps generating a fingerprint per run.
     """
     try:
-        from camoufox.utils import launch_options as camoufox_launch_options
+        from camoucat.utils import launch_options as camoufox_launch_options
     except ImportError:  # pragma: no cover - exercised only without camoufox
-        logger.warning("Camoufox is not installed; cannot pin a fingerprint")
+        logger.warning("Camoucat is not installed; cannot pin a fingerprint")
         return {}
 
     # launch_options() resolves the fingerprint but knows nothing about the
@@ -199,7 +199,7 @@ def resolve(launch_options: dict[str, Any], preset: dict[str, Any] | None = None
     if preset is not None:
         constraints["fingerprint_preset"] = preset
         # The selected device is the identity, not a suggestion to regenerate
-        # its CPU from this host. Camoufox 0.5.8 otherwise replaces a preset's
+        # its CPU from this host. Camoucat 0.5.8 otherwise replaces a preset's
         # count with host parallelism (including rounding a two-core host to
         # four). Mark it explicit before resolution, as replaying a pin already
         # does on subsequent launches. An explicit profile override still wins.
@@ -236,13 +236,13 @@ def resolve(launch_options: dict[str, Any], preset: dict[str, Any] | None = None
 
 # --- Real device presets -----------------------------------------------------
 #
-# Camoufox ships fingerprints captured from actual machines. A generated
+# Camoucat ships fingerprints captured from actual machines. A generated
 # fingerprint is internally consistent but is still an assembly of parts; a
 # preset is a combination that genuinely exists in the wild.
 
 
 def _browser_version() -> str:
-    from camoufox.pkgman import installed_verstr
+    from camoucat.pkgman import installed_verstr
 
     from .browser_install import custom_browser_version, selected_browser
 
@@ -251,14 +251,14 @@ def _browser_version() -> str:
 
 
 def _catalogue_version() -> Any:
-    """The Firefox version Camoufox should pick its preset catalogue for.
+    """The Firefox version Camoucat should pick its preset catalogue for.
 
-    Camoufox falls back to a much smaller, older catalogue when it is not told
+    Camoucat falls back to a much smaller, older catalogue when it is not told
     which version to use. That version normally comes from the installed browser
     — but the presets themselves ship inside the Python package, so the catalogue
     must not disappear just because the browser has not been fetched yet.
     """
-    from camoufox.fingerprints import PRESETS_V150_MIN_FF
+    from camoucat.fingerprints import PRESETS_V150_MIN_FF
 
     try:
         return _browser_version()
@@ -270,7 +270,7 @@ def _catalogue_version() -> Any:
 def _presets_for(version: Any) -> dict[str, list[dict[str, Any]]]:
     """Load the bundled presets for a Firefox version, keyed by operating system."""
     try:
-        from camoufox.fingerprints import load_presets
+        from camoucat.fingerprints import load_presets
 
         data = load_presets(version)
     except Exception as exc:  # noqa: BLE001 - presets are optional
@@ -286,7 +286,7 @@ def _presets() -> dict[str, list[dict[str, Any]]]:
     """Return the preset catalogue for the browser currently installed.
 
     Keyed on the version rather than cached outright, so a user who runs
-    `camoufox fetch` while the app is up gets the right catalogue without a
+    `camoucat fetch` while the app is up gets the right catalogue without a
     restart, and the parse is still done only once per version.
     """
     try:
@@ -380,9 +380,9 @@ def refresh_browser_version(pinned: dict[str, Any], resolved: dict[str, Any]) ->
 def can_resolve() -> bool:
     """Whether a fingerprint can be resolved right now.
 
-    Resolving asks Camoufox to build a full config, which needs the browser
+    Resolving asks Camoucat to build a full config, which needs the browser
     binary on disk — the presets themselves do not. So the catalogue can be
-    listed before ``camoufox fetch`` has run, while pinning cannot.
+    listed before ``camoucat fetch`` has run, while pinning cannot.
     """
     try:
         return bool(_browser_version())
@@ -410,7 +410,7 @@ def list_presets(os_name: str | None = None) -> list[dict[str, Any]]:
 
     Each entry carries an ``id`` of ``"<os>:<index>"``. The index is only a
     selector: once a profile is created the resolved fingerprint is pinned, so a
-    later Camoufox update reshuffling the catalogue cannot move an existing
+    later Camoucat update reshuffling the catalogue cannot move an existing
     profile onto different hardware.
     """
     catalogue = _presets()

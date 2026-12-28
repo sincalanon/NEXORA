@@ -41,7 +41,7 @@ function controls(){
 function show(s){
   current=s;
   byId('state').textContent=labels[s.state]||'Recovery status unavailable. Refresh to try again.';
-  byId('versions').textContent=s.target_version?'Manager '+s.target_version+' / Camoufox '+(s.browser_version||'—'):'';
+  byId('versions').textContent=s.target_version?'Manager '+s.target_version+' / Camoucat '+(s.browser_version||'—'):'';
   byId('checkpoint').textContent=timestamp(s)?'Recovery point: '+new Date(timestamp(s)).toLocaleString():'';
   byId('reason').textContent=s.disabled_reason||'';
   error(restoreConfirmation&&!confirmationMatches()?'The recovery state changed. Cancel this restore, refresh and review the recovery point again.':s.error);

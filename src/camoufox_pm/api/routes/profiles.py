@@ -410,7 +410,7 @@ async def delete_profile(profile_id: str):
     response_model=ProfileLaunchResponse,
     operation_id="launch_profile",
     summary="Launch a browser.",
-    description="Launch Camoufox with the profile's settings.",
+    description="Launch Camoucat with the profile's settings.",
 )
 async def launch_profile(profile_id: str, request: ProfileLaunchRequest):
     """Launch a browser with a profile."""

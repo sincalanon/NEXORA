@@ -1,4 +1,4 @@
-"""Regression tests: anti-detect settings must reach Camoufox.
+"""Regression tests: anti-detect settings must reach Camoucat.
 
 Guards the historic bug where ``BrowserSettings.to_camoufox_config()`` returned
 an empty dict, so geolocation/WebRTC/hardware settings never applied.
@@ -115,7 +115,7 @@ def test_launch_options_pass_high_level_params_and_config():
     assert opts["humanize"] is True
     assert opts["persistent_context"] is True
     assert isinstance(opts["config"], dict)
-    # Camoufox owns the fingerprint: we must not inject a manual user agent.
+    # Camoucat owns the fingerprint: we must not inject a manual user agent.
     assert "user_agent" not in opts
 
 
@@ -131,7 +131,7 @@ def test_launch_options_geoip_auto_unless_explicit_coords():
 def test_clearing_geography_hands_the_location_back_to_the_proxy():
     """The point of clearing is the geoip flip, not the tidier record.
 
-    Coordinates force ``geoip=False``, and that same branch is what Camoufox uses
+    Coordinates force ``geoip=False``, and that same branch is what Camoucat uses
     to fill the timezone and the WebRTC address from the exit address. A profile
     carrying a randomly chosen region therefore derives none of the three.
     """
@@ -149,7 +149,7 @@ def test_clearing_geography_hands_the_location_back_to_the_proxy():
 
 
 def test_clearing_geography_leaves_the_language_alone():
-    """Languages are identity, not geography; Camoufox applies them either way."""
+    """Languages are identity, not geography; Camoucat applies them either way."""
     settings = BrowserSettings(
         timezone="Asia/Shanghai", languages=["zh-CN", "zh"], locale="zh_CN", os="macos"
     )

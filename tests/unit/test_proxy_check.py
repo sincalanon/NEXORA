@@ -64,7 +64,7 @@ def test_no_timezone_means_it_follows_the_proxy():
 
 
 def test_coordinates_without_a_timezone_still_follow_the_proxy():
-    """Coordinates turn Camoufox's geoip off, which used to leave the timezone
+    """Coordinates turn Camoucat's geoip off, which used to leave the timezone
     unset and let Firefox report the host machine's own zone. The launch path now
     fills it from the same exit address, so this is no longer a mismatch."""
     settings = BrowserSettings(timezone=None, geolocation={"lat": 35.68, "lon": 139.69})
@@ -317,7 +317,7 @@ async def test_https_auth_and_certificate_failures_keep_their_specific_diagnosis
 
 @pytest.mark.asyncio
 async def test_the_ipv6_answer_goes_into_the_ipv6_key(answers):
-    """Camoufox routes a v6 exit address to webrtc:ipv6, and so must this."""
+    """Camoucat routes a v6 exit address to webrtc:ipv6, and so must this."""
     answers("2001:db8::1")
     options = {"geoip": False, "config": {"timezone": "Asia/Tokyo"}}
 
@@ -330,7 +330,7 @@ async def test_the_ipv6_answer_goes_into_the_ipv6_key(answers):
 
 @pytest.mark.asyncio
 async def test_a_spoofed_v4_candidate_brings_its_pref(answers):
-    """Camoufox sets this alongside webrtc:ipv4 so a page cannot reach around the
+    """Camoucat sets this alongside webrtc:ipv4 so a page cannot reach around the
     spoofed candidate over IPv6."""
     answers("203.0.113.7")
     options = {"geoip": False, "config": {"timezone": "Asia/Tokyo"}}

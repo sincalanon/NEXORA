@@ -9,7 +9,7 @@ import sys
 
 
 def install_browser() -> str:
-    from camoufox.browser_pin import load_pin
+    from camoucat.browser_pin import load_pin
 
     from camoufox_pm.core.browser_install import BrowserInstaller
 
@@ -28,11 +28,11 @@ def main() -> int:
     except Exception:
         # Do not render arbitrary exception data/request headers into CI logs.
         print(
-            "Camoufox CI setup failed; inspect the installation environment and retry.",
+            "Camoucat CI setup failed; inspect the installation environment and retry.",
             file=sys.stderr,
         )
         return 1
-    print(f"Camoufox CI browser and resources are ready: {version}")
+    print(f"Camoucat CI browser and resources are ready: {version}")
     return 0
 
 

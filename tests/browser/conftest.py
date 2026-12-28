@@ -1,6 +1,6 @@
 """Two local origins for the tests that need a real page.
 
-Camoufox randomises the canvas per site, so those tests cannot use about:blank —
+Camoucat randomises the canvas per site, so those tests cannot use about:blank —
 they need a page served from an origin, and the linkability test needs two
 origins the browser counts as *different* sites. That used to mean reaching
 example.com and iana.org, which made a full run depend on the internet and on

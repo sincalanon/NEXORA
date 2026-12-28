@@ -177,7 +177,7 @@ async def restart_system():
     operation_id="list_fingerprint_presets",
     summary="List real device presets.",
     description=(
-        "Fingerprints captured from real machines, bundled with Camoufox. A profile "
+        "Fingerprints captured from real machines, bundled with Camoucat. A profile "
         "created from one is pinned to that device instead of a generated fingerprint."
     ),
 )

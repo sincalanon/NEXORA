@@ -226,7 +226,7 @@ class DesktopUI(unittest.TestCase):
         self.page.get_by_role("button", name="New profile", exact=True).click()
         self.page.get_by_label("Name", exact=True).fill("Local browser")
         self.page.get_by_text("Advanced browser and fingerprint settings", exact=True).click()
-        self.page.get_by_label("Camoufox executable", exact=True).fill("/opt/camoufox/camoufox")
+        self.page.get_by_label("Camoucat executable", exact=True).fill("/opt/camoufox/camoufox")
         self.page.locator("#pf-proxy-type").select_option("socks5")
         choice = self.page.get_by_label("SOCKS5 authentication", exact=True)
         expect(choice).to_have_value("relay")
@@ -248,7 +248,7 @@ class DesktopUI(unittest.TestCase):
         for include in (True, False):
             self.page.get_by_role("button", name="Actions for Local").click()
             self.page.get_by_role("menuitem", name="Export…").click()
-            choice = self.page.get_by_label("Include the local Camoufox executable path", exact=True)
+            choice = self.page.get_by_label("Include the local Camoucat executable path", exact=True)
             expect(choice).not_to_be_checked()
             if include:
                 choice.check()
@@ -259,7 +259,7 @@ class DesktopUI(unittest.TestCase):
             self.page.locator('input[accept=".zip"]').set_input_files({
                 "name": "profile.zip", "mimeType": "application/zip", "buffer": b"archive"
             })
-            choice = self.page.get_by_label("Use the Camoufox executable path from this trusted archive", exact=True)
+            choice = self.page.get_by_label("Use the Camoucat executable path from this trusted archive", exact=True)
             expect(choice).not_to_be_checked()
             if include:
                 choice.check()

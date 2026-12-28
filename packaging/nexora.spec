@@ -4,7 +4,7 @@
 #   pyinstaller packaging/nexora.spec --noconfirm --clean
 #
 # Produces dist/nexora/ (a standalone bundle) and, on macOS, a .app.
-# The Camoufox browser binary is NOT bundled — it is fetched at first run.
+# The Camoucat browser binary is NOT bundled — it is fetched at first run.
 import os
 import sys
 from importlib.metadata import version
@@ -22,7 +22,7 @@ def finalize_fpgen_model(directory):
     """Seal collected model metadata so read-only installs never need to stamp it.
 
     COLLECT and macOS BUNDLE copy bytes without preserving source timestamps.
-    fpgen refreshes models older than five weeks; Camoufox avoids this with the
+    fpgen refreshes models older than five weeks; Camoucat avoids this with the
     pinned future mtime. Restore it on the final outputs, before installers
     and release signing. Their tar/deb/DMG/NSIS packaging preserves file times.
     """
@@ -55,6 +55,7 @@ datas += [(os.path.join(SPECPATH, "nexora.svg"), ".")]
 datas += copy_metadata("nexora")
 datas += copy_metadata("playwright")
 datas += copy_metadata("camoucore")
+datas += copy_metadata("camoucat")
 # The wrapper redirects imports to the shared launcher. Its version, defaults,
 # model pins and UI automation libraries look up files at runtime.
 datas += collect_data_files("camoucore", excludes=["camouwolf/**"])
@@ -65,7 +66,9 @@ datas += collect_data_files("cursory")
 datas += [(str(fpgen_data_dir() / STAMP), "fpgen/data")]
 binaries = []
 hiddenimports = collect_submodules("uvicorn")
-hiddenimports += collect_submodules("camoucore.camoufox")
+hiddenimports += collect_submodules("camoucore.camoucat")
+hiddenimports += collect_submodules("camoucore.camoufox")  # alias kept by camoucore
+hiddenimports += collect_submodules("camoucore.launcher")
 hiddenimports += collect_submodules("keyring.backends")
 datas += copy_metadata("keyring")
 if sys.platform.startswith("linux"):
@@ -74,8 +77,8 @@ if sys.platform.startswith("linux"):
 # These packages ship data files (fingerprint datapoints, language tags, …) that
 # PyInstaller does not pick up automatically.
 for _pkg in (
-    "camoufox",
-    "camoufox_pin",  # Wrapper release pin selected via importlib.resources.
+    "camoucat",
+    "camoucat_pin",  # Wrapper release pin selected via importlib.resources.
     "fpgen",
     "language_tags",
     "ua_parser",
