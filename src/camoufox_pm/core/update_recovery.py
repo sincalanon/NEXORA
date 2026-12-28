@@ -134,6 +134,7 @@ def _legacy_processes_stopped() -> bool:
             name = process.name().lower()
             candidate = (
                 "camoufox" in name
+                or "nexora" in name
                 or "firefox" in name
                 or name.startswith("python")
                 or name
