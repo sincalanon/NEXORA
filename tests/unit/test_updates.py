@@ -76,10 +76,7 @@ async def test_new_stable_release_uses_official_page_and_filters_foreign_assets(
     assert result.release_url == f"{updates.RELEASES}/tag/v999.0.0"
     assert [(asset.name, asset.url) for asset in result.assets] == [("desktop.zip", official)]
     assert len(requests) == 1
-    assert (
-        str(requests[0].url)
-        == "https://api.github.com/repos/sincalanon/NEXORA/releases/latest"
-    )
+    assert str(requests[0].url) == "https://api.github.com/repos/sincalanon/NEXORA/releases/latest"
     assert requests[0].headers["Accept"] == "application/vnd.github+json"
 
 

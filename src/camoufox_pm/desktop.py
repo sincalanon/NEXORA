@@ -80,9 +80,7 @@ def _stop_server(server: uvicorn.Server, thread: threading.Thread) -> bool:
     return not thread.is_alive() and not server.force_exit
 
 
-def run_desktop(
-    host: str = "127.0.0.1", port: int = 0, title: str = "NEXORA 格界"
-) -> None:
+def run_desktop(host: str = "127.0.0.1", port: int = 0, title: str = "NEXORA 格界") -> None:
     """Serve on a reserved socket and stop browsers/server when the window closes."""
     try:
         import webview

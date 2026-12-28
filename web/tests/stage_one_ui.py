@@ -569,10 +569,12 @@ class DesktopUI(unittest.TestCase):
     def test_language_switch_works_when_local_storage_is_unavailable(self):
         self.page.add_init_script("Object.defineProperty(window, 'localStorage', {get() { throw new Error('Storage disabled') }})")
         self.page.goto(self.origin)
-        self.page.get_by_label("Language", exact=True).select_option("zh-CN")
+        # Without storage NEXORA starts in its default language, Chinese.
         expect(self.page.get_by_role("heading", name="浏览器配置", exact=True)).to_be_visible()
-        self.page.get_by_role("link", name="分组", exact=True).click()
-        expect(self.page.get_by_role("heading", name="分组", exact=True)).to_be_visible()
+        self.page.get_by_label("界面语言", exact=True).select_option("en")
+        expect(self.page.get_by_role("heading", name="Profiles", exact=True)).to_be_visible()
+        self.page.get_by_role("link", name="Groups", exact=True).click()
+        expect(self.page.get_by_role("heading", name="Groups", exact=True)).to_be_visible()
 
     def open_proxy_library(self):
         self.page.goto(f"{self.origin}/proxies/")
