@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
   ArrowDown,
   ArrowUp,
@@ -27,6 +28,7 @@ import {
 
 import { useI18n } from '@/components/i18n-provider'
 import { useAuth } from '@/components/login-gate'
+import { LiveActions } from '@/components/live-actions'
 import { ProfileSyncPanel, syncPhaseLabel } from '@/components/profile-sync-panel'
 import { profileSyncAPI, type ProfileSyncBinding } from '@/lib/sync-api'
 import { BrowserSetup } from '@/components/browser-setup'
@@ -73,7 +75,7 @@ const COLUMNS: { key: SortKey; label: string; className?: string }[] = [
 
 export default function ProfilesPage() {
   const { t, locale } = useI18n()
-  const { canManageAccess, role, revalidate: revalidateAuth } = useAuth()
+  const { canManageAccess, role, actorKind, revalidate: revalidateAuth } = useAuth()
   const can = (profile: Profile, permission: 'view' | 'edit' | 'launch' | 'export') => canManageAccess || profile.permissions?.[permission] === true
   const [syncFor, setSyncFor] = useState<Profile | 'available' | null>(null)
   const [syncBindings, setSyncBindings] = useState<ProfileSyncBinding[]>([])
@@ -350,6 +352,18 @@ export default function ProfilesPage() {
   // Deleting the last rows of a page must not strand the user on an empty one.
   const currentPage = Math.min(page, totalPages)
   const pageRows = visible.slice((currentPage - 1) * perPage, currentPage * perPage)
+  const runningChoices = visible.filter(profile => running.has(profile.id))
+
+  function jumpToRunningProfile(id: string) {
+    const index = visible.findIndex(profile => profile.id === id)
+    if (index < 0 || !running.has(id)) return
+    // Commit the destination page before moving keyboard focus to its row.
+    flushSync(() => setPage(Math.floor(index / perPage) + 1))
+    const row = tableRef.current?.querySelector<HTMLTableRowElement>(`[data-profile-id="${CSS.escape(id)}"]`)
+    row?.focus({ preventScroll: true })
+    row?.scrollIntoView({ block: 'center' })
+  }
+
   const availableTags = [...new Set(profiles.flatMap(profile => profile.tags ?? []))].sort()
   useEffect(() => {
     if (!urlReady || loading) return
@@ -762,6 +776,20 @@ export default function ProfilesPage() {
           <select id="profile-tag-filter" className="field field-compact w-[170px]" value="" disabled={tagFilters.length >= 20} onChange={event => { if (event.target.value && !tagFilters.includes(event.target.value)) setTagFilters(current => [...current, event.target.value]) }}><option value="">{t('Add tag filter')}</option>{availableTags.filter(tag => !tagFilters.includes(tag)).map(tag => <option key={tag} value={tag}>{tag}</option>)}</select>
           {tagFilters.map(tag => <button key={tag} className="btn btn-default h-7" onClick={() => setTagFilters(current => current.filter(value => value !== tag))} aria-label={t('Remove tag filter {tag}', { tag })}>{tag} ×</button>)}
           {tagFilters.length > 0 && <span className="text-[11px] text-ink-dim">{t('Match all selected tags')}</span>}
+          {runningChoices.length > 0 && (
+            <select
+              className="field field-compact w-64 max-w-full"
+              aria-label={t('Jump to running profile ({count})', { count: runningChoices.length })}
+              value=""
+              onChange={event => jumpToRunningProfile(event.target.value)}
+            >
+              <option value="" disabled>{t('Jump to running profile ({count})', { count: runningChoices.length })}</option>
+              {runningChoices.map(profile => (
+                <option key={profile.id} value={profile.id}>{profile.name} · {profile.id}</option>
+              ))}
+            </select>
+          )}
+          {role === 'administrator' && actorKind === 'session' && <LiveActions profiles={profiles} running={running} />}
           <button className="btn btn-ghost ml-auto" onClick={() => applyView(DEFAULT_VIEW)}>{t('Clear filters')}</button>
         </div>
       </section>
@@ -900,7 +928,9 @@ export default function ProfilesPage() {
               return (
                 <tr
                   key={profile.id}
-                  className="row-in group border-b border-line/60 hover:bg-surface"
+                  data-profile-id={profile.id}
+                  tabIndex={-1}
+                  className="row-in group border-b border-line/60 hover:bg-surface focus:outline-2 focus:-outline-offset-2 focus:outline-signal"
                   style={{ animationDelay: `${Math.min(index, 12) * 12}ms` }}
                 >
                   <td className="relative py-2.5 pl-5">

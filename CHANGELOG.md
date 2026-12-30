@@ -6,6 +6,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.6] - 2026-12-30
+
+Merged upstream camoufox-profile-manager up to 6739b6f (from ab2a0f9).
+
+### Added
+
+- Live action panel: connect reviewed action controls to running profiles and
+  replay them in real browsers (`/api/action-sync`).
+- Jump to a running profile across filtered manager pages.
+- Reviewed HTTPS profiles can take part in action synchronization.
+- Installed-desktop action synchronization acceptance on four platforms.
+
+### Changed
+
+- Proxy navigation verifies the native document status for a lone proxy
+  challenge without replaying the request, and reports the bounded main-frame
+  status order on failure.
+- Online update files are rechecked after staging; both installed sync peers
+  are bound to the exact checksummed desktop package.
+
 ## [0.7.5] - 2026-12-28
 
 ### Changed
